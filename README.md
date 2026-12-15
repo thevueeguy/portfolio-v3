@@ -1,54 +1,105 @@
-# Portfolio: "Built in layers"
+# Interfaces, built layer by layer
 
-A UI-heavy personal portfolio with 3D objects that build themselves as you scroll and react to your pointer **in ways that mean something**. No CMS, no database: all content lives in typed files.
+The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense.
 
-- **Concept and design rules:** [`DESIGN.md`](./DESIGN.md). Read it before changing anything visual.
-- **Stack:** Next.js 16 (static export) · React 19 · TypeScript · Tailwind v4 · Three.js via React Three Fiber + drei · Lenis smooth scroll.
+Every interface is a stack of layers: grid, layout, components, type, interaction. This site is built around that idea. Its 3D objects start as wireframe blueprints and assemble into solid objects as you scroll. Each one reacts to your pointer in a way that acts out the work it represents.
+
+![Hero, Paper theme: the five interface layers, exploded](docs/screenshots/hero-paper.jpg)
+
+## What's on the page
+
+| Section | Object | What your pointer does |
+|---|---|---|
+| **00 Blueprint** | An interface exploded into five layers | Lifts the layer under the pointer and lights up its name. Scrolling assembles the layers into one screen. |
+| **01 Work: Genesis design system** | A grid of component tiles | Knocks tiles off the grid; springs snap them back into line. |
+| **01 Work: Kloudspot refactor** | A timeline of frames | The pointer is the refactor: heavy before it, light after it. |
+| **01 Work: AI agent interfaces** | A shared board with cursors | Streams follow you, each at its own latency, like live execution state over SSE. |
+| **02 Layers** | Skills as a stack of cards | Pulls the card under the pointer out of the pile. |
+| **04 Contact** | Slabs that assemble into a ring | The ring turns to face you and opens as you reach its centre. |
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/work-design-system.jpg" alt="Genesis design system tiles" /></td>
+    <td><img src="docs/screenshots/work-refactor.jpg" alt="Kloudspot refactor frame timeline" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/layers.jpg" alt="Skills organised by the five layers" /></td>
+    <td><img src="docs/screenshots/work-agents-blueprint.jpg" alt="AI agent interfaces, Blueprint theme" /></td>
+  </tr>
+</table>
+
+## Two themes: Paper and Blueprint
+
+Light mode is **Paper**, like drafting paper. Dark mode is **Blueprint**, like a cyanotype print: navy paper, chalk lines and light-blue structure. The orange accent means "live, you can interact with this" in both themes.
+
+The site follows your system setting until you pick a theme with the toggle, and then remembers your choice. Switching recolours every 3D material in place, without a reload.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/hero-blueprint.jpg" alt="Hero, Blueprint theme" /></td>
+    <td><img src="docs/screenshots/contact-blueprint.jpg" alt="Contact ring, Blueprint theme" /></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/mobile-paper.jpg" alt="Mobile, Paper theme" width="280" /></p>
+
+## Stack
+
+Next.js 16 (static export) · React 19 · TypeScript · Tailwind CSS 4 · three.js with React Three Fiber and drei · Lenis
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in ./out, deployable to any static host
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+npm run lint
 ```
 
-## Make it yours
+## Edit the content
 
-Everything you'll edit is in `src/content/`:
+There's no CMS or database. Every word lives in typed files in `src/content/`:
 
-| File | What |
+| File | What it holds |
 |---|---|
-| `profile.ts` | Name, role, tagline, email, socials, about text, timezone |
-| `projects.ts` | Selected work; `object` picks which 3D object represents each project |
-| `experience.ts` | Roles |
+| `profile.ts` | Name, role, tagline, email, socials, about text |
+| `projects.ts` | The three main projects (each picks its 3D object) and the "Also built" list |
+| `experience.ts` | Roles, plus recognition and education |
 | `skills.ts` | Skills, grouped by the five interface layers |
 
-Content comes from the previous portfolio (`portfolio-v2`) and the GitHub profile README. Every number is quoted from the résumé. The résumé itself lives at `public/Sharad_Resume.pdf`.
+Every number on the site is quoted from the résumé (`public/Sharad_Resume.pdf`). None is estimated.
 
 ## How it's built
 
 ```
 src/
-  content/        ← your words (typed, no CMS)
+  content/        ← the words (typed, no CMS)
   three/          ← 3D objects, all built from one "layer slab" material
     primitives    ← Slab, blueprint→built material, responsive camera, pointer→plane raycast
+    palette       ← live theme colours: repaints every material on theme switch
     HeroStack     ← 00: exploded interface; scroll assembles it, pointer inspects a layer
     SystemGrid    ← design system: pointer knocks tiles off-grid, springs snap them back
-    FrameBudget   ← performance: pointer = deploy; janky frames before, smooth after
-    SyncCursors   ← realtime: collaborators follow you at different latencies
+    FrameBudget   ← refactor: pointer splits the timeline into before and after
+    SyncCursors   ← real time: cursors follow you at different latencies
     Portal        ← contact: slabs assemble into a door that faces you
   components/
     Scene         ← ONE fixed WebGL canvas; every object is a drei <View> in its DOM slot
     Stage3D       ← a DOM slot for a 3D object
+    ThemeToggle   ← Paper / Blueprint switch, synced with the OS setting
     LayerStack    ← skills cards with a Gaussian "pull from the pile" hover
-    BuildHud      ← scroll progress as build status (drafting → shipped)
+    BuildHud      ← scroll progress shown as build status (drafting → shipped)
     Scramble      ← mono labels decode into place
-  lib/            ← pointer store, scroll progress, tiny signal store, colour tokens
+  lib/            ← pointer store, scroll progress, tiny signal store, theme tokens
 ```
 
-**Performance notes**
-- A single WebGL context for the whole page, no matter how many objects.
-- Pointer and scroll values are read inside the render loop; React doesn't re-render per frame.
-- All smoothing is frame-rate independent (`damp`).
-- `prefers-reduced-motion` turns off smooth scrolling, idle loops and text scrambling. Objects show up already built.
+The design rules (colour roles, type, motion, themes) are in [`DESIGN.md`](DESIGN.md).
+
+**Performance**
+- One WebGL context for the whole page, however many objects it shows.
+- Pointer and scroll values are read inside the render loop, so React doesn't re-render every frame.
+- All smoothing is frame-rate independent.
+- `prefers-reduced-motion` turns off smooth scrolling, idle loops and text scrambling. Objects appear already built.
+
+## Contact
+
+[sharadrkushwah@gmail.com](mailto:sharadrkushwah@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sharad-kushwah/) · [X](https://x.com/sharadrkushwah)

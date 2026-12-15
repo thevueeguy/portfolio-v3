@@ -32,7 +32,7 @@ export const projects: Project[] = [
     summary:
       "Built accessible, reusable React components for Genesis, Sense's in-house design system, and now drive its upgrades: migration scripts, accessibility improvements, component API reviews and cross-product consistency audits.",
     outcome: [
-      { value: "A11y", label: "accessibility upgrades" },
+      { value: "WCAG", label: "accessibility upgrades" },
       { value: "API", label: "component reviews" },
       { value: "Audits", label: "cross-product consistency" },
     ],
