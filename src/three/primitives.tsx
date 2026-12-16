@@ -16,26 +16,31 @@ export type BuildMaterials = {
 };
 
 /**
- * The one material of the site: a layer that is either an underdrawing
- * (blue pencil, no colour yet) or built (marker fill, fineliner ink).
+ * The one material of the site: a layer that is either a pencil
+ * underdrawing (genga, before ink) or finished (inked, cel-painted).
  */
 export function useBuildMaterials(color: ColorRole = "card"): BuildMaterials {
   return useMemo(
     () => ({
       fill: paint(new THREE.MeshStandardMaterial({ transparent: true, opacity: 0, roughness: 0.85, metalness: 0 }), color),
-      edge: inkMaterial("sky", 1.6),
+      edge: inkMaterial("sky", 2),
     }),
     [color],
   );
 }
 
-/** b = 0 → pencil underdrawing, b = 1 → inked and coloured. */
+/** b = 0 → pencil underdrawing, b = 1 → inked and painted. */
 export function applyBuild(m: BuildMaterials, b: number, maxFill = 0.97) {
   m.fill.opacity = 0.02 + b * (maxFill * look.fill - 0.02);
   m.fill.depthWrite = b > 0.55 && look.fill === 1;
-  m.edge.color.copy(P.sky).lerp(P.ink, b * 0.8);
+  m.edge.color.copy(P.sky).lerp(P.ink, smoothstep01(b));
   m.edge.opacity = 1 - b * look.edgeFade;
 }
+
+const smoothstep01 = (x: number) => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+};
 
 const cache = new Map<string, { geo: THREE.BoxGeometry; edges: THREE.EdgesGeometry }>();
 export function boxGeo(w: number, h: number, d: number) {
@@ -94,7 +99,7 @@ export function Cam({
 export function Lights() {
   return (
     <>
-      {/* Tuned for marker passes (palette.ts): tops read as one pass, fronts and sides step darker */}
+      {/* Tuned for cel tones (palette.ts): tops lit, fronts in light shade, sides and backs in deep shade */}
       <ambientLight intensity={1.25} />
       <directionalLight position={[4, 9, 6]} intensity={2.5} />
       <directionalLight position={[-6, 3, -4]} intensity={0.3} />

@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sections } from "./sections/Nav";
 
-const items = [
-  { id: "work", label: "Work", d: "M4 7h16v11H4zM9 7V5h6v2" },
-  { id: "skills", label: "Skills", d: "M12 4 3 8.5l9 4.5 9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" },
-  { id: "experience", label: "Journey", d: "M5 19V9M12 19V5M19 19v-7" },
-  { id: "contact", label: "Contact", d: "M4 6h16v12H4zM4 7l8 6 8-6" },
-];
-
-/** Phones only: the section links sit at thumb height and show where you are. */
+/** Phones only: the episode list at thumb height, kanji for icons, the current one cut in red. */
 export default function MobileDock() {
   const [active, setActive] = useState("");
   useEffect(() => {
-    const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
+    const els = sections.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
@@ -21,30 +15,26 @@ export default function MobileDock() {
       { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const top = () => scrollY < innerHeight * 0.5 && setActive("");
+    addEventListener("scroll", top, { passive: true });
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", top);
+    };
   }, []);
 
   return (
-    <nav
-      aria-label="Sections"
-      className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 rounded-(--r-sketch) border-2 border-ink bg-card p-1.5 shadow-[3px_4px_0_0_var(--pop)] md:hidden"
-    >
+    <nav aria-label="Sections" className="dock md:hidden">
       <ul className="grid grid-cols-4">
-        {items.map((it) => {
+        {sections.map((it) => {
           const on = active === it.id;
           return (
             <li key={it.id}>
-              <a
-                href={`#${it.id}`}
-                aria-current={on ? "true" : undefined}
-                className={`hand flex flex-col items-center gap-0.5 rounded-(--r-sketch-sm) py-1.5 text-[12px] font-bold transition-colors duration-200 ${
-                  on ? "bg-t-sun text-ink" : "text-ink-soft"
-                }`}
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke={on ? "var(--color-signal)" : "currentColor"} strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
-                  <path d={it.d} />
-                </svg>
-                {it.label}
+              <a href={`#${it.id}`} aria-current={on ? "true" : undefined} className={`dock-item ${on ? "is-on" : ""}`}>
+                <span className="jp text-[19px] leading-none" aria-hidden>
+                  {it.jp}
+                </span>
+                <span className="text-[11px] font-bold tracking-[0.08em] uppercase">{it.label}</span>
               </a>
             </li>
           );

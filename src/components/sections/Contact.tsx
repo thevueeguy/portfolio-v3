@@ -2,13 +2,21 @@
 
 import { useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import { found, GEMS } from "@/lib/fx";
+import { useSignal } from "@/lib/store";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
+import Cut from "../Cut";
+import Kasumi from "../art/Kasumi";
+import Kitsune from "../art/Kitsune";
+import Seal from "../art/Seal";
+import Gem from "../fx/Gem";
 
-/** The last scene: a gate to whatever we make next, in sakura weather. */
+/** The last scene: "next episode" (次回予告). A gate to whatever we make next. */
 export default function Contact() {
   const section = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const have = useSignal(found).length;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -20,7 +28,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] pb-10 md:pt-(--section-y) md:pb-14">
+    <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] md:pt-(--section-y)">
       <div className="relative mx-auto max-w-[1440px]">
         <div className="grid items-center gap-4 md:grid-cols-12 md:gap-10">
           <div className="relative md:order-2 md:col-span-7">
@@ -29,40 +37,51 @@ export default function Contact() {
               track={section}
               label="A torii gate assembling in front of a setting sun, with sakura petals that blow away from your pointer."
               className="h-(--stage-contact) w-full"
-              swatch={{ colors: ["var(--sky)", "var(--mint)"], seed: 21, angle: -16, size: [0.82, 0.86], offset: [0, 10] }}
+              backdrop={
+                <div aria-hidden className="pointer-events-none absolute inset-0">
+                  <div className="speedlines absolute inset-0 opacity-70" />
+                  <Kasumi className="absolute bottom-[14%] left-[-4%] w-[46%]" />
+                  <Kasumi className="absolute top-[10%] right-[-2%] w-[34%]" flip />
+                </div>
+              }
             />
+            <Gem id="gate" className="absolute top-[16%] left-[18%]" size={15} />
           </div>
           <div className="relative z-10 md:order-1 md:col-span-5">
-            <Reveal as="p" className="eyebrow">
-              <span className="num text-[13px] tabular-nums">04</span>
-              <span>What&apos;s next</span>
-              <span className="jp text-signal">次へ</span>
+            <Reveal as="p" className="ep">
+              <b>次回予告</b>
+              <span>Next episode</span>
             </Reveal>
-            <Reveal as="h2" delay={60} className="display mt-4 text-h2 md:mt-5">
-              Let&apos;s make something <span className="accent">beautiful.</span>
+            <Reveal as="h2" delay={60} className="display mt-4 text-h2 md:mt-6">
+              Let&apos;s make something <Cut text="legendary." delay={220} />
             </Reveal>
-            <Reveal as="p" delay={120} className="mt-5 max-w-[40ch] text-lead leading-relaxed text-ink-soft">
+            <Reveal as="p" delay={120} className="mt-6 max-w-[40ch] text-lead leading-relaxed text-ink-soft">
               Got a product that deserves a great interface, or a hard frontend problem? I&apos;d love to hear about it.
             </Reveal>
-            <Reveal delay={180} className="mt-7 flex flex-wrap items-center gap-2.5 md:gap-3">
-              <button type="button" onClick={copy} className="group btn btn-primary max-w-full">
+            <Reveal delay={180} className="mt-8 flex flex-wrap items-center gap-3 md:gap-4">
+              <button type="button" onClick={copy} className="group btn max-w-full">
                 <span className="roll min-w-0">
-                  <span className="truncate">{copied ? "Copied ✓" : profile.email}</span>
-                  <span aria-hidden>{copied ? "Copied ✓" : "Copy email"}</span>
+                  <span className="truncate">{copied ? "Copied ✓" : "Copy email"}</span>
+                  <span aria-hidden className="truncate normal-case">
+                    {copied ? "Copied ✓" : profile.email}
+                  </span>
                 </span>
               </button>
-              <a href={profile.resumeUrl} className="btn btn-ghost">
+              <a href={profile.resumeUrl} className="btn btn-ink">
                 Résumé
-                <span aria-hidden className="text-signal">↓</span>
+                <span aria-hidden>↓</span>
               </a>
             </Reveal>
             <span role="status" aria-live="polite" className="sr-only">
               {copied ? "Email copied to clipboard" : ""}
             </span>
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <p className="mt-5 text-small text-ink-soft">
+              or write to <a href={`mailto:${profile.email}`} className="font-bold text-ink underline decoration-blood decoration-2 underline-offset-4">{profile.email}</a>
+            </p>
+            <ul className="mt-7 flex flex-wrap gap-2">
               {profile.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="chip !px-3.5 !py-1.5 !text-[15px] transition-[translate,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[2px_3px_0_0_var(--pop)]">
+                  <a href={s.href} target="_blank" rel="noreferrer" className="chip chip-link">
                     {s.label} ↗
                   </a>
                 </li>
@@ -70,17 +89,33 @@ export default function Contact() {
             </ul>
           </div>
         </div>
-
-        <footer className="mt-16 flex flex-col gap-2 border-t-2 border-dashed border-ink/25 pt-6 text-small text-ink-soft md:mt-24 md:flex-row md:items-center md:justify-between">
-          <p>
-            Designed &amp; built with care by <span className="font-semibold text-ink">{profile.name}</span>.
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="jp text-[13px]">ありがとう</span>
-            <span>Thanks for scrolling · © {new Date().getFullYear()}</span>
-          </p>
-        </footer>
       </div>
+
+      <footer className="relative mt-20 border-t-[3px] border-ink md:mt-28">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between md:py-10">
+          <div className="flex items-end gap-4">
+            <p className="font-[family-name:var(--font-brush)] text-[46px] leading-none whitespace-nowrap text-ink md:text-[72px]">つづく…</p>
+            <p className="pb-2 font-[family-name:var(--font-display)] text-[14px] tracking-[0.2em] text-ink-soft uppercase">To be continued</p>
+          </div>
+          <div className="space-y-1.5 text-small text-ink-soft md:text-right">
+            <p>
+              <span className="jp text-blood">七宝</span> Seven treasures are hidden on this page.{" "}
+              <span className="font-bold text-ink tabular-nums">
+                {have}/{GEMS.length}
+              </span>{" "}
+              found.
+            </p>
+            <p>
+              Designed &amp; built by <span className="font-bold text-ink">{profile.name}</span> · © {new Date().getFullYear()}
+            </p>
+          </div>
+        </div>
+        <div className="kitsune-peek">
+          <Kitsune className="h-full w-full" />
+          <Gem id="footer" className="absolute top-[52%] left-[43%]" size={13} />
+        </div>
+        <Seal text="感謝" size={44} className="absolute top-6 right-0 hidden md:inline-grid" />
+      </footer>
     </section>
   );
 }

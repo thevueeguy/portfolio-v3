@@ -7,8 +7,7 @@ import SystemGrid from "@/three/SystemGrid";
 import FrameBudget from "@/three/FrameBudget";
 import SyncCursors from "@/three/SyncCursors";
 import Torii from "@/three/Torii";
-import MarkerSwatch from "./MarkerSwatch";
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 
 const objects = {
   hero: HeroStack,
@@ -29,14 +28,14 @@ export default function Stage3D({
   className,
   label,
   track,
-  swatch,
+  backdrop,
 }: {
   kind: StageKind;
   className?: string;
   label: string;
   track?: RefObject<HTMLElement | null>;
-  /** a block of marker colour behind the object */
-  swatch?: ComponentProps<typeof MarkerSwatch>;
+  /** artwork drawn behind the object (DOM, under the WebGL layer) */
+  backdrop?: ReactNode;
 }) {
   const slot = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -46,7 +45,7 @@ export default function Stage3D({
   const Obj = objects[kind];
   return (
     <div ref={slot} role="img" aria-label={label} className={`relative ${className ?? ""}`}>
-      {swatch && <MarkerSwatch {...swatch} />}
+      {backdrop}
       {mounted && (
         <View className="absolute inset-0">
           <Obj track={track ?? slot} pointerEl={slot} />

@@ -1,33 +1,40 @@
 import { createSignal } from "./store";
 
 /**
- * Two sketchbooks with the same roles (see DESIGN.md › Colour).
- *   light = Hiru 昼: cream marker paper, alcohol markers, fineliner ink.
- *   dark  = Yoru 夜: black paper, opaque paint markers, white gel pen.
+ * Two worlds with the same colour roles (see DESIGN.md › Colour).
+ *   light = Hiru 昼: washi paper, sumi ink, blood red and festival orange.
+ *   dark  = Yoru 夜: a summer-festival night: indigo dark, lantern orange, fireworks.
  * Keep in sync with the CSS variables in globals.css.
  */
 export const PALETTES = {
   light: {
-    paper: "#F4ECDD",
-    card: "#A9D2F3", // light blue marker: the first pass on every built layer
-    ink: "#1E1A16",
-    inkSoft: "#6A6157",
-    sky: "#3D8BDA", // col-erase blue pencil: the underdrawing
-    signal: "#EE3F66",
-    sun: "#FFC53D",
-    petal: "#FF9EB8",
-    beam: "#2A2733",
+    paper: "#F1E6D0", // washi
+    card: "#FBF6EA", // the white of a manga page: every built layer
+    ink: "#15100E", // sumi
+    inkSoft: "#5E5047",
+    sky: "#2D4E8A", // ai-iro pencil: the underdrawing
+    signal: "#C8102E", // blood red: what's live
+    sun: "#FF6B00", // festival orange
+    petal: "#F7A1B5",
+    beam: "#15100E",
+    shade: "#6B5B95", // anime shadows lean violet
+    /** the disc behind the gate: an orange sun by day, a full moon at night */
+    orb: "#FF6B00",
+    rays: "#C8102E",
   },
   dark: {
-    paper: "#16141A",
-    card: "#2F6FB0",
-    ink: "#F3EEE4",
-    inkSoft: "#ABA397",
-    sky: "#7CC4FF",
-    signal: "#FF5E86",
-    sun: "#FFD44D",
-    petal: "#FF9EC4",
-    beam: "#46415A",
+    paper: "#0A0A14",
+    card: "#1D2147",
+    ink: "#F6EEDD",
+    inkSoft: "#9C96B5",
+    sky: "#58C4F0",
+    signal: "#FF2E4D",
+    sun: "#FF8A1F",
+    petal: "#FFB3C6",
+    beam: "#141018",
+    shade: "#3A2D6B",
+    orb: "#F6E3B4",
+    rays: "#FFD9A0",
   },
 } as const;
 

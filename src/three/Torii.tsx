@@ -84,13 +84,13 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
   const sun = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
   // Light sources aren't tone-mapped: the sun should read as light, not paint.
-  const sunMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), "sun"), []);
+  const sunMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), "orb"), []);
   // A soft wash around the sun, like watercolour bleeding into paper.
   const haloMat = useMemo(
     () =>
       paint(
         new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false, map: glowTexture() }),
-        "sun",
+        "orb",
         { plain: true },
       ),
     [],
@@ -98,7 +98,7 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
 
   // Inked sun rays: short strokes radiating out, drawn with the same fineliner
   const rays = useRef<THREE.Group>(null);
-  const rayMat = useMemo(() => inkMaterial("signal", 2), []);
+  const rayMat = useMemo(() => inkMaterial("rays", 2), []);
   const rayGeo = useMemo(() => {
     const n = 18;
     const pts: number[] = [];

@@ -42,9 +42,9 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
     [],
   );
   const budgetMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false }), "sky"), []);
-  const budgetEdge = useMemo(() => inkMaterial("signal", 1.6), []);
+  const budgetEdge = useMemo(() => inkMaterial("sun", 2), []);
   const budgetBox = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(SPAN + 0.3, 0.0001, DEPTH + 0.3)), []);
-  const splitMat = useMemo(() => paint(new THREE.MeshStandardMaterial({ roughness: 0.5 }), "signal"), []);
+  const splitMat = useMemo(() => paint(new THREE.MeshStandardMaterial({ roughness: 0.5 }), "sun"), []);
   const split = useRef<THREE.Group>(null);
   const st = useRef({ split: 0.5 });
   const unit = boxGeo(BW, 1, DEPTH);
@@ -86,7 +86,7 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
       const over = hh > BUDGET;
       const m = mats[i];
       applyBuild(m, grow);
-      m.fill.color.copy(over ? P.sun : P.card);
+      m.fill.color.copy(over ? P.signal : P.card);
     }
   });
 
@@ -107,7 +107,7 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
           <planeGeometry args={[SPAN + 0.3, DEPTH + 0.3]} />
         </mesh>
         <Ink geometry={budgetBox} material={budgetEdge} position={[0, BUDGET, 0]} />
-        {/* The deploy marker: the live element, in signal colour */}
+        {/* The deploy marker: the live element, in festival orange */}
         <group ref={split}>
           <mesh position={[0, 0.85, 0]} material={splitMat}>
             <boxGeometry args={[0.018, 1.7, DEPTH + 0.36]} />

@@ -6,77 +6,100 @@ import { layers } from "@/content/skills";
 import { activeLayer, useSignal } from "@/lib/store";
 import Stage3D from "../Stage3D";
 import AssembleCaption from "../AssembleCaption";
+import Cut from "../Cut";
+import Enso from "../art/Enso";
+import Lanterns from "../art/Lanterns";
+import Wave from "../art/Wave";
+import Kasumi from "../art/Kasumi";
+import Celestial from "../art/Celestial";
+import Seal from "../art/Seal";
+import Gem from "../fx/Gem";
+
+const NUM = ["壱", "弐", "参", "肆", "伍"];
 
 /**
- * The opening scene. A tall section with a pinned stage: scrolling through it
- * assembles the exploded interface into one finished screen: pencil
- * underdrawing first, then marker colour, then ink.
+ * Episode 01, the opening scene. Lanterns overhead, a sun (or moon) behind,
+ * waves along the bottom. A tall section with a pinned stage: scrolling
+ * through it assembles the exploded interface into one finished screen.
  */
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   return (
     <section id="top" ref={section} className="relative h-(--hero-scroll)">
-      <div className="sticky top-0 flex h-[100svh] flex-col px-(--gutter) pt-[calc(var(--nav-h)+12px)] pb-[calc(var(--dock-h)+28px)] md:pb-8">
-        <span
-          aria-hidden
-          className="jp pointer-events-none absolute top-1/2 right-[calc(var(--gutter)*0.5)] hidden -translate-y-1/2 text-[15px] tracking-[0.5em] text-ink/25 [writing-mode:vertical-rl] xl:block"
-        >
-          {profile.kana}
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-(--gutter) pt-[calc(var(--nav-h)+14px)] pb-[calc(var(--dock-h)+var(--wave-h)*0.6)] md:pt-[calc(var(--nav-h)+12px)] md:pb-[calc(var(--wave-h)+6px)]">
+        {/* ─── Scenery, back to front ─── */}
+        <div aria-hidden className="speedlines pointer-events-none absolute inset-0 opacity-45" />
+        <Lanterns className="absolute top-[calc(var(--nav-h)-3px)] right-0 left-[48%] h-(--lantern-h) md:left-[46%]" count={5} />
+        <Wave className="absolute inset-x-0 bottom-(--dock-h) h-(--wave-h)" />
+        <Gem id="hero" className="absolute right-[9%] bottom-[calc(var(--dock-h)+var(--wave-h)*0.35)]" size={16} />
+        <span aria-hidden className="pointer-events-none absolute top-[18%] left-[-1%] hidden font-[family-name:var(--font-brush)] text-[clamp(220px,24vw,380px)] leading-none text-ink/[0.06] select-none md:block">
+          活
         </span>
-        <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-center items-center gap-3 md:grid-cols-12 md:gap-8">
+        <span aria-hidden className="nobori hidden xl:flex">
+          <span>{profile.kana}</span>
+        </span>
+
+        <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 md:grid md:grid-cols-12 md:content-center md:items-center md:gap-8">
           {/* Words */}
-          <div className="relative z-10 md:col-span-6">
-            <p className="eyebrow -rotate-1 rounded-(--r-sketch-sm) border-[1.5px] border-ink bg-card py-1 pr-3.5 pl-2.5 text-ink-soft shadow-[2px_3px_0_0_var(--color-t-pink)]">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-signal/50 motion-reduce:animate-none" />
-                <span className="relative h-2.5 w-2.5 rounded-full border border-ink bg-signal" />
-              </span>
-              <span>
-                Hi, I&apos;m <span className="text-ink">{profile.shortName}</span>
-                <span className="hidden sm:inline"> · {profile.role} at {profile.company}</span>
-              </span>
-            </p>
-            <h1 className="display mt-4 text-hero md:mt-6">
-              Interfaces
-              <br />
-              that feel <span className="accent accent-draw" data-in="true">alive.</span>
+          <div className="relative z-10 md:col-span-6 xl:pl-14">
+            <div className="flex items-center gap-3">
+              <p className="ep">
+                <b>第壱話</b>
+                <span>Episode 01</span>
+              </p>
+            </div>
+            <h1 className="display mt-3 text-hero md:mt-5">
+              <span className="block">Interfaces</span>
+              <span className="block">that feel</span>
+              <Cut text="alive." className="block w-fit" delay={300} />
             </h1>
-            <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead">{profile.tagline}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-8 md:gap-3">
-              <a href="#work" className="group btn btn-primary">
+            <div className="mt-4 flex items-center gap-3 md:mt-6">
+              <Seal text="シャラド" size={44} className="hidden flex-none sm:inline-grid" />
+              <p className="narr max-w-[44ch] text-small leading-snug md:text-body">
+                <span className="font-bold text-ink">{profile.name}</span>
+                <span className="text-ink-soft">
+                  {" "}
+                  · {profile.role} at {profile.company}.<span className="hidden sm:inline"> I build design systems, real-time AI interfaces and data stories.</span>
+                </span>
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
+              <a href="#work" className="group btn">
                 <span className="roll">
                   <span>See my work</span>
                   <span aria-hidden>See my work</span>
                 </span>
                 <span aria-hidden>→</span>
               </a>
-              <a href="#contact" className="btn btn-ghost">
+              <a href="#contact" className="btn btn-ink">
                 Say hello
               </a>
             </div>
           </div>
 
-          {/* Exploded interface + its legend */}
-          <div className="relative md:col-span-6">
+          {/* The exploded interface, its sky, and its legend */}
+          <div className="relative min-h-[190px] flex-1 md:min-h-0 md:flex-none md:col-span-6">
             <Stage3D
               kind="hero"
               track={section}
               label="An interface shown as five exploded layers: grid, layout, components, type and interaction. It comes together as you scroll."
-              className="h-(--stage-hero) w-full"
-              swatch={{ colors: ["var(--sun)", "var(--signal)"], seed: 3, angle: -22, size: [0.84, 0.74], offset: [-30, 10] }}
+              className="h-full w-full md:h-(--stage-hero)"
+              backdrop={
+                <div aria-hidden className="pointer-events-none absolute inset-0">
+                  <Celestial className="center-abs aspect-square h-[80%] md:h-auto md:w-[min(64%,54svh)]" />
+                  <Kasumi className="absolute top-[60%] left-[-4%] w-[58%] md:w-[46%]" />
+                  <Kasumi className="absolute top-[12%] right-[-2%] w-[40%] md:w-[34%]" flip />
+                  <Enso id="hero-enso" className="enso-anim center-abs aspect-square h-[100%] md:h-auto md:w-[min(90%,70svh)]" seed={5} />
+                </div>
+              }
             />
             <LayerLegend />
-            <p aria-hidden className="hand pointer-events-none absolute -top-2 right-[150px] hidden rotate-[-4deg] text-[17px] font-semibold text-ink-soft lg:flex lg:items-end lg:gap-1">
-              psst, hover a layer
-              <svg viewBox="0 0 60 40" className="h-8 w-12 translate-y-3 text-signal" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 6c18-2 34 6 44 26" />
-                <path d="M38 28l10 5 3-11" />
-              </svg>
-            </p>
           </div>
         </div>
 
-        <AssembleCaption track={section} />
+        <div className="absolute inset-x-0 bottom-[calc(var(--wave-h)*0.5)] hidden translate-y-1/2 justify-center px-(--gutter) md:flex">
+          <AssembleCaption track={section} />
+        </div>
       </div>
     </section>
   );
@@ -86,7 +109,7 @@ export default function Hero() {
 function LayerLegend() {
   const active = useSignal(activeLayer);
   return (
-    <ol className="pointer-events-auto absolute top-1/2 right-0 z-30 hidden -translate-y-1/2 flex-col gap-1 lg:flex" aria-label="Layers of an interface">
+    <ol className="pointer-events-auto absolute top-1/2 right-0 z-30 hidden -translate-y-1/2 flex-col gap-1.5 lg:flex" aria-label="Layers of an interface">
       {layers.map((l, i) => {
         const idx = 4 - i; // legend is top-down, the stack is bottom-up
         const on = active === idx;
@@ -98,18 +121,10 @@ function LayerLegend() {
               onMouseLeave={() => activeLayer.set(-1)}
               onFocus={() => activeLayer.set(idx)}
               onBlur={() => activeLayer.set(-1)}
-              className={`flex w-full items-center gap-2.5 rounded-(--r-sketch-sm) border-[1.5px] py-1 pr-3.5 pl-1.5 text-left text-small font-semibold transition-[background-color,color,translate,box-shadow] duration-200 ${
-                on ? "-translate-x-1.5 border-ink bg-card text-ink shadow-[3px_4px_0_0_var(--pop)]" : "border-transparent text-ink-soft"
-              }`}
+              className={`legend ${on ? "is-on" : ""}`}
             >
-              <span
-                className={`hand grid h-6 w-6 place-items-center rounded-full border-[1.5px] text-[12px] font-bold tabular-nums transition-colors duration-200 ${
-                  on ? "border-ink bg-signal text-on-signal" : "border-line bg-card text-ink-soft"
-                }`}
-              >
-                {5 - i}
-              </span>
-              {l.name}
+              <span className="legend-n jp">{NUM[4 - i]}</span>
+              <span>{l.name}</span>
             </button>
           </li>
         );

@@ -3,12 +3,15 @@
 import { useEffect } from "react";
 import { resolveTheme, theme, type ThemeName } from "@/lib/theme";
 import { useSignal } from "@/lib/store";
+import { prefersReducedMotion } from "@/lib/motion";
+import { sfx } from "@/lib/sound";
+import { fx } from "@/lib/fx";
 
 const KEY = "theme";
 
 /**
  * Keeps the `theme` signal in step with <html data-theme> and the OS setting.
- * The 3D scene listens to the same signal and repaints its materials.
+ * The 3D scene and the sky listen to the same signal.
  */
 export function ThemeSync() {
   useEffect(() => {
@@ -28,7 +31,6 @@ export function ThemeSync() {
 
 function apply(next: ThemeName) {
   const root = document.documentElement;
-  // No transitions while colours swap (DESIGN.md › Motion).
   root.classList.add("theme-switching");
   root.dataset.theme = next;
   try {
@@ -37,41 +39,74 @@ function apply(next: ThemeName) {
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
 }
 
-/** Hiru 昼 (day) ↔ Yoru 夜 (night). The kanji is the label; the icon says what it is. */
-export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
+// A slanted edge, like a scene wipe in an anime: P(x) is covered left of x.
+const cover = (x: number) => `polygon(-40% 0, ${x}% 0, ${x - 30}% 100%, -40% 100%)`;
+const uncover = (x: number) => `polygon(${x}% 0, 140% 0, 140% 100%, ${x - 30}% 100%)`;
+
+let busy = false;
+
+/**
+ * Day ↔ night as a scene change: a blood-red blade wipes across, then the
+ * new sky's paper, with its kanji stamped in the middle; the wipe carries on
+ * off the far edge and the page is in the other world. Night opens with fireworks.
+ */
+function switchTheme(next: ThemeName) {
+  if (busy) return;
+  if (prefersReducedMotion() || typeof document.body.animate !== "function") {
+    apply(next);
+    return;
+  }
+  busy = true;
+  const night = next === "dark";
+  const make = (cls: string) => {
+    const el = document.createElement("div");
+    el.className = `curtain ${cls}`;
+    el.dataset.to = next;
+    el.setAttribute("aria-hidden", "true");
+    document.body.appendChild(el);
+    return el;
+  };
+  const blade = make("curtain-blade");
+  const sheet = make("curtain-sheet");
+  sheet.innerHTML = `<span class="curtain-kanji">${night ? "夜" : "昼"}</span><span class="curtain-sub">${night ? "Yoru · Night" : "Hiru · Day"}</span>`;
+  const ease = "cubic-bezier(0.7, 0, 0.2, 1)";
+  sfx.slash();
+  blade.animate([{ clipPath: cover(0) }, { clipPath: cover(140) }], { duration: 420, easing: ease, fill: "forwards" });
+  const inn = sheet.animate([{ clipPath: cover(0) }, { clipPath: cover(140) }], { duration: 420, delay: 70, easing: ease, fill: "forwards" });
+  inn.onfinish = () => {
+    apply(next);
+    sheet.classList.add("curtain-hold");
+    setTimeout(() => {
+      blade.style.clipPath = uncover(0);
+      const out = sheet.animate([{ clipPath: uncover(0) }, { clipPath: uncover(140) }], { duration: 440, easing: ease, fill: "forwards" });
+      blade.animate([{ clipPath: uncover(0) }, { clipPath: uncover(140) }], { duration: 440, delay: 60, easing: ease, fill: "forwards" }).onfinish = () => {
+        blade.remove();
+        sheet.remove();
+        busy = false;
+      };
+      out.onfinish = () => {
+        if (night) fx.emit({ type: "hanabi", count: 3 });
+        else sfx.chime();
+      };
+    }, 260);
+  };
+}
+
+/** Hiru 昼 (day) ↔ Yoru 夜 (night). */
+export default function ThemeToggle() {
   const current = useSignal(theme);
   const night = current === "dark";
   const next: ThemeName = night ? "light" : "dark";
   return (
     <button
       type="button"
-      onClick={() => apply(next)}
+      onClick={() => switchTheme(next)}
       aria-label={`Switch to ${night ? "day (light)" : "night (dark)"} theme`}
-      title={night ? "Yoru 夜: night. Switch to day" : "Hiru 昼: day. Switch to night"}
-      className={`group relative flex h-10 items-center gap-2 overflow-hidden rounded-(--r-btn) border-[1.5px] border-ink bg-card pr-3.5 pl-1.5 transition-[background-color,scale] duration-150 hover:bg-t-sun active:scale-[0.96] ${
-        compact ? "pr-1.5" : ""
-      }`}
+      title={night ? "Yoru 夜: festival night. Switch to day" : "Hiru 昼: day. Switch to festival night"}
+      className="tog tog-theme"
     >
-      <span className={`grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink ${night ? "bg-sky" : "bg-sun"}`}>
-        <svg viewBox="0 0 16 16" className="h-4 w-4 text-on-sun" aria-hidden>
-          {night ? (
-            <path d="M10.8 11.8A5.2 5.2 0 0 1 6.2 3a5.2 5.2 0 1 0 6.9 6.9 5.2 5.2 0 0 1-2.3 1.9Z" fill="currentColor" />
-          ) : (
-            <>
-              <circle cx="8" cy="8" r="3.1" fill="currentColor" />
-              <g stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-                <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" />
-              </g>
-            </>
-          )}
-        </svg>
-      </span>
-      {!compact && (
-        <span className="flex items-baseline gap-1.5 text-small font-semibold">
-          <span className="text-[15px] leading-none font-bold">{night ? "夜" : "昼"}</span>
-          <span className="hidden text-ink-soft sm:inline">{night ? "Yoru" : "Hiru"}</span>
-        </span>
-      )}
+      <span className={`tog-sun ${night ? "" : "is-on"}`}>昼</span>
+      <span className={`tog-moon ${night ? "is-on" : ""}`}>夜</span>
     </button>
   );
 }

@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { layers } from "@/content/skills";
 import { prefersReducedMotion } from "@/lib/motion";
+import Gem from "./fx/Gem";
 
 /**
- * The five layers again, as cards in a stack. The card nearest the pointer
- * lifts out, and its neighbours lift less (a Gaussian falloff), the same way
- * you'd pull a sheet out of a pile.
+ * The five layers as five forms, numbered like the hero stack: 壱ノ型 (grid) at the bottom up to 伍ノ型 (interaction) on top.
+ * The form nearest the pointer steps forward and its neighbours less
+ * (a Gaussian falloff), like a line of fighters answering a call.
  */
 const SIGMA = 0.85;
-// Each layer has its own marker, top to bottom
-const TINTS = ["tint-pink", "tint-sun", "tint-mint", "tint-sky", "tint-sun"] as const;
+const NUM = ["壱", "弐", "参", "肆", "伍"];
 const LIFT = 14;
 
 export default function LayerStack() {
@@ -41,9 +41,9 @@ export default function LayerStack() {
         if (Math.abs(goal - cur[i]) > 0.002) moving = true;
         else cur[i] = goal;
         const v = cur[i];
-        c.style.transform = `translate3d(${(v * LIFT).toFixed(2)}px, ${(-v * LIFT * 0.6).toFixed(2)}px, 0)`;
-        // a cut-paper sheet: the flat shadow grows as it lifts off the pile
-        c.style.boxShadow = `${(3 + v * 5).toFixed(1)}px ${(4 + v * 6).toFixed(1)}px 0 -1px var(--tint)`;
+        c.style.transform = `translate3d(${(v * LIFT).toFixed(2)}px, ${(-v * LIFT * 0.4).toFixed(2)}px, 0)`;
+        // the hard panel shadow grows as it steps forward
+        c.style.boxShadow = `${(4 + v * 6).toFixed(1)}px ${(4 + v * 6).toFixed(1)}px 0 0 var(--blood)`;
       });
       raf = moving ? requestAnimationFrame(frame) : 0;
     };
@@ -83,7 +83,7 @@ export default function LayerStack() {
   }, []);
 
   return (
-    <ol ref={wrap} className="relative flex flex-col pb-4" aria-label="Skills, by layer">
+    <ol ref={wrap} className="relative flex flex-col gap-3 pb-4 md:gap-4" aria-label="Skills, as five forms">
       {layers.map((l, i) => {
         const on = active === i;
         return (
@@ -93,26 +93,27 @@ export default function LayerStack() {
               cards.current[i] = c;
             }}
             style={{ zIndex: i + 1 }}
-            className={`card ${TINTS[i % TINTS.length]} relative -mt-3 grid gap-3 px-5 py-5 first:mt-0 sm:grid-cols-[64px_1fr_auto] sm:items-center sm:gap-6 sm:px-6`}
+            className={`form ${on ? "is-on" : ""}`}
           >
-            <span
-              className={`hand grid h-11 w-11 place-items-center rounded-[54%_46%_50%_50%/48%_54%_46%_52%] border-[1.5px] border-ink text-[17px] font-bold tabular-nums transition-colors duration-200 ${
-                on ? "bg-signal text-on-signal" : "bg-(--tint) text-ink"
-              }`}
-            >
-              {layers.length - i}
+            <span className="form-n" aria-hidden>
+              <span className="jp text-[26px] leading-none md:text-[32px]">{NUM[4 - i]}</span>
+              <span className="mt-1 text-[10px] font-bold tracking-[0.18em]">ノ型</span>
             </span>
-            <div>
-              <h3 className="display text-[28px] !leading-none md:text-[32px]">{l.name}</h3>
-              <p className="mt-1.5 text-small text-ink-soft">{l.note}</p>
+            <div className="min-w-0 py-4 pr-4 pl-4 md:py-5 md:pl-6">
+              <p className="text-tiny font-bold tracking-[0.16em] text-ink-soft uppercase">
+                Form {5 - i} · {l.note}
+              </p>
+              <h3 className="display mt-1.5 text-[30px] !leading-none md:text-[38px]">{l.name}</h3>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {l.skills.map((s) => (
+                  <li key={s}>
+                    <span className="chip">{s}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap gap-1.5 sm:max-w-[420px] sm:justify-end">
-              {l.skills.map((s) => (
-                <li key={s} className="chip">
-                  {s}
-                </li>
-              ))}
-            </ul>
+            {i === layers.length - 1 && <Gem id="forms" className="absolute right-4 bottom-3" size={14} />}
+            <span aria-hidden className="form-slash" />
           </li>
         );
       })}

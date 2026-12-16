@@ -3,29 +3,44 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { stickyProgress } from "@/lib/scroll";
 
-/** A gentle prompt under the hero that follows the object as it assembles. */
+/** Under the opening scene: a sheathed blade that draws as the interface comes together. */
 export default function AssembleCaption({ track }: { track: RefObject<HTMLElement | null> }) {
   const ref = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const pct = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     let raf = 0;
     let last = "";
+    let lastP = -1;
     const tick = () => {
       const p = stickyProgress(track.current);
-      const t = p < 0.06 ? "Scroll to watch it come together" : p < 0.85 ? "Coming together…" : "All together ✦";
+      const t = p < 0.06 ? "Scroll to assemble" : p < 0.85 ? "Assembling…" : "Complete";
       if (t !== last && ref.current) ref.current.textContent = last = t;
-      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, p / 0.85)})`;
+      const q = Math.min(1, p / 0.85);
+      if (Math.abs(q - lastP) > 0.002) {
+        lastP = q;
+        if (bar.current) bar.current.style.transform = `scaleX(${q})`;
+        if (pct.current) pct.current.textContent = `${Math.round(q * 100)}%`;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [track]);
   return (
-    <div className="hand mx-auto flex w-full max-w-[1440px] items-center justify-center gap-3 text-[15px] font-semibold text-ink-soft">
-      <span className="relative h-[4px] w-14 overflow-hidden rounded-full bg-ink/12">
-        <span ref={bar} className="absolute inset-0 origin-left scale-x-0 rounded-full bg-signal" />
+    <div className="caption-pill relative z-10 flex items-center gap-3">
+      <span className="jp text-[13px] text-blood" aria-hidden>
+        組
       </span>
-      <span ref={ref}>Scroll to watch it come together</span>
+      <span className="sheath" aria-hidden>
+        <span ref={bar} className="sheath-blade" />
+      </span>
+      <span ref={ref} className="font-[family-name:var(--font-display)] text-[15px] tracking-[0.12em] text-ink uppercase">
+        Scroll to assemble
+      </span>
+      <span ref={pct} className="w-9 font-[family-name:var(--font-display)] text-[15px] tracking-[0.06em] text-ink-soft tabular-nums" aria-hidden>
+        0%
+      </span>
     </div>
   );
 }

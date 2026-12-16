@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, Shantell_Sans, Dela_Gothic_One } from "next/font/google";
+import { Anton, Zen_Kaku_Gothic_New, Yuji_Syuku, Dela_Gothic_One, Shippori_Mincho_B1 } from "next/font/google";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-// Display: a chunky grotesque, like comic-cover lettering. Body: a friendly sans.
-// Hand: Shantell Sans, drawn from marker handwriting, for the accent word,
-// eyebrows and margin notes. Dela Gothic One: the Japanese marks.
-const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
-const sans = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
-const hand = Shantell_Sans({ variable: "--font-shantell", subsets: ["latin"], axes: ["BNCE", "INFM"] });
-const jp = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
+// Anton: tall, sharp poster lettering for headlines. Zen Kaku Gothic New: body.
+// Yuji Syuku: brush calligraphy for the big kanji and seals. Dela Gothic One:
+// heavy gothic for katakana sound effects. Shippori Mincho B1: episode labels.
+// The Japanese faces ship as unicode-range slices, so only the glyphs on the page load.
+const display = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
+const sans = Zen_Kaku_Gothic_New({ variable: "--font-zen", subsets: ["latin"], weight: ["400", "500", "700"] });
+const brush = Yuji_Syuku({ variable: "--font-yuji", subsets: ["latin"], weight: "400", preload: false });
+const gothic = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
+const mincho = Shippori_Mincho_B1({ variable: "--font-shippori", subsets: ["latin"], weight: ["700", "800"], preload: false });
 
 export const metadata: Metadata = {
   title: `${profile.name} · ${profile.role}`,
@@ -20,17 +22,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4ecdd" },
-    { media: "(prefers-color-scheme: dark)", color: "#16141a" },
+    { media: "(prefers-color-scheme: light)", color: "#f1e6d0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a14" },
   ],
 };
 
-// Runs before paint: apply a saved theme so there's no flash of the wrong one.
-const noFlash = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before paint: apply a saved theme so there's no flash of the wrong one,
+// and mark the opening title card to play (once per visit, never with reduced motion).
+const noFlash = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t;if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro=""}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${hand.variable} ${jp.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${brush.variable} ${gothic.variable} ${mincho.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
       </head>

@@ -39,7 +39,7 @@ export default function SystemGrid({ track, pointerEl }: { track: RefObject<HTML
     const d = ROWS * TILE + (ROWS - 1) * GAP;
     for (let r = 0; r < ROWS; r++)
       for (let c = 0; c < COLS; c++) {
-        // a few accent components, coloured with a different marker
+        // a few accent components, painted in the live colours
         const k = r * COLS + c;
         const role = k % 7 === 3 ? "sun" : k % 11 === 5 ? "signal" : "card";
         out.push({
