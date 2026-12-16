@@ -1,14 +1,14 @@
 # Interfaces that feel alive
 
-The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense. Live at **[sharad.space](https://sharad.space)**.
+The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense. **Live at [sharad-kushwah-03.vercel.app](https://sharad-kushwah-03.vercel.app/)**. This is the third version of my portfolio; see [all three versions](#three-versions).
 
 Every interface is a stack of layers: grid, layout, components, type, interaction. The site tells that story in five scenes, each with a 3D object your pointer can play with. You can read it in **three worlds**. Switch between them from the corner of any page. Each world has its own type, colour and 3D treatment, a day and a night theme, and its own original music:
 
 | World | Address | Look | Music |
 |---|---|---|---|
-| **Sora 空** (default) | `/` | Soft sky gradients, frosted glass, serif italics | *Wide Sky Étude*: solo piano |
-| **Rakugaki 落書き** | `/rakugaki/` | A sketchbook in marker strokes and hand lettering | *Margin Doodles*: lo-fi keys, tape wobble, record dust |
-| **Hanabi 花火** | `/hanabi/` | Anime episodes: ink, blood red, festival orange, fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute, strings |
+| **Sora 空** (default) | [`/`](https://sharad-kushwah-03.vercel.app/) | Soft sky gradients, frosted glass, serif italics | *Wide Sky Étude*: solo piano |
+| **Rakugaki 落書き** | [`/rakugaki/`](https://sharad-kushwah-03.vercel.app/rakugaki/) | A sketchbook in marker strokes and hand lettering | *Margin Doodles*: lo-fi keys, tape wobble, record dust |
+| **Hanabi 花火** | [`/hanabi/`](https://sharad-kushwah-03.vercel.app/hanabi/) | Anime episodes: ink, blood red, festival orange, fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute, strings |
 
 ![The three worlds side by side: Sora, Rakugaki and Hanabi](docs/screenshots/worlds.jpg)
 
@@ -23,6 +23,54 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 - **Sound is on by default.** Browsers only allow sound after a tap, click or key press, so the music starts on your first one. Until then the sound button pulses. One button turns the music and the effects off, and the site remembers. Music pauses while the tab is hidden.
 
 <br clear="right" />
+
+## Sora, the sky world
+
+The default world, and the first of the three designs: a summer anime sky. Soft gradients sit behind frosted-glass cards. Headlines are set in Bricolage Grotesque with one Instrument Serif italic word (*alive.*, *crafted.*), and each section is named in large kanji: 作品 for the work, 技 for the skills, 歩み for the journey.
+
+- **Hiru 昼** (day): a bright summer-afternoon sky.
+- **Yoru 夜** (night): a neon city at night, in violet and magenta.
+- **The 3D objects** start as line drawings and fill in as they are built. In the opening, scrolling stacks the five layers into one screen.
+- **The last scene** is a torii gate rising before a glowing sun. Sakura petals scatter when your pointer moves through them.
+- **Music:** *Wide Sky Étude*, for solo piano.
+
+![Sora, Hiru (day): the five interface layers, exploded](docs/screenshots/sora-day.jpg)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/sora-night.jpg" alt="Sora, Yoru (night): the opening in neon violet" /></td>
+    <td><img src="docs/screenshots/sora-work.jpg" alt="Sora: selected work, with the Genesis design system grid" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/sora-layers.jpg" alt="Sora: every layer, with care, the skills as five layers" /></td>
+    <td><img src="docs/screenshots/sora-contact.jpg" alt="Sora: the torii before the sun, with sakura petals" /></td>
+  </tr>
+</table>
+
+## Rakugaki, the sketchbook
+
+The second design draws the whole site like a marker illustration: pencil underdrawing, marker passes, fineliner ink and gel-pen highlights. Rakugaki 落書き means doodle.
+
+- **The 3D objects** are shaded with marker strokes instead of smooth light: diagonal passes with darker seams, a deeper second pass in shadow, and cross-hatching in the darkest parts. Their edges are fineliner lines that overshoot each corner, and each object sits on a scribble of marker colour.
+- **Hiru 昼** (day): cream sketchbook paper and alcohol markers.
+- **Yoru 夜** (night): black paper, paint markers and a white gel pen.
+- **The page is a sketchbook:** ink-outlined cards with hand-cut corners and flat marker shadows, sticker buttons, sticky-note stats, washi tape and a paper texture.
+- **Type:** Shantell Sans, drawn from marker handwriting, for the accent words, notes and labels.
+- **The last scene** puts the torii's sun in a watercolour halo.
+- **Music:** *Margin Doodles*: lo-fi keys, tape wobble and record dust.
+
+![Rakugaki, Hiru (day): the five layers over marker scribbles](docs/screenshots/rakugaki-day.jpg)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/rakugaki-night.jpg" alt="Rakugaki, Yoru (night): black paper and paint markers" /></td>
+    <td><img src="docs/screenshots/rakugaki-work.jpg" alt="Rakugaki: work panels with sticky-note stats and washi tape" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/rakugaki-layers.jpg" alt="Rakugaki: the skills as five layers, in marker colours" /></td>
+    <td><img src="docs/screenshots/rakugaki-contact-night.jpg" alt="Rakugaki, Yoru (night): the torii in marker strokes" /></td>
+  </tr>
+</table>
 
 ## Hanabi, the anime world
 
@@ -94,8 +142,9 @@ The site follows your system setting until you pick day or night with the 昼/�
 On phones the links move to a dock at thumb height (in Hanabi, with kanji for icons), and the world dock sits just above it. The opening scene is laid out to fit one screen, and with no mouse each 3D object plays its interaction by itself until you touch it. All sizes come from one set of mobile-first CSS variables.
 
 <p align="center">
-  <img src="docs/screenshots/mobile-day.jpg" alt="Mobile, day theme" width="260" />
-  <img src="docs/screenshots/mobile-night.jpg" alt="Mobile, night theme" width="260" />
+  <img src="docs/screenshots/mobile-sora.jpg" alt="Sora on a phone" width="250" />
+  <img src="docs/screenshots/mobile-rakugaki.jpg" alt="Rakugaki on a phone" width="250" />
+  <img src="docs/screenshots/mobile-hanabi.jpg" alt="Hanabi on a phone" width="250" />
 </p>
 
 ## Stack
@@ -178,17 +227,30 @@ The design rules (colours, type, size tokens, mobile, motion) are in [`DESIGN.md
 - Instrument notes are rendered once, on first use, so a note is just a buffer playing.
 - `prefers-reduced-motion` turns off the intro, fireworks, wipes, smooth scrolling and idle loops. Objects appear already built.
 
-## Earlier versions
+## Three versions
 
-This is the third version of my portfolio.
+This is the third version of my portfolio. All three are live.
 
-| Version | Repository | Built with | Status |
-|---|---|---|---|
-| v1 | [`sharad-kushwah-portfolio`](https://github.com/thevueeguy/sharad-kushwah-portfolio) | Next.js 14 (Pages Router), Sanity CMS, Framer Motion, a 3D Earth | Previous site, [sharad.pro](https://sharad.pro) |
-| v2 | `portfolio-v2` (private) | Next.js 16, React 19, Tailwind CSS 4, Motion, visx charts | A rewrite that was never launched |
-| **v3** (this one) | `portfolio-v3` | Next.js 16 static export, three.js, Web Audio; no CMS | **Current**, [sharad.space](https://sharad.space) |
+<table>
+  <tr>
+    <td width="33%"><a href="https://sharad-kushwah-01.vercel.app/"><img src="docs/screenshots/versions/v1.jpg" alt="Portfolio v1" /></a></td>
+    <td width="33%"><a href="https://sharad-kushwah-02.vercel.app/"><img src="docs/screenshots/versions/v2.jpg" alt="Portfolio v2" /></a></td>
+    <td width="33%"><a href="https://sharad-kushwah-03.vercel.app/"><img src="docs/screenshots/versions/v3.jpg" alt="Portfolio v3" /></a></td>
+  </tr>
+  <tr>
+    <td><b>v1</b> · <a href="https://sharad-kushwah-01.vercel.app/">live</a> · <a href="https://github.com/thevueeguy/sharad-kushwah-portfolio">repo</a></td>
+    <td><b>v2</b> · <a href="https://sharad-kushwah-02.vercel.app/">live</a> · private repo</td>
+    <td><b>v3</b> · <a href="https://sharad-kushwah-03.vercel.app/">live</a> · this repo</td>
+  </tr>
+</table>
 
-v3 keeps v2's idea of typed content files and drops v1's CMS: the site has no backend at all.
+| Version | What it is | Built with |
+|---|---|---|
+| **v1** | A dark site that scrolls one section at a time: orbiting rings around the profile photo, a typewriter intro, an experience timeline, skills, certificates, testimonials, and a 3D Earth on the contact page. The content comes from Sanity CMS. Originally at sharad.pro. | Next.js 14 (Pages Router), Sanity, Tailwind CSS, Framer Motion, React Three Fiber |
+| **v2** | A data-first rewrite: every number cites the résumé line it comes from. Stat tiles count up, roles sit on a growth curve, a gauge shows the CGPA, and a smoky shader moves behind it all. The content moved into typed files. | Next.js 16, React 19, Tailwind CSS 4, Motion, visx, three.js |
+| **v3** (this one) | Three worlds with 3D objects you can play with, and original music for each. No backend at all. | Next.js 16 (static export), React 19, three.js, Web Audio |
+
+v3 keeps v2's idea of typed content files and drops v1's CMS.
 
 ## Contact
 
