@@ -15,8 +15,8 @@ export const profile = {
   timezone: "Asia/Kolkata",
   availability: "Open to interesting problems",
   email: "sharadrkushwah@gmail.com",
-  siteUrl: "https://sharad.pro",
-  resumeUrl: "./Sharad_Resume.pdf",
+  siteUrl: "https://sharad.space",
+  resumeUrl: "/Sharad_Resume.pdf",
   socials: [
     { label: "GitHub", href: "https://github.com/thevueeguy" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sharad-kushwah/" },
