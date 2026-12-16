@@ -256,7 +256,7 @@ Each version links to the other two from its Projects section. Where its own lin
 
 ![This site's own card in Sora, Rakugaki and Hanabi, each with its haiku](docs/screenshots/you-are-here.jpg)
 
-The side projects beside them say how long each really took, from its commits: 43 minutes on a Sunday, one night from 9 pm to 3 am, three and a half weeks.
+The side projects beside them say how long each really took, from its commits: 43 minutes on a Sunday, a Saturday night into Sunday lunch, and two sittings on a Sunday and a Tuesday.
 
 ## Contact
 
