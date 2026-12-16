@@ -386,6 +386,65 @@ li:nth-child(4n + 4) > .chip, .chip:nth-child(4n + 4) { background: var(--color-
   box-shadow: 3px 4px 0 -1px color-mix(in srgb, var(--color-ink) 22%, transparent);
 }
 
+/* How long a side project took, on a scrap of sticky note */
+.made-note {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  z-index: 2;
+  padding: 2px 10px 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+/* This site's own card: a sticky note taped to the page, with a doodled arrow */
+.here-note {
+  border-width: 2px;
+  rotate: -1.2deg;
+  box-shadow: var(--pop-x) var(--pop-y) 0 -1px var(--color-signal);
+}
+.here-last {
+  color: var(--accent-ink);
+  text-decoration: underline wavy var(--color-signal) 2px;
+  text-underline-offset: 6px;
+}
+.here-doodle {
+  position: absolute;
+  right: -6px;
+  bottom: -40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-signal);
+  rotate: -6deg;
+  pointer-events: none;
+}
+.here-arrow {
+  width: 46px;
+  height: 36px;
+  scale: -1 -1;
+  translate: 0 -10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 0.9s var(--ease-out-strong) 0.9s;
+}
+[data-in="true"] .here-arrow {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .here-arrow {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
 /* ─── Buttons: ink outline, marker fill, a sticker shadow that you press flat ─── */
 .btn {
   display: inline-flex;

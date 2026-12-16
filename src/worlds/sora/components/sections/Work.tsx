@@ -1,4 +1,5 @@
-import { projects, sideProjects } from "@/content/projects";
+import { projects, sideProjects, portfolios, CURRENT_PORTFOLIO } from "@/content/projects";
+import Haiku from "@/shared/Haiku";
 import SectionHead from "./SectionHead";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
@@ -79,8 +80,9 @@ export default function Work() {
           </p>
           <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
             {sideProjects.map((s, i) => (
-              <Reveal as="li" key={s.name} delay={i * 70} className="card group relative p-5 transition-[translate] duration-300 hover:-translate-y-1 md:p-7">
-                <a href={s.href} target="_blank" rel="noreferrer" className="block after:absolute after:inset-0 after:content-['']">
+              <Reveal as="li" key={s.name} delay={i * 70} className="card group relative flex flex-col p-5 transition-[translate] duration-300 hover:-translate-y-1 md:p-7">
+                <p className="made">{s.made}</p>
+                <a href={s.href} target="_blank" rel="noreferrer" className="mt-3 block after:absolute after:inset-0 after:content-['']">
                   <h3 className="display text-[26px] !leading-none md:text-[30px]">
                     {s.name}
                     <span aria-hidden className="ml-1.5 inline-block text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
@@ -90,12 +92,69 @@ export default function Work() {
                   <p className="mt-3 text-small leading-relaxed text-ink-soft">{s.note}</p>
                 </a>
                 {"demo" in s && (
-                  <a href={s.demo} target="_blank" rel="noreferrer" className="relative z-10 mt-4 inline-block text-small font-semibold text-signal underline-offset-4 hover:underline">
+                  <a href={s.demo} target="_blank" rel="noreferrer" className="relative z-10 mt-4 inline-block self-start text-small font-semibold text-signal underline-offset-4 hover:underline">
                     Live demo ↗
                   </a>
                 )}
               </Reveal>
             ))}
+          </ul>
+        </div>
+
+        <div className="mt-20 md:mt-28">
+          <p className="eyebrow">
+            <span className="eyebrow-dot" />
+            And this site, three times over
+          </p>
+          <p className="mt-3 max-w-[60ch] text-small leading-relaxed text-ink-soft">
+            Every portfolio I&apos;ve built is still online. Each one links to the other two, and leaves a haiku where its own link would be.
+          </p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
+            {portfolios.map((v, i) =>
+              v.id === CURRENT_PORTFOLIO ? (
+                <Reveal as="li" key={v.id} delay={i * 70} className="card here relative flex flex-col p-5 md:p-7">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="made">{v.started}</p>
+                      <h3 className="display mt-3 text-[26px] !leading-none md:text-[30px]">{v.name}</h3>
+                    </div>
+                    <span className="here-pin">
+                      <span className="here-dot" aria-hidden />
+                      You are here
+                    </span>
+                  </div>
+                  <Haiku
+                    world="sora"
+                    className="mt-5 flex-1"
+                    lineClassName="font-serif text-[23px] italic leading-[1.25] md:text-[26px]"
+                    lastLineClassName="accent"
+                  />
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {v.stack.map((t) => (
+                      <li key={t} className="chip">{t}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ) : (
+                <Reveal as="li" key={v.id} delay={i * 70} className="card group relative flex flex-col p-5 transition-[translate] duration-300 hover:-translate-y-1 md:p-7">
+                  <p className="made">{v.started}</p>
+                  <a href={v.href} target="_blank" rel="noreferrer" className="mt-3 block flex-1 after:absolute after:inset-0 after:content-['']">
+                    <h3 className="display text-[26px] !leading-none md:text-[30px]">
+                      {v.name}
+                      <span aria-hidden className="ml-1.5 inline-block text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                        ↗
+                      </span>
+                    </h3>
+                    <p className="mt-3 text-small leading-relaxed text-ink-soft">{v.note}</p>
+                  </a>
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {v.stack.map((t) => (
+                      <li key={t} className="chip">{t}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ),
+            )}
           </ul>
         </div>
       </div>

@@ -301,6 +301,74 @@ html.lenis body {
   border: 1px solid color-mix(in srgb, var(--color-sky) 22%, transparent);
 }
 
+/* When a project was made, read off its commit history */
+.made {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.made::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--grad);
+}
+/* The card for the site you're on: a gradient edge and a map pin */
+.card.here {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-card), var(--color-card)) padding-box,
+    var(--grad) border-box;
+}
+.here-pin {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 12px 6px 10px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 10px 24px -12px rgb(var(--shadow) / 0.5);
+}
+.here-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.here-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  animation: here-ping 1.8s var(--ease-out-strong) infinite;
+}
+@keyframes here-ping {
+  from {
+    opacity: 0.9;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .here-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* ─── Buttons ─── */
 .btn {
   display: inline-flex;

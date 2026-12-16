@@ -78,22 +78,88 @@ export const projects: Project[] = [
   },
 ];
 
-/** Side projects, from the GitHub profile README. */
+/**
+ * Side projects, from the GitHub profile README. `made` is read off each
+ * repo's commit history (first commit to last), so the time is real.
+ */
 export const sideProjects = [
   {
     name: "Joyzai Tree Visualizer",
-    note: "Angular app that turns any JSON into an interactive, animated hierarchy.",
+    made: "43 minutes, one Sunday",
+    note: "Hand it any JSON and watch it grow into an interactive, animated tree. An Angular hobby build: four commits, 43 minutes from the first to the last.",
     href: "https://github.com/thevueeguy/joyzai-tree-visualizer",
     demo: "https://joyzai-tree-visualizer.vercel.app/",
   },
   {
     name: "Swipe Shop",
-    note: "Swipe-to-shop storefront: one React codebase shipped to web, iOS and Android via Capacitor.",
+    made: "One night, 9 pm to 3 am",
+    note: "Swipe right to buy. One React codebase, shipped to web, iOS and Android with Capacitor, between a Saturday-night first commit and a 3 am README fix.",
     href: "https://github.com/thevueeguy/swipe-shop",
   },
   {
     name: "Ridersspot",
-    note: "Bike reservation system with Spring Boot, MongoDB and JWT auth, plus a React client.",
+    made: "Three and a half weeks",
+    note: "Bike rentals with real accounts: Spring Boot, MongoDB and JWT behind a React client. Riders book and cancel; admins run the fleet. The serious one, at sixteen commits.",
     href: "https://github.com/thevueeguy/Ridersspot-spring",
   },
 ] as const;
+
+/**
+ * This portfolio, three times over. Every version is still live, and each
+ * one links to the other two. Where a site would link to itself, it leaves
+ * a haiku instead (see `hereHaiku`).
+ */
+export type PortfolioVersion = {
+  id: "v1" | "v2" | "v3";
+  name: string;
+  started: string;
+  note: string;
+  stack: string[];
+  href: string;
+};
+
+export const portfolios: PortfolioVersion[] = [
+  {
+    id: "v1",
+    name: "Portfolio v1",
+    started: "Nov 2022",
+    note: "The first one. A dark page that turns one section at a time: orbiting rings around the photo, a typewriter intro, and a 3D Earth beside the contact form. Fed by Sanity CMS.",
+    stack: ["Next.js 14", "Sanity", "Framer Motion", "three.js"],
+    href: "https://sharad-kushwah-01.vercel.app/",
+  },
+  {
+    id: "v2",
+    name: "Portfolio v2",
+    started: "Sep 2026",
+    note: "The data-first rewrite. Every number cites the résumé line it comes from, stats count up as you scroll, and a smoky shader drifts behind it all.",
+    stack: ["Next.js 16", "Tailwind CSS 4", "Motion", "visx"],
+    href: "https://sharad-kushwah-02.vercel.app/",
+  },
+  {
+    id: "v3",
+    name: "Portfolio v3",
+    started: "Dec 2026",
+    note: "Three worlds, sky, sketchbook and fireworks, with 3D scenes you can play with and music composed in code.",
+    stack: ["Next.js 16", "three.js", "Web Audio"],
+    href: "https://sharad-kushwah-03.vercel.app/",
+  },
+];
+
+/** The version you are reading right now. Its card gets a haiku, not a link. */
+export const CURRENT_PORTFOLIO: PortfolioVersion["id"] = "v3";
+
+/** 5-7-5, one per world and time of day, for the card of the site you are on. */
+export const hereHaiku = {
+  sora: {
+    day: ["Wide summer-blue sky", "a torii holds the sun", "you are under it"],
+    night: ["Neon city hums", "one torii glows tonight", "you are under it"],
+  },
+  rakugaki: {
+    day: ["Marker on paper", "a doodle in each margin", "you are in the sketch"],
+    night: ["Black paper, white pen", "a doodle in each margin", "you are in the sketch"],
+  },
+  hanabi: {
+    day: ["Red sun on washi", "ink still wet on each panel", "you are here, read on"],
+    night: ["Lanterns, then a boom", "the night sky opens for you", "you are here, look up"],
+  },
+} as const;

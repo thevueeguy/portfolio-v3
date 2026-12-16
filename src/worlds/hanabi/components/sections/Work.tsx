@@ -1,4 +1,6 @@
-import { projects, sideProjects } from "@/content/projects";
+import { projects, sideProjects, portfolios, CURRENT_PORTFOLIO } from "@/content/projects";
+import Haiku from "@/shared/Haiku";
+import Seal from "../art/Seal";
 import SectionHead from "./SectionHead";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
@@ -13,6 +15,8 @@ const SFX = [
   { text: "ザワザワ", sub: "zawa zawa · many voices at once" },
 ];
 const SHADOW = ["var(--blood)", "var(--orange)", "var(--ink)"];
+// Each portfolio is a volume of the same series
+const VOL = { v1: "第一巻", v2: "第二巻", v3: "第三巻" } as const;
 
 /** Episode 02. Each project is a manga panel with a small scene that acts out what the work did. */
 export default function Work() {
@@ -115,7 +119,10 @@ export default function Work() {
                   <span className="ichimatsu side-pat" aria-hidden />
                 </div>
                 <div className="flex flex-1 flex-col p-5 md:p-6">
-                  <h3 className="display text-[30px] !leading-[0.95] md:text-[34px]">
+                  <p className="narr self-start text-[12px] font-bold tracking-[0.04em] md:text-[13px]">
+                    <span className="text-blood">⏱</span> {s.made}
+                  </p>
+                  <h3 className="display mt-4 text-[30px] !leading-[0.95] md:text-[34px]">
                     <a href={s.href} target="_blank" rel="noreferrer" className="after:absolute after:inset-0 after:content-['']">
                       {s.name}
                     </a>
@@ -132,6 +139,80 @@ export default function Work() {
                 </div>
               </Reveal>
             ))}
+          </ul>
+        </div>
+
+        {/* The series so far: every version of this site */}
+        <div className="mt-24 md:mt-36">
+          <Reveal>
+            <p className="ep">
+              <b>既刊</b>
+              <span>The series so far · this site, three times over</span>
+            </p>
+            <p className="mt-4 max-w-[60ch] text-small leading-relaxed text-ink-soft">
+              Every portfolio I&apos;ve built is still online. Each one links to the other two, and leaves a haiku where its own link would be.
+            </p>
+          </Reveal>
+          <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-6">
+            {portfolios.map((v, i) =>
+              v.id === CURRENT_PORTFOLIO ? (
+                <Reveal as="li" key={v.id} delay={i * 80} className="panel vol-here relative flex flex-col">
+                  <div className="side-head !bg-blood">
+                    <span className="jp text-[13px]">{VOL[v.id]} · 本作</span>
+                    <span className="text-[11px] font-bold tracking-[0.2em]">NOW READING</span>
+                  </div>
+                  <div className="relative flex flex-1 flex-col p-5 md:p-6">
+                    <div className="halftone-fade pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+                    <p className="ep relative !text-[11px]">
+                      <b>{v.started}</b>
+                    </p>
+                    <h3 className="display relative mt-3 text-[30px] !leading-[0.95] md:text-[34px]">{v.name}</h3>
+                    <Haiku
+                      world="hanabi"
+                      className="relative mt-4 flex-1"
+                      lineClassName="mincho text-[20px] font-bold leading-[1.35] md:text-[22px]"
+                      lastLineClassName="text-blood"
+                    />
+                    <ul className="relative mt-5 flex flex-wrap gap-1.5">
+                      {v.stack.map((t) => (
+                        <li key={t}>
+                          <span className="chip">{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Seal text="現在地" size={64} stamp className="absolute top-4 right-4 md:top-5 md:right-5" />
+                  </div>
+                </Reveal>
+              ) : (
+                <Reveal as="li" key={v.id} delay={i * 80} className="panel side group flex flex-col">
+                  <div className="side-head">
+                    <span className="jp text-[13px]">{VOL[v.id]}</span>
+                    <span className="ichimatsu side-pat" aria-hidden />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 md:p-6">
+                    <p className="ep !text-[11px]">
+                      <b>{v.started}</b>
+                    </p>
+                    <h3 className="display mt-3 text-[30px] !leading-[0.95] md:text-[34px]">
+                      <a href={v.href} target="_blank" rel="noreferrer" className="after:absolute after:inset-0 after:content-['']">
+                        {v.name}
+                      </a>
+                      <span aria-hidden className="ml-2 inline-block text-blood transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                        ↗
+                      </span>
+                    </h3>
+                    <p className="mt-3 flex-1 text-small leading-relaxed text-ink-soft">{v.note}</p>
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {v.stack.map((t) => (
+                        <li key={t}>
+                          <span className="chip">{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ),
+            )}
           </ul>
         </div>
       </div>

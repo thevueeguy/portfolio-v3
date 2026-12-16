@@ -1105,6 +1105,14 @@ html[data-intro] .enso-anim .enso-draw {
   background-size: 7px 7px;
 }
 
+/* This site's own volume: the one being read, in blood red */
+.vol-here {
+  --panel-shadow: var(--blood);
+}
+.vol-here .side-head {
+  color: var(--seal-ink);
+}
+
 /* ─── Skills ─── */
 .sheet {
   --panel-shadow: var(--ink);
