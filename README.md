@@ -167,7 +167,7 @@ There's no CMS or database. Every word lives in typed files in `src/content/`:
 | File | What it holds |
 |---|---|
 | `profile.ts` | Name, role, tagline, email, socials, about text |
-| `projects.ts` | The three main projects (each picks its 3D object) and the side stories |
+| `projects.ts` | The three main projects (each picks its 3D object), the side projects and how long each took, every version of this portfolio, and each world's haiku |
 | `experience.ts` | Roles, plus recognition and education |
 | `skills.ts` | Skills, grouped by the five interface layers |
 
@@ -251,6 +251,12 @@ This is the third version of my portfolio. All three are live.
 | **v3** (this one) | Three worlds with 3D objects you can play with, and original music for each. No backend at all. | Next.js 16 (static export), React 19, three.js, Web Audio |
 
 v3 keeps v2's idea of typed content files and drops v1's CMS.
+
+Each version links to the other two from its Projects section. Where its own link would be, it leaves a haiku instead, marked "you are here". In v3 every world writes its own, with one for day and one for night: a pinned card in Sora, a sticky note with a doodled arrow in Rakugaki, and the volume stamped 現在地 in Hanabi.
+
+![This site's own card in Sora, Rakugaki and Hanabi, each with its haiku](docs/screenshots/you-are-here.jpg)
+
+The side projects beside them say how long each really took, from its commits: 43 minutes on a Sunday, one night from 9 pm to 3 am, three and a half weeks.
 
 ## Contact
 
