@@ -16,7 +16,7 @@ import { paint } from "./palette";
  */
 const PEERS = [
   { lag: 9, off: [-0.42, -0.28], color: "ink" as const },
-  { lag: 4, off: [0.46, -0.18], color: "blueprint" as const },
+  { lag: 4, off: [0.46, -0.18], color: "sky" as const },
   { lag: 1.8, off: [0.05, 0.42], color: "inkSoft" as const },
 ];
 const NOTES: [number, number, number, number][] = [
@@ -47,7 +47,7 @@ export default function SyncCursors({ track, pointerEl }: { track: RefObject<HTM
       }),
     [],
   );
-  const lagMat = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "blueprint"), []);
+  const lagMat = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"), []);
   const selection = useRef<THREE.LineSegments>(null);
   const selMat = useMemo(() => paint(new THREE.LineBasicMaterial(), "signal"), []);
   const selGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 0.06, 1)), []);

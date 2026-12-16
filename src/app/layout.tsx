@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, Instrument_Serif, Dela_Gothic_One } from "next/font/google";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+// Display: expressive grotesque for headlines. Body: friendly geometric sans.
+// Serif italic: the one emphasised word in a headline. Dela Gothic One: the
+// Japanese accents (theme names and section marks), anime-poster style.
+const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
+const sans = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["italic"] });
+const jp = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
 
 export const metadata: Metadata = {
   title: `${profile.name} · ${profile.role}`,
@@ -21,8 +20,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f0ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1830" },
+    { media: "(prefers-color-scheme: light)", color: "#fff7ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0a22" },
   ],
 };
 
@@ -31,7 +30,7 @@ const noFlash = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="da
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${serif.variable} ${jp.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
       </head>

@@ -5,21 +5,16 @@ import { PALETTES, type ColorRole, type ThemeName } from "@/lib/theme";
  * Live colours for WebGL. Materials register the *role* they paint with,
  * so a theme switch repaints every object in place.
  */
-export const P: Record<ColorRole, THREE.Color> = {
-  paper: new THREE.Color(PALETTES.light.paper),
-  card: new THREE.Color(PALETTES.light.card),
-  ink: new THREE.Color(PALETTES.light.ink),
-  inkSoft: new THREE.Color(PALETTES.light.inkSoft),
-  blueprint: new THREE.Color(PALETTES.light.blueprint),
-  signal: new THREE.Color(PALETTES.light.signal),
-};
+export const P = Object.fromEntries(
+  (Object.keys(PALETTES.light) as ColorRole[]).map((k) => [k, new THREE.Color(PALETTES.light[k])]),
+) as Record<ColorRole, THREE.Color>;
 
 /**
  * How a "built" object reads per theme. On paper, a solid fill carries the
  * shape, so edges fade back. On a blueprint, fills sit close to the page,
  * so the chalk edges have to stay and carry it instead.
  */
-export const look = { edgeFade: 0.55, fill: 1 };
+export const look = { edgeFade: 0.55, fill: 1, dark: false };
 
 type Paintable = THREE.Material & { color: THREE.Color; emissive?: THREE.Color };
 const registry = new Map<Paintable, { role: ColorRole; emissive: boolean }>();
@@ -35,6 +30,7 @@ export function setPalette(name: ThemeName) {
   const pal = PALETTES[name];
   look.edgeFade = name === "dark" ? 0 : 0.55;
   look.fill = name === "dark" ? 0.6 : 1;
+  look.dark = name === "dark";
   (Object.keys(P) as ColorRole[]).forEach((k) => P[k].set(pal[k]));
   registry.forEach(({ role, emissive }, m) => {
     m.color.copy(P[role]);

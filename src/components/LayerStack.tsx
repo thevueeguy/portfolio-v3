@@ -90,22 +90,25 @@ export default function LayerStack() {
               cards.current[i] = c;
             }}
             style={{ zIndex: i + 1 }}
-            className={`relative -mt-3 grid gap-3 rounded-[14px] border bg-card px-5 py-5 first:mt-0 sm:grid-cols-[88px_1fr_auto] sm:items-center sm:gap-6 sm:px-6 ${
-              on ? "border-signal" : "border-ink/12"
+            className={`card relative -mt-3 grid gap-3 !rounded-(--radius-sm) px-5 py-5 first:mt-0 sm:grid-cols-[64px_1fr_auto] sm:items-center sm:gap-6 sm:px-6 ${
+              on ? "!border-signal" : ""
             } transition-colors duration-150`}
           >
-            <span className={`font-mono text-[11px] uppercase tracking-[0.08em] ${on ? "text-signal" : "text-blueprint"}`}>
-              {l.id}
-              {i === 0 && " · top"}
-              {i === layers.length - 1 && " · base"}
+            <span
+              className={`grid h-10 w-10 place-items-center rounded-full text-small font-bold tabular-nums transition-colors duration-200 ${
+                on ? "text-white" : "bg-paper text-ink-soft"
+              }`}
+              style={on ? { background: "var(--grad)" } : undefined}
+            >
+              {layers.length - i}
             </span>
             <div>
-              <h3 className="font-display text-[30px] leading-none">{l.name}</h3>
-              <p className="mt-1.5 text-[14px] text-ink-soft">{l.note}</p>
+              <h3 className="display text-[28px] !leading-none md:text-[32px]">{l.name}</h3>
+              <p className="mt-1.5 text-small text-ink-soft">{l.note}</p>
             </div>
-            <ul className="flex flex-wrap gap-1.5 sm:justify-end">
+            <ul className="flex flex-wrap gap-1.5 sm:max-w-[420px] sm:justify-end">
               {l.skills.map((s) => (
-                <li key={s} className="rounded-full border border-ink/10 bg-paper px-2.5 py-1 text-[12.5px] text-ink">
+                <li key={s} className="chip">
                   {s}
                 </li>
               ))}

@@ -1,51 +1,58 @@
 import { profile } from "@/content/profile";
 import LayersMark from "../LayersMark";
 import ThemeToggle from "../ThemeToggle";
+import MobileDock from "../MobileDock";
+import ScrollProgress from "../ScrollProgress";
 
-const links = [
-  { n: "01", label: "Work", href: "#work" },
-  { n: "02", label: "Layers", href: "#layers" },
-  { n: "03", label: "Experience", href: "#experience" },
-  { n: "04", label: "Contact", href: "#contact" },
-];
+export const sections = [
+  { id: "work", label: "Work", jp: "作品" },
+  { id: "skills", label: "Skills", jp: "技" },
+  { id: "experience", label: "Journey", jp: "歩み" },
+  { id: "contact", label: "Contact", jp: "連絡" },
+] as const;
 
+/**
+ * Desktop: a glass bar with the links in a floating pill.
+ * Phone: a slim top bar (name + theme), and the links move to a thumb-reach
+ * dock at the bottom of the screen (MobileDock).
+ */
 export default function Nav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/[0.06] bg-paper/80 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-[var(--gutter)] md:grid md:grid-cols-[1fr_auto_1fr]">
-        <a href="#top" className="flex items-center gap-2.5 justify-self-start">
-          <LayersMark className="h-6 w-6" />
-          <span className="whitespace-nowrap text-[15px] font-medium tracking-tight">
-            <span className="sm:hidden">{profile.shortName}</span>
-            <span className="hidden sm:inline">{profile.name}</span>
-          </span>
-        </a>
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="group flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[14px] text-ink-soft transition-colors duration-150 hover:text-ink"
-              >
-                <span className="font-mono text-[10px] text-blueprint">{l.n}</span>
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-2 justify-self-end">
-          <ThemeToggle />
-          <a
-            href="#contact"
-            className="group rounded-full bg-ink px-4 py-2 text-[14px] text-card transition-[background-color,scale] duration-150 hover:bg-signal active:scale-[0.97]"
-          >
-            <span className="roll">
-              <span>Let&apos;s build</span>
-              <span aria-hidden>Let&apos;s build</span>
+    <>
+      <header className="fixed inset-x-0 top-0 z-40 h-(--nav-h) border-b border-line bg-paper/70 backdrop-blur-xl">
+        <nav aria-label="Primary" className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-(--gutter) md:grid md:grid-cols-[1fr_auto_1fr]">
+          <a href="#top" className="flex items-center gap-2.5 justify-self-start">
+            <LayersMark className="h-7 w-7" />
+            <span className="display text-[20px] leading-none tracking-[-0.02em] md:text-[21px]">
+              <span className="md:hidden">{profile.shortName}</span>
+              <span className="hidden md:inline">{profile.name}</span>
             </span>
           </a>
-        </div>
-      </nav>
-    </header>
+          <ul className="hidden items-center gap-1 rounded-full border border-line bg-card/60 p-1 md:flex">
+            {sections.map((l) => (
+              <li key={l.id}>
+                <a
+                  href={`#${l.id}`}
+                  className="block rounded-full px-4 py-2 text-small font-semibold text-ink-soft transition-colors duration-150 hover:bg-paper hover:text-ink"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-2 justify-self-end">
+            <ThemeToggle />
+            <a href="#contact" className="group btn btn-primary hidden !px-5 !py-2.5 text-small md:inline-flex">
+              <span className="roll">
+                <span>Say hello</span>
+                <span aria-hidden>Say hello</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+        <ScrollProgress />
+      </header>
+      <MobileDock />
+    </>
   );
 }

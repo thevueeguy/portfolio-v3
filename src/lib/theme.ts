@@ -1,26 +1,33 @@
 import { createSignal } from "./store";
 
 /**
- * Two palettes, one idea. Light is drafting paper; dark is a cyanotype
- * blueprint. Every colour keeps its job in both (see DESIGN.md).
+ * Two anime-inspired palettes with the same roles (see DESIGN.md).
+ *   light = Hiru 昼: a summer afternoon sky, cream paper, sakura and sun.
+ *   dark  = Yoru 夜: a neon city night, violet ink, cyan and pink light.
  * Keep in sync with the CSS variables in globals.css.
  */
 export const PALETTES = {
   light: {
-    paper: "#F2F0EA",
-    card: "#FBFAF7",
-    ink: "#1A1916",
-    inkSoft: "#5C5A54",
-    blueprint: "#2F5BEA",
-    signal: "#FF4A1C",
+    paper: "#FFF7EE",
+    card: "#FFFFFF",
+    ink: "#17123D",
+    inkSoft: "#5E5880",
+    sky: "#2F6BFF",
+    signal: "#FF3B6B",
+    sun: "#FFB627",
+    petal: "#FF9DB8",
+    beam: "#1E1748",
   },
   dark: {
-    paper: "#0C1830",
-    card: "#13234A",
-    ink: "#E8EEF9",
-    inkSoft: "#9DAECB",
-    blueprint: "#7FA2FF",
-    signal: "#FF5A2E",
+    paper: "#0D0A22",
+    card: "#1A1442",
+    ink: "#F5F2FF",
+    inkSoft: "#ABA4D8",
+    sky: "#5CE1FF",
+    signal: "#FF4D9D",
+    sun: "#FFD447",
+    petal: "#FF8FC8",
+    beam: "#3B2D8F",
   },
 } as const;
 

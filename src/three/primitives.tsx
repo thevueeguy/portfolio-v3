@@ -22,7 +22,7 @@ export function useBuildMaterials(color: ColorRole = "card"): BuildMaterials {
   return useMemo(
     () => ({
       fill: paint(new THREE.MeshStandardMaterial({ transparent: true, opacity: 0, roughness: 0.85, metalness: 0 }), color),
-      edge: paint(new THREE.LineBasicMaterial({ transparent: true, opacity: 1 }), "blueprint"),
+      edge: paint(new THREE.LineBasicMaterial({ transparent: true, opacity: 1 }), "sky"),
     }),
     [color],
   );
@@ -32,7 +32,7 @@ export function useBuildMaterials(color: ColorRole = "card"): BuildMaterials {
 export function applyBuild(m: BuildMaterials, b: number, maxFill = 0.97) {
   m.fill.opacity = 0.02 + b * (maxFill * look.fill - 0.02);
   m.fill.depthWrite = b > 0.55 && look.fill === 1;
-  m.edge.color.copy(P.blueprint).lerp(P.ink, b * 0.8);
+  m.edge.color.copy(P.sky).lerp(P.ink, b * 0.8);
   m.edge.opacity = 1 - b * look.edgeFade;
 }
 

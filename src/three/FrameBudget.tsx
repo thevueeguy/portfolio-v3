@@ -36,12 +36,12 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
     () =>
       Array.from({ length: N }, () => ({
         fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), "card"),
-        edge: paint(new THREE.LineBasicMaterial({ transparent: true }), "blueprint"),
+        edge: paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"),
       })),
     [],
   );
-  const budgetMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false }), "blueprint"), []);
-  const budgetEdge = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "blueprint"), []);
+  const budgetMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false }), "sky"), []);
+  const budgetEdge = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"), []);
   const splitMat = useMemo(() => paint(new THREE.MeshStandardMaterial({ roughness: 0.5 }), "signal"), []);
   const split = useRef<THREE.Group>(null);
   const st = useRef({ split: 0.5 });

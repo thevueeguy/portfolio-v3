@@ -6,14 +6,14 @@ import HeroStack from "@/three/HeroStack";
 import SystemGrid from "@/three/SystemGrid";
 import FrameBudget from "@/three/FrameBudget";
 import SyncCursors from "@/three/SyncCursors";
-import Portal from "@/three/Portal";
+import Torii from "@/three/Torii";
 
 const objects = {
   hero: HeroStack,
   system: SystemGrid,
   frames: FrameBudget,
   sync: SyncCursors,
-  portal: Portal,
+  portal: Torii,
 };
 
 export type StageKind = keyof typeof objects;

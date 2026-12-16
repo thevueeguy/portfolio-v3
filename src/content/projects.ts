@@ -38,7 +38,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Design systems", "Accessibility"],
     object: "system",
-    hint: "Push the tiles off the grid. The system puts them back.",
+    hint: "Push the tiles out of line. The system puts them back.",
   },
   {
     slug: "kloudspot-refactor",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     ],
     stack: ["AngularJS", "D3.js", "Gulp", "Node.js", "Express"],
     object: "frames",
-    hint: "Your pointer is the refactor. Left of it: before. Right: after.",
+    hint: "Slide across: everything ahead of you gets lighter.",
   },
   {
     slug: "agent-workflow-ui",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Server-Sent Events", "LLM UI"],
     object: "sync",
-    hint: "Move around. Every stream follows at its own latency.",
+    hint: "Move around. Every live stream follows at its own pace.",
   },
 ];
 

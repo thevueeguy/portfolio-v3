@@ -6,11 +6,14 @@ export const profile = {
   name: "Sharad Kushwah",
   shortName: "Sharad",
   role: "Senior Frontend Engineer",
+  /** Kana for the decorative vertical name in the hero. */
+  kana: "シャラド・クシュワハ",
+  company: "Sense",
   tagline:
-    "I build interfaces layer by layer: design-system components, AI agent UIs that stream real-time state, and data visualisation that survives real data.",
+    "I design and build interfaces that feel alive: design systems teams love, AI agent experiences that stream in real time, and data stories that survive real data.",
   location: "India",
   timezone: "Asia/Kolkata",
-  availability: "Open to interesting frontend problems",
+  availability: "Open to interesting problems",
   email: "sharadrkushwah@gmail.com",
   siteUrl: "https://sharad.pro",
   resumeUrl: "./Sharad_Resume.pdf",

@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import Stage3D from "../Stage3D";
-import Scramble from "../Scramble";
+import Reveal from "../Reveal";
 
-/** 04: Next. The slabs assemble into a door; the call to action sits inside it. */
+/** The last scene: a gate to whatever we make next, in sakura weather. */
 export default function Contact() {
   const section = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
@@ -20,67 +20,65 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={section} className="relative overflow-hidden px-[var(--gutter)] pt-28 pb-16 md:pt-40 md:pb-20">
-      <div className="mx-auto max-w-[1400px]">
-        <p className="flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.08em]">
-          <span className="text-blueprint">04</span>
-          <span className="h-px w-8 bg-blueprint/50" />
-          <Scramble text="Next" className="text-ink-soft" />
-        </p>
-        <div className="relative mx-auto mt-6 grid place-items-center">
-          <Stage3D
-            kind="portal"
-            track={section}
-            label="Layer slabs assembling into a ring-shaped door. It turns toward your pointer and opens as you move to its centre."
-            className="h-[min(78vw,640px)] w-full max-w-[900px]"
-          />
-          <div className="pointer-events-none absolute inset-0 z-30 grid place-items-center text-center">
-            <div className="pointer-events-auto">
-              <h2 className="font-display text-[clamp(44px,7vw,104px)] leading-[0.92] tracking-[-0.015em]">
-                Let&apos;s build
-                <br />
-                <em className="text-blueprint">the next layer.</em>
-              </h2>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={copy}
-                  className="group rounded-full bg-signal px-5 py-2.5 text-[15px] text-white transition-[scale] duration-150 active:scale-[0.97]"
-                >
-                  <span className="roll">
-                    <span>{copied ? "Copied ✓" : profile.email}</span>
-                    <span aria-hidden>{copied ? "Copied ✓" : "Copy email"}</span>
-                  </span>
-                </button>
-                <a
-                  href={profile.resumeUrl}
-                  className="rounded-full border border-ink/15 bg-card px-5 py-2.5 text-[15px] transition-[border-color,scale] duration-150 hover:border-ink/40 active:scale-[0.97]"
-                >
-                  Résumé (PDF)
-                </a>
-              </div>
-              <span role="status" aria-live="polite" className="sr-only">
-                {copied ? "Email copied to clipboard" : ""}
-              </span>
-            </div>
+    <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] pb-10 md:pt-(--section-y) md:pb-14">
+      <div className="hero-sky pointer-events-none absolute inset-x-0 bottom-0 h-full rotate-180 opacity-70" aria-hidden />
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="grid items-center gap-4 md:grid-cols-12 md:gap-10">
+          <div className="relative md:order-2 md:col-span-7">
+            <Stage3D
+              kind="portal"
+              track={section}
+              label="A torii gate assembling in front of a setting sun, with sakura petals that blow away from your pointer."
+              className="h-(--stage-contact) w-full"
+            />
+          </div>
+          <div className="relative z-10 md:order-1 md:col-span-5">
+            <Reveal as="p" className="eyebrow">
+              <span className="eyebrow-dot" />
+              <span className="tabular-nums text-ink">04</span>
+              <span>What&apos;s next</span>
+              <span className="jp text-sky">次へ</span>
+            </Reveal>
+            <Reveal as="h2" delay={60} className="display mt-4 text-h2 tracking-[-0.03em] md:mt-5">
+              Let&apos;s make something <span className="accent">beautiful.</span>
+            </Reveal>
+            <Reveal as="p" delay={120} className="mt-5 max-w-[40ch] text-lead leading-relaxed text-ink-soft">
+              Got a product that deserves a great interface, or a hard frontend problem? I&apos;d love to hear about it.
+            </Reveal>
+            <Reveal delay={180} className="mt-7 flex flex-wrap items-center gap-2.5 md:gap-3">
+              <button type="button" onClick={copy} className="group btn btn-primary max-w-full">
+                <span className="roll min-w-0">
+                  <span className="truncate">{copied ? "Copied ✓" : profile.email}</span>
+                  <span aria-hidden>{copied ? "Copied ✓" : "Copy email"}</span>
+                </span>
+              </button>
+              <a href={profile.resumeUrl} className="btn btn-ghost">
+                Résumé
+                <span aria-hidden className="text-signal">↓</span>
+              </a>
+            </Reveal>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? "Email copied to clipboard" : ""}
+            </span>
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {profile.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" className="chip !px-3.5 !py-2 !text-small transition-colors duration-150 hover:!border-signal">
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <footer className="mt-20 grid gap-6 border-t border-ink/15 pt-8 text-[13px] text-ink-soft md:grid-cols-3">
-          <ul className="flex gap-5">
-            {profile.socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="transition-colors duration-150 hover:text-signal">
-                  {s.label} ↗
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="md:text-center">
-            Designed &amp; built by {profile.name}. No CMS: every word lives in <code className="font-mono text-[12px]">/content</code>.
+        <footer className="mt-16 flex flex-col gap-2 border-t border-line pt-6 text-small text-ink-soft md:mt-24 md:flex-row md:items-center md:justify-between">
+          <p>
+            Designed &amp; built with care by <span className="font-semibold text-ink">{profile.name}</span>.
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] md:text-right">
-            © {new Date().getFullYear()} · {profile.location}
+          <p className="flex items-center gap-2">
+            <span className="jp text-[13px]">ありがとう</span>
+            <span>Thanks for scrolling · © {new Date().getFullYear()}</span>
           </p>
         </footer>
       </div>

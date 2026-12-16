@@ -1,64 +1,175 @@
 @import "tailwindcss";
 
-/* ─── Design tokens: see DESIGN.md. Colour has a job, in both themes. ─── */
+/* ═══════════════════════════════════════════════════════════════════════
+   Design tokens (see DESIGN.md). Two themes, one set of roles:
+     Hiru 昼 (light): a summer-afternoon anime sky
+     Yoru 夜 (dark):  a neon anime city at night
+   Size tokens are mobile-first and switch once, at the tablet breakpoint.
+   Components use these tokens instead of hard-coded sizes.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 @theme inline {
   --color-paper: var(--paper);
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-blueprint: var(--blueprint);
+  --color-sky: var(--sky);
   --color-signal: var(--signal);
+  --color-sun: var(--sun);
+  --color-line: var(--line);
+
+  /* Type scale → utilities: text-hero, text-h2, text-h3, text-stat, text-lead, text-body, text-small, text-tiny */
+  --text-hero: var(--fs-hero);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-stat: var(--fs-stat);
+  --text-lead: var(--fs-lead);
+  --text-body: var(--fs-body);
+  --text-small: var(--fs-small);
+  --text-tiny: var(--fs-tiny);
 }
 
 @theme {
-  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-jp: var(--font-dela), "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
 
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Light: drafting paper */
+/* ─── Sizes: phone first ─── */
 :root {
-  --gutter: clamp(20px, 4vw, 56px);
-  --paper: #f2f0ea;
-  --card: #fbfaf7;
-  --ink: #1a1916;
-  --ink-soft: #5c5a54;
-  --blueprint: #2f5bea;
-  --signal: #ff4a1c;
-  --grid: color-mix(in srgb, var(--blueprint) 9%, transparent);
-  --shadow: 26 25 22;
+  --gutter: 20px;
+  --nav-h: 60px;
+  --dock-h: 64px; /* bottom dock, phones only */
+  --section-y: 88px;
+  --radius: 22px;
+  --radius-sm: 14px;
+
+  --fs-hero: clamp(46px, 13.5vw, 64px);
+  --fs-h2: clamp(38px, 10.5vw, 52px);
+  --fs-h3: 28px;
+  --fs-stat: 30px;
+  --fs-lead: 17px;
+  --fs-body: 15.5px;
+  --fs-small: 13.5px;
+  --fs-tiny: 12px;
+
+  --stage-hero: 38svh;
+  --stage-work: 300px;
+  --stage-contact: min(88vw, 360px);
+  --hero-scroll: 170vh;
+}
+
+/* ─── Sizes: tablet and up ─── */
+@media (min-width: 768px) {
+  :root {
+    --gutter: clamp(28px, 4vw, 64px);
+    --nav-h: 72px;
+    --dock-h: 0px;
+    --section-y: 150px;
+    --radius: 28px;
+    --radius-sm: 16px;
+
+    --fs-hero: clamp(64px, 8.4vw, 136px);
+    --fs-h2: clamp(52px, 6.4vw, 104px);
+    --fs-h3: clamp(30px, 2.8vw, 40px);
+    --fs-stat: 40px;
+    --fs-lead: 19px;
+    --fs-body: 16.5px;
+    --fs-small: 14px;
+    --fs-tiny: 12.5px;
+
+    --stage-hero: 70svh;
+    --stage-work: 480px;
+    --stage-contact: 560px;
+    --hero-scroll: 200vh;
+  }
+}
+
+/* ─── Hiru 昼: summer afternoon ─── */
+:root {
+  --paper: #fff7ee;
+  --card: #ffffff;
+  --ink: #17123d;
+  --ink-soft: #5e5880;
+  --sky: #2f6bff;
+  --signal: #ff3b6b;
+  --sun: #ffb627;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --shadow: 47 33 120;
+  --on-signal: #ffffff;
+  --grad: linear-gradient(100deg, #ff3b6b 0%, #ff7a45 55%, #ffb627 100%);
+  --hero-bg:
+    radial-gradient(42% 46% at 82% 18%, #ffd6e2 0%, transparent 70%),
+    radial-gradient(38% 40% at 12% 8%, #ffffff 0%, transparent 72%),
+    radial-gradient(60% 55% at 40% 0%, #bfe0ff 0%, transparent 75%),
+    linear-gradient(180deg, #a9d4ff 0%, #dff0ff 32%, #fff7ee 78%);
+  --stars: none;
   color-scheme: light;
 }
 
-/* Dark: a cyanotype blueprint. Same roles, at night. */
+/* ─── Yoru 夜: neon night ─── */
 :root[data-theme="dark"] {
-  --paper: #0c1830;
-  --card: #13234a;
-  --ink: #e8eef9;
-  --ink-soft: #9daecb;
-  --blueprint: #7fa2ff;
-  --signal: #ff5a2e;
-  --grid: color-mix(in srgb, var(--blueprint) 11%, transparent);
-  --shadow: 2 6 18;
+  --paper: #0d0a22;
+  --card: #1a1442;
+  --ink: #f5f2ff;
+  --ink-soft: #aba4d8;
+  --sky: #5ce1ff;
+  --signal: #ff4d9d;
+  --sun: #ffd447;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --shadow: 0 0 0;
+  --on-signal: #ffffff;
+  --grad: linear-gradient(100deg, #ff4d9d 0%, #b06bff 50%, #5ce1ff 100%);
+  --hero-bg:
+    radial-gradient(40% 42% at 84% 14%, rgb(255 77 157 / 0.38) 0%, transparent 70%),
+    radial-gradient(46% 44% at 10% 26%, rgb(92 225 255 / 0.2) 0%, transparent 72%),
+    radial-gradient(70% 60% at 50% 0%, #2a1a6e 0%, transparent 78%),
+    linear-gradient(180deg, #160f3d 0%, #0d0a22 72%);
+  --stars:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 58% 22%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 30%, #bdf3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 36%, #fff 50%, transparent 51%);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0c1830;
-    --card: #13234a;
-    --ink: #e8eef9;
-    --ink-soft: #9daecb;
-    --blueprint: #7fa2ff;
-    --signal: #ff5a2e;
-    --grid: color-mix(in srgb, var(--blueprint) 11%, transparent);
-    --shadow: 2 6 18;
+    --paper: #0d0a22;
+    --card: #1a1442;
+    --ink: #f5f2ff;
+    --ink-soft: #aba4d8;
+    --sky: #5ce1ff;
+    --signal: #ff4d9d;
+    --sun: #ffd447;
+    --line: color-mix(in srgb, var(--ink) 14%, transparent);
+    --shadow: 0 0 0;
+    --on-signal: #ffffff;
+    --grad: linear-gradient(100deg, #ff4d9d 0%, #b06bff 50%, #5ce1ff 100%);
+    --hero-bg:
+      radial-gradient(40% 42% at 84% 14%, rgb(255 77 157 / 0.38) 0%, transparent 70%),
+      radial-gradient(46% 44% at 10% 26%, rgb(92 225 255 / 0.2) 0%, transparent 72%),
+      radial-gradient(70% 60% at 50% 0%, #2a1a6e 0%, transparent 78%),
+      linear-gradient(180deg, #160f3d 0%, #0d0a22 72%);
+    --stars:
+      radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 32% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 58% 22%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 74% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 90% 30%, #bdf3ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 40%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 36%, #fff 50%, transparent 51%);
     color-scheme: dark;
   }
 }
 
-/* Switching themes must not animate anything (DESIGN.md › Motion rules) */
+/* Switching themes must not animate anything (DESIGN.md › Motion) */
 .theme-switching,
 .theme-switching * {
   transition: none !important;
@@ -69,26 +180,41 @@ html {
   color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
 }
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--fs-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
+  padding-bottom: var(--dock-h);
+}
+
+/* A whisper of film grain over everything: cel-animation texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 ::selection {
   background: var(--color-signal);
-  color: #fff;
+  color: var(--on-signal);
 }
 
 /* Focus = live → signal colour. Box-shadow so it follows the radius. */
 :focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-signal);
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 /* Lenis */
@@ -103,68 +229,112 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ─── Drafting paper: a faint blueprint grid that's strongest at the top (blueprint) ─── */
-.drafting {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
-  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+@layer components {
+/* ─── Type styles ─── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 96, "opsz" 72;
+  letter-spacing: -0.022em;
+  line-height: 0.95;
 }
-
-/* Registration marks in the corners of a framed area */
-.reg {
-  position: relative;
+/* The emphasis word in a headline: italic serif, painted with the theme gradient */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.06em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.reg::before,
-.reg::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  border-color: var(--color-blueprint);
-  opacity: 0.6;
-}
-.reg::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-.reg::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
-}
-
-/* Dimension line: |←—— label ——→| */
-.dim {
-  display: flex;
+/* Small heading above a title: friendly, not a spec sheet */
+.eyebrow {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-blueprint);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-ink-soft);
 }
-.dim::before,
-.dim::after {
-  content: "";
-  flex: 1;
-  height: 7px;
-  border-top: 1px solid currentColor;
-  opacity: 0.55;
-  translate: 0 3px;
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--grad);
 }
-.dim::before {
-  border-left: 1px solid currentColor;
+.jp {
+  font-family: var(--font-jp);
+  font-weight: 400;
+  letter-spacing: 0.04em;
 }
-.dim::after {
-  border-right: 1px solid currentColor;
+
+/* ─── Surfaces ─── */
+.hero-sky {
+  background-image: var(--stars), var(--hero-bg);
+  mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+}
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 rgb(var(--shadow) / 0.04),
+    0 24px 48px -28px rgb(var(--shadow) / 0.22);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-sky) 10%, var(--color-card));
+  color: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-sky) 22%, transparent);
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-size: var(--fs-body);
+  font-weight: 650;
+  transition:
+    scale 0.15s ease,
+    box-shadow 0.3s var(--ease-out-strong),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn:active {
+  scale: 0.97;
+}
+.btn-primary {
+  color: var(--on-signal);
+  background: var(--grad);
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--color-signal) 70%, transparent);
+}
+.btn-ghost {
+  background: color-mix(in srgb, var(--color-card) 70%, transparent);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(10px);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    box-shadow: 0 16px 36px -10px color-mix(in srgb, var(--color-signal) 85%, transparent);
+  }
+  .btn-ghost:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+}
+
 }
 
 /* Text-roll button: the label rolls up and a copy rolls in */
@@ -176,6 +346,7 @@ html.lenis body {
   overflow: hidden;
 }
 .roll > span {
+  flex-shrink: 0;
   transition: translate 0.45s var(--ease-out-strong);
 }
 @media (hover: hover) {
@@ -187,7 +358,7 @@ html.lenis body {
 /* Reveal on scroll (set by the Reveal component) */
 .reveal {
   opacity: 0;
-  translate: 0 18px;
+  translate: 0 22px;
   transition:
     opacity 0.9s var(--ease-out-strong),
     translate 0.9s var(--ease-out-strong);
