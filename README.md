@@ -1,6 +1,6 @@
 # Interfaces that feel alive
 
-The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense.
+The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense. Live at **[sharad.space](https://sharad.space)**.
 
 Every interface is a stack of layers: grid, layout, components, type, interaction. The site tells that story in five scenes, each with a 3D object your pointer can play with. You can read it in **three worlds**. Switch between them from the corner of any page. Each world has its own type, colour and 3D treatment, a day and a night theme, and its own original music:
 
@@ -177,6 +177,18 @@ The design rules (colours, type, size tokens, mobile, motion) are in [`DESIGN.md
 - The fireworks canvas and the music pause when the tab is hidden. Phones get fewer rockets.
 - Instrument notes are rendered once, on first use, so a note is just a buffer playing.
 - `prefers-reduced-motion` turns off the intro, fireworks, wipes, smooth scrolling and idle loops. Objects appear already built.
+
+## Earlier versions
+
+This is the third version of my portfolio.
+
+| Version | Repository | Built with | Status |
+|---|---|---|---|
+| v1 | [`sharad-kushwah-portfolio`](https://github.com/thevueeguy/sharad-kushwah-portfolio) | Next.js 14 (Pages Router), Sanity CMS, Framer Motion, a 3D Earth | Previous site, [sharad.pro](https://sharad.pro) |
+| v2 | `portfolio-v2` (private) | Next.js 16, React 19, Tailwind CSS 4, Motion, visx charts | A rewrite that was never launched |
+| **v3** (this one) | `portfolio-v3` | Next.js 16 static export, three.js, Web Audio; no CMS | **Current**, [sharad.space](https://sharad.space) |
+
+v3 keeps v2's idea of typed content files and drops v1's CMS: the site has no backend at all.
 
 ## Contact
 
