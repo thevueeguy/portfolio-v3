@@ -9,14 +9,13 @@ import AssembleCaption from "../AssembleCaption";
 
 /**
  * The opening scene. A tall section with a pinned stage: scrolling through it
- * assembles the exploded interface into one finished screen, under an anime
- * sky (day) or a starry neon night.
+ * assembles the exploded interface into one finished screen: pencil
+ * underdrawing first, then marker colour, then ink.
  */
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   return (
     <section id="top" ref={section} className="relative h-(--hero-scroll)">
-      <div className="hero-sky pointer-events-none absolute inset-x-0 top-0 h-[130vh]" aria-hidden />
       <div className="sticky top-0 flex h-[100svh] flex-col px-(--gutter) pt-[calc(var(--nav-h)+12px)] pb-[calc(var(--dock-h)+28px)] md:pb-8">
         <span
           aria-hidden
@@ -27,20 +26,20 @@ export default function Hero() {
         <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-center items-center gap-3 md:grid-cols-12 md:gap-8">
           {/* Words */}
           <div className="relative z-10 md:col-span-6">
-            <p className="eyebrow rounded-full border border-line bg-card/60 py-1.5 pr-3.5 pl-2 backdrop-blur">
+            <p className="eyebrow -rotate-1 rounded-(--r-sketch-sm) border-[1.5px] border-ink bg-card py-1 pr-3.5 pl-2.5 text-ink-soft shadow-[2px_3px_0_0_var(--color-t-pink)]">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-signal/50 motion-reduce:animate-none" />
-                <span className="eyebrow-dot relative !h-2.5 !w-2.5" />
+                <span className="relative h-2.5 w-2.5 rounded-full border border-ink bg-signal" />
               </span>
               <span>
                 Hi, I&apos;m <span className="text-ink">{profile.shortName}</span>
                 <span className="hidden sm:inline"> · {profile.role} at {profile.company}</span>
               </span>
             </p>
-            <h1 className="display mt-4 text-hero tracking-[-0.03em] md:mt-6">
+            <h1 className="display mt-4 text-hero md:mt-6">
               Interfaces
               <br />
-              that feel <span className="accent">alive.</span>
+              that feel <span className="accent accent-draw" data-in="true">alive.</span>
             </h1>
             <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead">{profile.tagline}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-8 md:gap-3">
@@ -64,8 +63,16 @@ export default function Hero() {
               track={section}
               label="An interface shown as five exploded layers: grid, layout, components, type and interaction. It comes together as you scroll."
               className="h-(--stage-hero) w-full"
+              swatch={{ colors: ["var(--sun)", "var(--signal)"], seed: 3, angle: -22, size: [0.84, 0.74], offset: [-30, 10] }}
             />
             <LayerLegend />
+            <p aria-hidden className="hand pointer-events-none absolute -top-2 right-[150px] hidden rotate-[-4deg] text-[17px] font-semibold text-ink-soft lg:flex lg:items-end lg:gap-1">
+              psst, hover a layer
+              <svg viewBox="0 0 60 40" className="h-8 w-12 translate-y-3 text-signal" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 6c18-2 34 6 44 26" />
+                <path d="M38 28l10 5 3-11" />
+              </svg>
+            </p>
           </div>
         </div>
 
@@ -91,15 +98,14 @@ function LayerLegend() {
               onMouseLeave={() => activeLayer.set(-1)}
               onFocus={() => activeLayer.set(idx)}
               onBlur={() => activeLayer.set(-1)}
-              className={`flex w-full items-center gap-2.5 rounded-full py-1.5 pr-3.5 pl-2 text-left text-small font-semibold transition-[background-color,color,translate] duration-200 ${
-                on ? "-translate-x-1.5 bg-card text-ink shadow-[0_8px_24px_-12px_rgb(var(--shadow)/0.4)]" : "text-ink-soft"
+              className={`flex w-full items-center gap-2.5 rounded-(--r-sketch-sm) border-[1.5px] py-1 pr-3.5 pl-1.5 text-left text-small font-semibold transition-[background-color,color,translate,box-shadow] duration-200 ${
+                on ? "-translate-x-1.5 border-ink bg-card text-ink shadow-[3px_4px_0_0_var(--pop)]" : "border-transparent text-ink-soft"
               }`}
             >
               <span
-                className={`grid h-6 w-6 place-items-center rounded-full text-[11px] tabular-nums transition-colors duration-200 ${
-                  on ? "text-white" : "bg-card/70 text-ink-soft"
+                className={`hand grid h-6 w-6 place-items-center rounded-full border-[1.5px] text-[12px] font-bold tabular-nums transition-colors duration-200 ${
+                  on ? "border-ink bg-signal text-on-signal" : "border-line bg-card text-ink-soft"
                 }`}
-                style={on ? { background: "var(--grad)" } : undefined}
               >
                 {5 - i}
               </span>

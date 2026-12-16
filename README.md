@@ -2,7 +2,7 @@
 
 The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense.
 
-Every interface is a stack of layers: grid, layout, components, type, interaction. This site is built around that idea. It has a warm, anime-inspired look with a day and a night theme. Its 3D objects start as outlines and come together as you scroll, and each one reacts to your pointer in a way that acts out the work it represents.
+Every interface is a stack of layers: grid, layout, components, type, interaction. So is a marker illustration: pencil underdrawing, marker colour, fineliner ink. This site is drawn that way, with an anime-inspired day and night theme. Its 3D objects start as a blue-pencil sketch and get coloured in and inked as you scroll, and each one reacts to your pointer in a way that acts out the work it represents.
 
 ![Hero, Hiru (day) theme: the five interface layers, exploded](docs/screenshots/hero-day.jpg)
 
@@ -28,9 +28,14 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
   </tr>
 </table>
 
-## Two themes: Hiru 昼 and Yoru 夜
+## A marker illustration, in two sketchbooks
 
-**Hiru** (day) is a warm anime sky: cream paper, deep indigo ink, and a pink → orange → gold accent. **Yoru** (night) is a neon city night: deep violet, glowing pink → violet → cyan. Headlines are set in Bricolage Grotesque with one Instrument Serif italic accent word, and Japanese section names add the anime flavour.
+**Hiru 昼** (day) is cream sketchbook paper with alcohol markers and fineliner ink. **Yoru 夜** (night) is black paper with opaque paint markers and white gel pen.
+
+- The 3D objects are shaded like marker drawings: diagonal strokes with darker seams where they overlap, a deeper second pass on faces in shadow, cross-hatching in the darkest spots, and real-width ink outlines.
+- Behind each object sits a block of marker colour, built from overlapping strokes.
+- Cards are ink-outlined sheets with hand-cut corners and flat offset shadows; buttons are stickers you press flat; stats are sticky notes; work cards are held on with washi tape.
+- Headlines are set in Bricolage Grotesque, with one word hand-lettered in Shantell Sans on a highlighter swipe. Japanese section names add the anime flavour.
 
 The site follows your system setting until you pick a theme with the toggle, and then remembers your choice. Switching recolours every 3D material in place, without a reload.
 
@@ -82,8 +87,9 @@ Every number on the site is quoted from the résumé (`public/Sharad_Resume.pdf`
 src/
   content/        ← the words (typed, no CMS)
   three/          ← 3D objects, all built from one "layer slab" material
-    primitives    ← Slab, outline→built material, responsive camera, pointer→plane raycast
-    palette       ← live theme colours: repaints every material on theme switch
+    primitives    ← Slab, pencil→inked material, responsive camera, pointer→plane raycast
+    palette       ← live theme colours + the marker shader patch (strokes, passes, hatching)
+    ink           ← fineliner edges: real line widths that overshoot each corner
     HeroStack     ← 00: exploded interface; scroll assembles it, pointer inspects a layer
     SystemGrid    ← design system: pointer knocks tiles off-grid, springs snap them back
     FrameBudget   ← refactor: pointer splits the timeline into before and after
@@ -91,11 +97,12 @@ src/
     Torii         ← contact: a gate rises before the sun; the pointer is a gust through the petals
   components/
     Scene         ← ONE fixed WebGL canvas; every object is a drei <View> in its DOM slot
-    Stage3D       ← a DOM slot for a 3D object
+    Stage3D       ← a DOM slot for a 3D object, with an optional marker swatch behind it
+    MarkerSwatch  ← a block of marker colour made of overlapping strokes
     ThemeToggle   ← 昼 Hiru / 夜 Yoru switch, synced with the OS setting
     LayerStack    ← skills cards with a Gaussian "pull from the pile" hover
     MobileDock    ← phone navigation at thumb reach, highlights the current section
-    ScrollProgress← gradient reading-progress line under the nav
+    ScrollProgress← marker reading-progress line under the nav
   lib/            ← pointer store, scroll progress, tiny signal store, theme tokens
 ```
 

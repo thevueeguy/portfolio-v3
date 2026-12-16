@@ -3,6 +3,14 @@ import SectionHead from "./SectionHead";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
 
+const TINTS = ["tint-sun", "tint-mint", "tint-pink"] as const;
+const SWATCH: Record<string, [string, string]> = {
+  system: ["var(--sun)", "var(--signal)"],
+  frames: ["var(--mint)", "var(--signal)"],
+  sync: ["var(--signal)", "var(--sun)"],
+};
+const STATS = ["bg-t-sun", "bg-t-pink", "bg-t-sky"];
+
 /** Selected work. Each project is told through a small scene that plays out its idea. */
 export default function Work() {
   return (
@@ -24,13 +32,21 @@ export default function Work() {
           {projects.map((p, i) => (
             <article key={p.slug} className="grid items-center gap-6 md:grid-cols-12 md:gap-14">
               <div className={`md:col-span-7 ${i % 2 ? "md:order-1" : "md:order-2"}`}>
-                <figure className="card relative overflow-hidden">
-                  <span aria-hidden className="absolute top-4 left-5 z-10 text-tiny font-bold tabular-nums text-ink-soft md:top-5 md:left-6">
+                <figure className={`card ${TINTS[i % 3]} relative`}>
+                  <span aria-hidden className={`tape -top-3.5 ${i % 2 ? "right-10 rotate-[4deg]" : "left-10 -rotate-[5deg]"}`} style={{ "--tape": i % 2 ? "var(--sky)" : "var(--signal)" } as React.CSSProperties} />
+                  <span aria-hidden className="hand absolute top-4 left-5 z-10 text-[22px] font-bold tabular-nums text-ink md:top-5 md:left-6 md:text-[26px]">
                     {p.index.replace("01.", "0")}
                   </span>
-                  <Stage3D kind={p.object} label={`${p.kicker} demo: ${p.hint}`} className="h-(--stage-work) w-full" />
-                  <figcaption className="flex items-start gap-2.5 border-t border-line px-5 py-3.5 text-small text-ink-soft md:items-center md:px-6">
-                    <span className="mt-[3px] grid h-5 w-5 flex-none place-items-center rounded-full text-[10px] text-white md:mt-0" style={{ background: "var(--grad)" }} aria-hidden>
+                  <div className="overflow-hidden rounded-t-[inherit]">
+                    <Stage3D
+                      kind={p.object}
+                      label={`${p.kicker} demo: ${p.hint}`}
+                      className="h-(--stage-work) w-full"
+                      swatch={{ colors: SWATCH[p.object] ?? ["var(--sun)", "var(--signal)"], seed: 11 + i * 5, angle: i % 2 ? 18 : -20, size: [0.8, 0.78] }}
+                    />
+                  </div>
+                  <figcaption className="hand flex items-start gap-2.5 border-t-2 border-dashed border-ink/25 px-5 py-3.5 text-[15px] font-semibold text-ink-soft md:items-center md:px-6 md:text-[16px]">
+                    <span className="mt-[2px] grid h-6 w-6 flex-none place-items-center rounded-full border-[1.5px] border-ink bg-sun text-[11px] text-on-sun md:mt-0" aria-hidden>
                       ✦
                     </span>
                     {p.hint}
@@ -51,11 +67,11 @@ export default function Work() {
                 </Reveal>
                 <Reveal delay={80}>
                   <dl className="mt-6 grid grid-cols-3 gap-2 md:mt-8 md:gap-3">
-                    {p.outcome.map((o) => (
-                      <div key={o.label} className="rounded-(--radius-sm) border border-line bg-card/60 px-3 py-3 md:px-4 md:py-4">
+                    {p.outcome.map((o, k) => (
+                      <div key={o.label} className={`note ${STATS[k % 3]} ${k % 2 ? "rotate-[1.2deg]" : "-rotate-[1deg]"} px-3 py-3 md:px-4 md:py-4`}>
                         <dt className="sr-only">{o.label}</dt>
                         <dd className="display text-stat !leading-none tabular-nums">{o.value}</dd>
-                        <dd className="mt-1.5 text-tiny leading-snug text-ink-soft">{o.label}</dd>
+                        <dd className="hand mt-1.5 text-[13px] leading-snug font-semibold text-ink/75">{o.label}</dd>
                       </div>
                     ))}
                   </dl>
@@ -79,18 +95,18 @@ export default function Work() {
           </p>
           <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
             {sideProjects.map((s, i) => (
-              <Reveal as="li" key={s.name} delay={i * 70} className="card group relative p-5 transition-[translate] duration-300 hover:-translate-y-1 md:p-7">
+              <Reveal as="li" key={s.name} delay={i * 70} className={`card ${TINTS[(i + 1) % 3]} group relative p-5 md:p-7`}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="block after:absolute after:inset-0 after:content-['']">
                   <h3 className="display text-[26px] !leading-none md:text-[30px]">
                     {s.name}
-                    <span aria-hidden className="ml-1.5 inline-block text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    <span aria-hidden className="ml-1.5 inline-block text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12">
                       ↗
                     </span>
                   </h3>
                   <p className="mt-3 text-small leading-relaxed text-ink-soft">{s.note}</p>
                 </a>
                 {"demo" in s && (
-                  <a href={s.demo} target="_blank" rel="noreferrer" className="relative z-10 mt-4 inline-block text-small font-semibold text-signal underline-offset-4 hover:underline">
+                  <a href={s.demo} target="_blank" rel="noreferrer" className="hand relative z-10 mt-4 inline-block text-[15px] font-bold text-signal underline decoration-2 decoration-wavy underline-offset-4">
                     Live demo ↗
                   </a>
                 )}

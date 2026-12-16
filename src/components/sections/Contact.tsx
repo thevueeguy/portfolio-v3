@@ -21,7 +21,6 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] pb-10 md:pt-(--section-y) md:pb-14">
-      <div className="hero-sky pointer-events-none absolute inset-x-0 bottom-0 h-full rotate-180 opacity-70" aria-hidden />
       <div className="relative mx-auto max-w-[1440px]">
         <div className="grid items-center gap-4 md:grid-cols-12 md:gap-10">
           <div className="relative md:order-2 md:col-span-7">
@@ -30,16 +29,16 @@ export default function Contact() {
               track={section}
               label="A torii gate assembling in front of a setting sun, with sakura petals that blow away from your pointer."
               className="h-(--stage-contact) w-full"
+              swatch={{ colors: ["var(--sky)", "var(--mint)"], seed: 21, angle: -16, size: [0.82, 0.86], offset: [0, 10] }}
             />
           </div>
           <div className="relative z-10 md:order-1 md:col-span-5">
             <Reveal as="p" className="eyebrow">
-              <span className="eyebrow-dot" />
-              <span className="tabular-nums text-ink">04</span>
+              <span className="num text-[13px] tabular-nums">04</span>
               <span>What&apos;s next</span>
-              <span className="jp text-sky">次へ</span>
+              <span className="jp text-signal">次へ</span>
             </Reveal>
-            <Reveal as="h2" delay={60} className="display mt-4 text-h2 tracking-[-0.03em] md:mt-5">
+            <Reveal as="h2" delay={60} className="display mt-4 text-h2 md:mt-5">
               Let&apos;s make something <span className="accent">beautiful.</span>
             </Reveal>
             <Reveal as="p" delay={120} className="mt-5 max-w-[40ch] text-lead leading-relaxed text-ink-soft">
@@ -63,7 +62,7 @@ export default function Contact() {
             <ul className="mt-8 flex flex-wrap gap-2">
               {profile.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="chip !px-3.5 !py-2 !text-small transition-colors duration-150 hover:!border-signal">
+                  <a href={s.href} target="_blank" rel="noreferrer" className="chip !px-3.5 !py-1.5 !text-[15px] transition-[translate,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[2px_3px_0_0_var(--pop)]">
                     {s.label} ↗
                   </a>
                 </li>
@@ -72,7 +71,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <footer className="mt-16 flex flex-col gap-2 border-t border-line pt-6 text-small text-ink-soft md:mt-24 md:flex-row md:items-center md:justify-between">
+        <footer className="mt-16 flex flex-col gap-2 border-t-2 border-dashed border-ink/25 pt-6 text-small text-ink-soft md:mt-24 md:flex-row md:items-center md:justify-between">
           <p>
             Designed &amp; built with care by <span className="font-semibold text-ink">{profile.name}</span>.
           </p>

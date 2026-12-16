@@ -1,33 +1,33 @@
 import { createSignal } from "./store";
 
 /**
- * Two anime-inspired palettes with the same roles (see DESIGN.md).
- *   light = Hiru 昼: a summer afternoon sky, cream paper, sakura and sun.
- *   dark  = Yoru 夜: a neon city night, violet ink, cyan and pink light.
+ * Two sketchbooks with the same roles (see DESIGN.md › Colour).
+ *   light = Hiru 昼: cream marker paper, alcohol markers, fineliner ink.
+ *   dark  = Yoru 夜: black paper, opaque paint markers, white gel pen.
  * Keep in sync with the CSS variables in globals.css.
  */
 export const PALETTES = {
   light: {
-    paper: "#FFF7EE",
-    card: "#FFFFFF",
-    ink: "#17123D",
-    inkSoft: "#5E5880",
-    sky: "#2F6BFF",
-    signal: "#FF3B6B",
-    sun: "#FFB627",
-    petal: "#FF9DB8",
-    beam: "#1E1748",
+    paper: "#F4ECDD",
+    card: "#A9D2F3", // light blue marker: the first pass on every built layer
+    ink: "#1E1A16",
+    inkSoft: "#6A6157",
+    sky: "#3D8BDA", // col-erase blue pencil: the underdrawing
+    signal: "#EE3F66",
+    sun: "#FFC53D",
+    petal: "#FF9EB8",
+    beam: "#2A2733",
   },
   dark: {
-    paper: "#0D0A22",
-    card: "#1A1442",
-    ink: "#F5F2FF",
-    inkSoft: "#ABA4D8",
-    sky: "#5CE1FF",
-    signal: "#FF4D9D",
-    sun: "#FFD447",
-    petal: "#FF8FC8",
-    beam: "#3B2D8F",
+    paper: "#16141A",
+    card: "#2F6FB0",
+    ink: "#F3EEE4",
+    inkSoft: "#ABA397",
+    sky: "#7CC4FF",
+    signal: "#FF5E86",
+    sun: "#FFD44D",
+    petal: "#FF9EC4",
+    beam: "#46415A",
   },
 } as const;
 

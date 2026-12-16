@@ -8,6 +8,7 @@ import { localPointer } from "@/lib/pointer";
 import { enterProgress, smoothstep } from "@/lib/scroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import { paint } from "./palette";
+import { Ink, inkMaterial } from "./ink";
 
 /**
  * Realtime: a shared board. Your cursor is the live one (signal).
@@ -47,9 +48,9 @@ export default function SyncCursors({ track, pointerEl }: { track: RefObject<HTM
       }),
     [],
   );
-  const lagMat = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"), []);
-  const selection = useRef<THREE.LineSegments>(null);
-  const selMat = useMemo(() => paint(new THREE.LineBasicMaterial(), "signal"), []);
+  const lagMat = useMemo(() => inkMaterial("sky", 1.4), []);
+  const selection = useRef<THREE.Group>(null);
+  const selMat = useMemo(() => inkMaterial("signal", 2.2), []);
   const selGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 0.06, 1)), []);
 
   useFrame((state, dt) => {
@@ -115,9 +116,11 @@ export default function SyncCursors({ track, pointerEl }: { track: RefObject<HTM
       {NOTES.map(([x, z, w, d], i) => (
         <Slab key={i} size={[w, 0.04, d]} m={note} position={[x, 0.045, z]} />
       ))}
-      <lineSegments ref={selection} geometry={selGeo} material={selMat} />
+      <group ref={selection}>
+        <Ink geometry={selGeo} material={selMat} />
+      </group>
       {lagLines.map((g, i) => (
-        <lineSegments key={i} geometry={g} material={lagMat} />
+        <Ink key={i} geometry={g} material={lagMat} live />
       ))}
       <group ref={you}>
         <Arrow material={signal} />

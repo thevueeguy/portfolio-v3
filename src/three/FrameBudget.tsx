@@ -8,6 +8,7 @@ import { localPointer } from "@/lib/pointer";
 import { enterProgress, smoothstep } from "@/lib/scroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import { P, paint } from "./palette";
+import { Ink, inkMaterial } from "./ink";
 
 /**
  * Performance: a running timeline of frames against the 16.7 ms budget line.
@@ -36,12 +37,13 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
     () =>
       Array.from({ length: N }, () => ({
         fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), "card"),
-        edge: paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"),
+        edge: inkMaterial("sky", 1.4),
       })),
     [],
   );
   const budgetMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false }), "sky"), []);
-  const budgetEdge = useMemo(() => paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"), []);
+  const budgetEdge = useMemo(() => inkMaterial("signal", 1.6), []);
+  const budgetBox = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(SPAN + 0.3, 0.0001, DEPTH + 0.3)), []);
   const splitMat = useMemo(() => paint(new THREE.MeshStandardMaterial({ roughness: 0.5 }), "signal"), []);
   const split = useRef<THREE.Group>(null);
   const st = useRef({ split: 0.5 });
@@ -84,7 +86,7 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
       const over = hh > BUDGET;
       const m = mats[i];
       applyBuild(m, grow);
-      m.fill.color.copy(over ? P.ink : P.card);
+      m.fill.color.copy(over ? P.sun : P.card);
     }
   });
 
@@ -97,16 +99,14 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
         {mats.map((m, i) => (
           <group key={i} ref={(g) => { bars.current[i] = g; }}>
             <mesh geometry={unit.geo} material={m.fill} />
-            <lineSegments geometry={unit.edges} material={m.edge} />
+            <Ink geometry={unit.edges} material={m.edge} />
           </group>
         ))}
         {/* 16.7 ms budget: a translucent ceiling every frame should stay under */}
         <mesh position={[0, BUDGET, 0]} rotation={[-Math.PI / 2, 0, 0]} material={budgetMat}>
           <planeGeometry args={[SPAN + 0.3, DEPTH + 0.3]} />
         </mesh>
-        <lineSegments position={[0, BUDGET, 0]} material={budgetEdge}>
-          <edgesGeometry args={[new THREE.BoxGeometry(SPAN + 0.3, 0.0001, DEPTH + 0.3)]} />
-        </lineSegments>
+        <Ink geometry={budgetBox} material={budgetEdge} position={[0, BUDGET, 0]} />
         {/* The deploy marker: the live element, in signal colour */}
         <group ref={split}>
           <mesh position={[0, 0.85, 0]} material={splitMat}>

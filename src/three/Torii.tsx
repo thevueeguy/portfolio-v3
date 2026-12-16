@@ -8,6 +8,7 @@ import { localPointer, pointer } from "@/lib/pointer";
 import { enterProgress, smoothstep } from "@/lib/scroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import { paint } from "./palette";
+import { Ink, inkMaterial } from "./ink";
 
 /**
  * Contact: a gate to whatever we make next.
@@ -84,15 +85,33 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
   const halo = useRef<THREE.Mesh>(null);
   // Light sources aren't tone-mapped: the sun should read as light, not paint.
   const sunMat = useMemo(() => paint(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), "sun"), []);
-  // A soft radial glow, not a flat ring: alpha falls off from the sun's rim.
+  // A soft wash around the sun, like watercolour bleeding into paper.
   const haloMat = useMemo(
     () =>
       paint(
         new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false, map: glowTexture() }),
         "sun",
+        { plain: true },
       ),
     [],
   );
+
+  // Inked sun rays: short strokes radiating out, drawn with the same fineliner
+  const rays = useRef<THREE.Group>(null);
+  const rayMat = useMemo(() => inkMaterial("signal", 2), []);
+  const rayGeo = useMemo(() => {
+    const n = 18;
+    const pts: number[] = [];
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + 0.08;
+      const r0 = 1.62 + (k % 2) * 0.12;
+      const r1 = r0 + (k % 2 ? 0.32 : 0.52);
+      pts.push(Math.cos(a) * r0, Math.sin(a) * r0, 0, Math.cos(a) * r1, Math.sin(a) * r1, 0);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }, []);
 
   // Petals
   const petals = useRef<THREE.InstancedMesh>(null);
@@ -160,7 +179,12 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
       halo.current.scale.setScalar(1 + Math.sin(s.t * 1.2) * (reduced ? 0 : 0.03));
     }
     sunMat.opacity = 0.95 * sunUp;
-    haloMat.opacity = 0.75 * sunUp;
+    haloMat.opacity = 0.55 * sunUp;
+    rayMat.opacity = smoothstep(0.55, 1, sunUp);
+    if (rays.current) {
+      rays.current.position.y = sun.current?.position.y ?? 0;
+      rays.current.rotation.z = reduced ? 0 : s.t * 0.05;
+    }
 
     // Petals: a soft diagonal breeze, and the pointer as a gust
     petalMat.opacity = 0.92 * smoothstep(0.2, 0.7, e);
@@ -222,6 +246,9 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
       <mesh ref={sun} material={sunMat} position={[0, 0.55, -2.6]}>
         <circleGeometry args={[1.38, 64]} />
       </mesh>
+      <group ref={rays} position={[0, 0.55, -2.59]}>
+        <Ink geometry={rayGeo} material={rayMat} />
+      </group>
       <group ref={gateGroup}>
         {pieces.map((p, i) => {
           const { geo, edges } = boxGeo(...p.size);
@@ -229,7 +256,7 @@ export default function Torii({ track, pointerEl }: { track: RefObject<HTMLEleme
           return (
             <group key={i} ref={(g) => { p.g = g; }}>
               <mesh geometry={geo} material={m.fill} />
-              <lineSegments geometry={edges} material={m.edge} />
+              <Ink geometry={edges} material={m.edge} />
             </group>
           );
         })}

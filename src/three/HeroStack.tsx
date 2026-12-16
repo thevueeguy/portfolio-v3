@@ -9,6 +9,7 @@ import { stickyProgress, smoothstep } from "@/lib/scroll";
 import { activeLayer } from "@/lib/store";
 import { prefersReducedMotion } from "@/lib/motion";
 import { paint } from "./palette";
+import { Ink, inkMaterial } from "./ink";
 
 /**
  * 00: Exploded view of an interface.
@@ -26,7 +27,8 @@ export default function HeroStack({ track, pointerEl }: { track: RefObject<HTMLE
   const panel = useBuildMaterials("card");
   const content = useBuildMaterials("ink");
   const live = useMemo(() => paint(new THREE.MeshStandardMaterial({ roughness: 0.6 }), "signal"), []);
-  const liveLine = useMemo(() => paint(new THREE.LineBasicMaterial(), "signal"), []);
+  const liveLine = useMemo(() => inkMaterial("signal", 2.2), []);
+  const liveBox = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.98, 0.1, 0.7)), []);
   const st = useRef({ gap: 1.1, build: 0, lift: [0, 0, 0, 0, 0], rx: 0, ry: 0, t0: -1, wasInside: false });
   const reduced = useMemo(() => prefersReducedMotion(), []);
 
@@ -122,9 +124,7 @@ export default function HeroStack({ track, pointerEl }: { track: RefObject<HTMLE
           <mesh position={[0.62, TOP + 0.004, 0.32]} rotation={[-Math.PI / 2, 0, 0]} material={live}>
             <ringGeometry args={[0.2, 0.235, 48]} />
           </mesh>
-          <lineSegments material={liveLine} position={[0.05, TOP + 0.05, 0.05]}>
-            <edgesGeometry args={[new THREE.BoxGeometry(0.98, 0.1, 0.7)]} />
-          </lineSegments>
+          <Ink geometry={liveBox} material={liveLine} position={[0.05, TOP + 0.05, 0.05]} />
         </group>
       </group>
     </>
@@ -148,12 +148,12 @@ function GridLines({ m }: { m: BuildMaterials }) {
     g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
     return g;
   }, []);
-  return <lineSegments geometry={geo} material={m.edge} />;
+  return <Ink geometry={geo} material={m.edge} />;
 }
 
 function Outline({ w, d, x, z, m }: { w: number; d: number; x: number; z: number; m: BuildMaterials }) {
   const geo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(w, 0.02, d)), [w, d]);
-  return <lineSegments geometry={geo} material={m.edge} position={[x, TOP + 0.01, z]} />;
+  return <Ink geometry={geo} material={m.edge} position={[x, TOP + 0.01, z]} />;
 }
 
 function TextBars({ m }: { m: BuildMaterials }) {

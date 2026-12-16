@@ -1,8 +1,9 @@
 import Reveal from "../Reveal";
 
 /**
- * Every section opens the same way: a friendly eyebrow, a big display title
- * with one gradient-italic word, and a large Japanese mark behind it,
+ * Every section opens the same way: a numbered note in the margin, a big
+ * display title with one hand-lettered word on a highlighter swipe, and a
+ * large Japanese mark behind it, coloured in with marker and outlined in ink,
  * like the title card of an anime episode.
  */
 export default function SectionHead({
@@ -24,18 +25,17 @@ export default function SectionHead({
     <div className={`relative mb-12 md:mb-20 ${center ? "text-center" : ""}`}>
       <span
         aria-hidden
-        className={`jp pointer-events-none absolute -top-6 select-none text-[clamp(96px,22vw,260px)] leading-none text-sky/[0.08] md:-top-16 ${
+        className={`jp kanji pointer-events-none absolute -top-6 select-none text-[clamp(96px,22vw,260px)] leading-none md:-top-16 ${
           center ? "left-1/2 -translate-x-1/2" : "-right-2 md:right-0"
         }`}
       >
         {jp}
       </span>
       <Reveal as="p" className="eyebrow">
-        <span className="eyebrow-dot" />
-        <span className="tabular-nums text-ink">{index}</span>
+        <span className="num text-[13px] tabular-nums">{index}</span>
         <span>{label}</span>
       </Reveal>
-      <Reveal as="h2" delay={60} className={`display mt-4 text-h2 tracking-[-0.03em] md:mt-5 ${center ? "mx-auto" : ""} max-w-[16ch]`}>
+      <Reveal as="h2" delay={60} className={`display mt-4 text-h2 md:mt-5 ${center ? "mx-auto" : ""} max-w-[16ch]`}>
         {title}
       </Reveal>
       {intro && (

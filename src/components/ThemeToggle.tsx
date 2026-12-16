@@ -48,12 +48,12 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       onClick={() => apply(next)}
       aria-label={`Switch to ${night ? "day (light)" : "night (dark)"} theme`}
       title={night ? "Yoru 夜: night. Switch to day" : "Hiru 昼: day. Switch to night"}
-      className={`group relative flex h-10 items-center gap-2 overflow-hidden rounded-full border border-line bg-card/70 pr-3.5 pl-1.5 backdrop-blur transition-[border-color,scale] duration-150 hover:border-ink/40 active:scale-[0.96] ${
+      className={`group relative flex h-10 items-center gap-2 overflow-hidden rounded-(--r-btn) border-[1.5px] border-ink bg-card pr-3.5 pl-1.5 transition-[background-color,scale] duration-150 hover:bg-t-sun active:scale-[0.96] ${
         compact ? "pr-1.5" : ""
       }`}
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: "var(--grad)" }}>
-        <svg viewBox="0 0 16 16" className="h-4 w-4 text-white" aria-hidden>
+      <span className={`grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-ink ${night ? "bg-sky" : "bg-sun"}`}>
+        <svg viewBox="0 0 16 16" className="h-4 w-4 text-on-sun" aria-hidden>
           {night ? (
             <path d="M10.8 11.8A5.2 5.2 0 0 1 6.2 3a5.2 5.2 0 1 0 6.9 6.9 5.2 5.2 0 0 1-2.3 1.9Z" fill="currentColor" />
           ) : (

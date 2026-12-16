@@ -6,29 +6,30 @@ import { PerspectiveCamera } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import type { ThreeElements } from "@react-three/fiber";
 import { P, look, paint } from "./palette";
+import { Ink, inkMaterial, type InkMaterial } from "./ink";
 import type { ColorRole } from "@/lib/theme";
 
 
 export type BuildMaterials = {
   fill: THREE.MeshStandardMaterial;
-  edge: THREE.LineBasicMaterial;
+  edge: InkMaterial;
 };
 
 /**
- * The one material of the site: a layer that is either a blueprint
- * (blue outline, empty) or built (solid paper, quiet ink edge).
+ * The one material of the site: a layer that is either an underdrawing
+ * (blue pencil, no colour yet) or built (marker fill, fineliner ink).
  */
 export function useBuildMaterials(color: ColorRole = "card"): BuildMaterials {
   return useMemo(
     () => ({
       fill: paint(new THREE.MeshStandardMaterial({ transparent: true, opacity: 0, roughness: 0.85, metalness: 0 }), color),
-      edge: paint(new THREE.LineBasicMaterial({ transparent: true, opacity: 1 }), "sky"),
+      edge: inkMaterial("sky", 1.6),
     }),
     [color],
   );
 }
 
-/** b = 0 → blueprint, b = 1 → built. */
+/** b = 0 → pencil underdrawing, b = 1 → inked and coloured. */
 export function applyBuild(m: BuildMaterials, b: number, maxFill = 0.97) {
   m.fill.opacity = 0.02 + b * (maxFill * look.fill - 0.02);
   m.fill.depthWrite = b > 0.55 && look.fill === 1;
@@ -59,7 +60,7 @@ export function Slab({ size, m, ...props }: SlabProps) {
   return (
     <group {...props}>
       <mesh geometry={geo} material={m.fill} />
-      <lineSegments geometry={edges} material={m.edge} />
+      <Ink geometry={edges} material={m.edge} />
     </group>
   );
 }
@@ -93,9 +94,10 @@ export function Cam({
 export function Lights() {
   return (
     <>
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[4, 9, 6]} intensity={1.7} />
-      <directionalLight position={[-6, 3, -4]} intensity={0.35} />
+      {/* Tuned for marker passes (palette.ts): tops read as one pass, fronts and sides step darker */}
+      <ambientLight intensity={1.25} />
+      <directionalLight position={[4, 9, 6]} intensity={2.5} />
+      <directionalLight position={[-6, 3, -4]} intensity={0.3} />
     </>
   );
 }

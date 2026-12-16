@@ -8,6 +8,7 @@ import { localPointer } from "@/lib/pointer";
 import { enterProgress, smoothstep } from "@/lib/scroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import { P, paint } from "./palette";
+import { Ink, inkMaterial } from "./ink";
 
 /**
  * Design system: component tiles on a shared grid.
@@ -38,14 +39,16 @@ export default function SystemGrid({ track, pointerEl }: { track: RefObject<HTML
     const d = ROWS * TILE + (ROWS - 1) * GAP;
     for (let r = 0; r < ROWS; r++)
       for (let c = 0; c < COLS; c++) {
-        const ink = (r * COLS + c) % 7 === 3;
+        // a few accent components, coloured with a different marker
+        const k = r * COLS + c;
+        const role = k % 7 === 3 ? "sun" : k % 11 === 5 ? "signal" : "card";
         out.push({
           hx: -w / 2 + TILE / 2 + c * (TILE + GAP),
           hz: -d / 2 + TILE / 2 + r * (TILE + GAP),
           ox: 0, oz: 0, vx: 0, vz: 0, rot: 0, lift: 0, push: 0, appear: 0,
           m: {
-            fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), ink ? "ink" : "card"),
-            edge: paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"),
+            fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), role),
+            edge: inkMaterial("sky", 1.5),
           },
           g: null,
         });
@@ -128,11 +131,11 @@ export default function SystemGrid({ track, pointerEl }: { track: RefObject<HTML
       <Lights />
       <group>
         <Slab size={[3.55, 0.05, 2.55]} m={base} />
-        <lineSegments geometry={gridLines} material={gridM.edge} />
+        <Ink geometry={gridLines} material={gridM.edge} />
         {tiles.map((t, i) => (
           <group key={i} ref={(g) => { t.g = g; }}>
             <mesh geometry={tileGeo.geo} material={t.m.fill} />
-            <lineSegments geometry={tileGeo.edges} material={t.m.edge} />
+            <Ink geometry={tileGeo.edges} material={t.m.edge} />
           </group>
         ))}
       </group>

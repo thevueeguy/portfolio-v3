@@ -10,6 +10,8 @@ import { prefersReducedMotion } from "@/lib/motion";
  * you'd pull a sheet out of a pile.
  */
 const SIGMA = 0.85;
+// Each layer has its own marker, top to bottom
+const TINTS = ["tint-pink", "tint-sun", "tint-mint", "tint-sky", "tint-sun"] as const;
 const LIFT = 14;
 
 export default function LayerStack() {
@@ -40,7 +42,8 @@ export default function LayerStack() {
         else cur[i] = goal;
         const v = cur[i];
         c.style.transform = `translate3d(${(v * LIFT).toFixed(2)}px, ${(-v * LIFT * 0.6).toFixed(2)}px, 0)`;
-        c.style.boxShadow = `0 ${(1 + v * 18).toFixed(1)}px ${(2 + v * 30).toFixed(1)}px -${(v * 12).toFixed(1)}px rgb(var(--shadow) / ${(0.06 + v * 0.14).toFixed(3)})`;
+        // a cut-paper sheet: the flat shadow grows as it lifts off the pile
+        c.style.boxShadow = `${(3 + v * 5).toFixed(1)}px ${(4 + v * 6).toFixed(1)}px 0 -1px var(--tint)`;
       });
       raf = moving ? requestAnimationFrame(frame) : 0;
     };
@@ -90,15 +93,12 @@ export default function LayerStack() {
               cards.current[i] = c;
             }}
             style={{ zIndex: i + 1 }}
-            className={`card relative -mt-3 grid gap-3 !rounded-(--radius-sm) px-5 py-5 first:mt-0 sm:grid-cols-[64px_1fr_auto] sm:items-center sm:gap-6 sm:px-6 ${
-              on ? "!border-signal" : ""
-            } transition-colors duration-150`}
+            className={`card ${TINTS[i % TINTS.length]} relative -mt-3 grid gap-3 px-5 py-5 first:mt-0 sm:grid-cols-[64px_1fr_auto] sm:items-center sm:gap-6 sm:px-6`}
           >
             <span
-              className={`grid h-10 w-10 place-items-center rounded-full text-small font-bold tabular-nums transition-colors duration-200 ${
-                on ? "text-white" : "bg-paper text-ink-soft"
+              className={`hand grid h-11 w-11 place-items-center rounded-[54%_46%_50%_50%/48%_54%_46%_52%] border-[1.5px] border-ink text-[17px] font-bold tabular-nums transition-colors duration-200 ${
+                on ? "bg-signal text-on-signal" : "bg-(--tint) text-ink"
               }`}
-              style={on ? { background: "var(--grad)" } : undefined}
             >
               {layers.length - i}
             </span>

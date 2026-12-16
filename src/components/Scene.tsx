@@ -1,17 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { View } from "@react-three/drei";
 import { installPointer } from "@/lib/pointer";
 import { theme } from "@/lib/theme";
-import { setPalette } from "@/three/palette";
+import { MK, setPalette } from "@/three/palette";
 
 /**
  * One WebGL canvas for the whole page. Every 3D object is a <View> rendered
  * into the rectangle of its own DOM placeholder, so there's one GPU context
  * no matter how many objects the page has.
  */
+/** Marker strokes are laid out in CSS pixels, so the shader needs the device pixel ratio. */
+function MarkerDpr() {
+  const dpr = useThree((s) => s.viewport.dpr);
+  useEffect(() => {
+    MK.uDpr.value = dpr;
+  }, [dpr]);
+  return null;
+}
+
 export default function Scene() {
   useEffect(() => installPointer(), []);
   useEffect(() => {
@@ -28,6 +37,7 @@ export default function Scene() {
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", pointerEvents: "none", zIndex: 20 }}
     >
+      <MarkerDpr />
       <View.Port />
     </Canvas>
   );

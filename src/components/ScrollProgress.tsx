@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** A hairline under the nav that fills with the theme gradient as you read. */
+/** A marker line under the nav that draws itself as you read. */
 export default function ScrollProgress() {
   const bar = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -17,8 +17,8 @@ export default function ScrollProgress() {
     return () => cancelAnimationFrame(raf);
   }, []);
   return (
-    <span aria-hidden className="absolute inset-x-0 -bottom-px h-[2px] overflow-hidden">
-      <span ref={bar} className="block h-full origin-left scale-x-0" style={{ background: "var(--grad)" }} />
+    <span aria-hidden className="absolute inset-x-0 -bottom-[5px] h-[3px] overflow-hidden">
+      <span ref={bar} className="block h-full origin-left scale-x-0 bg-signal" />
     </span>
   );
 }
