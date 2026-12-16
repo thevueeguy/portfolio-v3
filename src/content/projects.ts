@@ -98,7 +98,7 @@ export const sideProjects = [
   },
   {
     name: "Poker Royale",
-    made: "Two sittings, a Sunday and a Tuesday",
+    made: "A Sunday, then a Tuesday",
     note: "Texas Hold’em against bots that weigh their odds by Monte Carlo, with a dealer who talks and takes voice commands. Two phones can pair by QR code and play with no server. Not one audio file, and 48 tests.",
     href: "https://sharad-kushwah-poker.vercel.app/",
   },
