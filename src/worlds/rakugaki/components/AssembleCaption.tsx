@@ -1,0 +1,31 @@
+"use client";
+
+import { useEffect, useRef, type RefObject } from "react";
+import { stickyProgress } from "@/worlds/rakugaki/lib/scroll";
+
+/** A gentle prompt under the hero that follows the object as it assembles. */
+export default function AssembleCaption({ track }: { track: RefObject<HTMLElement | null> }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    let last = "";
+    const tick = () => {
+      const p = stickyProgress(track.current);
+      const t = p < 0.06 ? "Scroll to watch it come together" : p < 0.85 ? "Coming together…" : "All together ✦";
+      if (t !== last && ref.current) ref.current.textContent = last = t;
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, p / 0.85)})`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [track]);
+  return (
+    <div className="hand mx-auto flex w-full max-w-[1440px] items-center justify-center gap-3 text-[15px] font-semibold text-ink-soft">
+      <span className="relative h-[4px] w-14 overflow-hidden rounded-full bg-ink/12">
+        <span ref={bar} className="absolute inset-0 origin-left scale-x-0 rounded-full bg-signal" />
+      </span>
+      <span ref={ref}>Scroll to watch it come together</span>
+    </div>
+  );
+}

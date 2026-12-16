@@ -9,7 +9,7 @@ const eslintConfig = defineConfig([
     // React Three Fiber mutates Three.js objects inside useFrame by design
     // (no re-render per frame), and builds callback refs during render.
     // The React Compiler rules read both as bugs, so they're off for 3D only.
-    files: ["src/three/**"],
+    files: ["src/worlds/*/three/**"],
     rules: { "react-hooks/immutability": "off", "react-hooks/refs": "off" },
   },
   // Override default ignores of eslint-config-next.

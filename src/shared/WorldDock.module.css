@@ -1,0 +1,488 @@
+/* The corner dock. It reads each world's own colour tokens (--paper, --card,
+   --ink, --ink-soft, --line) and takes that world's shape:
+   Sora is round frosted glass, Rakugaki is a hand-drawn box with an inked
+   offset, Hanabi is a hard-cut panel with a blood-red shadow. */
+
+.dock {
+  --accent: var(--signal, #ff3b6b);
+  --radius: 999px;
+  --edge: 1px solid var(--line);
+  --lift: 0 14px 34px -14px rgb(0 0 0 / 0.35);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glyph-font: var(--font-dela, system-ui);
+  /* small Japanese labels: a heavy display face turns to blots at 13px */
+  --small-jp: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .dock {
+    right: 12px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 76px);
+    gap: 8px;
+  }
+}
+
+.dock[data-world="rakugaki"] {
+  --radius: 16px 20px 14px 18px / 18px 14px 20px 15px;
+  --edge: 2px solid var(--ink);
+  --lift: 3px 4px 0 0 var(--ink);
+}
+.dock[data-world="hanabi"] {
+  --accent: var(--blood, #c8102e);
+  --radius: 0;
+  --edge: 2px solid var(--ink);
+  --lift: 4px 4px 0 0 var(--blood, #c8102e);
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --glyph-font: var(--font-yuji, var(--font-dela, serif));
+  --small-jp: var(--font-yuji, serif);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border: var(--edge);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.dock[data-world="rakugaki"] .btn:hover {
+  transform: translate(-1px, -2px) rotate(-1deg);
+  box-shadow: 5px 6px 0 0 var(--ink);
+}
+.dock[data-world="hanabi"] .btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--blood, #c8102e);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ─── Sound ─── */
+.sound {
+  position: relative;
+  justify-content: center;
+  width: 48px;
+  padding: 0;
+}
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(0.25);
+  transition: transform 0.3s ease;
+}
+.dock[data-world="hanabi"] .eq i {
+  border-radius: 0;
+}
+.sound[data-state="playing"] .eq i {
+  background: var(--accent);
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.sound[data-state="playing"] .eq i:nth-child(2) {
+  animation-duration: 0.62s;
+  animation-delay: -0.3s;
+}
+.sound[data-state="playing"] .eq i:nth-child(3) {
+  animation-duration: 0.78s;
+  animation-delay: -0.5s;
+}
+.sound[data-state="playing"] .eq i:nth-child(4) {
+  animation-duration: 0.55s;
+  animation-delay: -0.15s;
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.sound[data-state="waiting"] .eq i {
+  transform: scaleY(0.45);
+}
+.sound[data-state="waiting"]::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 2px solid var(--accent);
+  animation: ping 1.8s var(--ease) infinite;
+  pointer-events: none;
+}
+@keyframes ping {
+  from {
+    opacity: 0.8;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+.slash {
+  position: absolute;
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  rotate: -45deg;
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+.hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  margin: 0;
+  padding: 9px 13px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  animation: rise 0.4s var(--ease) both;
+}
+.dock[data-world="sora"] .hint {
+  border-radius: 16px;
+}
+
+/* ─── World switch ─── */
+.switch {
+  position: relative;
+}
+.trigger {
+  gap: 10px;
+  padding: 0 14px 0 6px;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  font-family: var(--glyph-font);
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.dock[data-world="sora"] .seal {
+  border-radius: 50%;
+}
+.dock[data-world="rakugaki"] .seal {
+  rotate: -4deg;
+  border: 1.5px solid var(--ink);
+}
+.triggerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.name {
+  font-weight: 800;
+  font-size: 15px;
+}
+.dock[data-world="hanabi"] .name {
+  font-family: var(--font-anton, inherit);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.chev {
+  width: 12px;
+  height: 12px;
+  color: var(--ink-soft);
+  transition: rotate 0.25s var(--ease);
+}
+.trigger[aria-expanded="true"] .chev {
+  rotate: 180deg;
+}
+@media (max-width: 767px) {
+  .trigger {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .triggerText,
+  .chev {
+    display: none;
+  }
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: min(344px, calc(100vw - 24px));
+  padding: 8px;
+  border: var(--edge);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow: var(--lift);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  transform-origin: bottom right;
+  animation: pop 0.28s var(--ease) both;
+}
+.dock[data-world="rakugaki"] .menu {
+  border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+}
+.dock[data-world="hanabi"] .menu {
+  border-radius: 0;
+  background: var(--card);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.menuHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 4px 8px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.menuJp {
+  font-family: var(--small-jp);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.dock[data-world="rakugaki"] .option {
+  border-radius: 12px 16px 10px 14px;
+}
+.dock[data-world="hanabi"] .option {
+  border-radius: 0;
+}
+.option:hover,
+.option:focus-visible {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  outline: none;
+}
+.option[aria-checked="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.option:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  transition: transform 0.3s var(--ease);
+}
+.option:hover .preview {
+  transform: rotate(-4deg) scale(1.05);
+}
+.dock[data-world="hanabi"] .preview {
+  border-radius: 0;
+}
+.previewGlyph {
+  font-family: var(--glyph-font);
+  font-size: 28px;
+  line-height: 1;
+}
+.optText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.optName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.optJp {
+  font-family: var(--small-jp);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.here {
+  margin-left: auto;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+.dock[data-world="hanabi"] .here {
+  border-radius: 0;
+}
+.optTag {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.optTrack {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* ─── The wipe between worlds ─── */
+.wipe {
+  --at: calc(100% - 60px) calc(100% - 42px);
+  --glyph-font: var(--font-dela, serif);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  clip-path: circle(0 at var(--at));
+  animation: wipeIn 0.62s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+.wipe[data-world="hanabi"] {
+  --glyph-font: var(--font-yuji, var(--font-dela, serif));
+}
+.wipeGlyph {
+  font-family: var(--glyph-font);
+  font-size: clamp(90px, 22vmin, 200px);
+  line-height: 1;
+  animation: stamp 0.5s 0.18s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.wipeName {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: rise 0.4s 0.3s ease both;
+}
+@keyframes wipeIn {
+  to {
+    clip-path: circle(150vmax at var(--at));
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5) rotate(-8deg);
+  }
+}
+.arrive {
+  display: none;
+  clip-path: circle(150vmax at var(--at));
+}
+:global(html[data-arrive]) .arrive {
+  display: grid;
+  animation: wipeOut 0.7s 0.15s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+:global(html[data-arrive]) .arrive .wipeGlyph,
+:global(html[data-arrive]) .arrive .wipeName {
+  animation: none;
+}
+@keyframes wipeOut {
+  to {
+    clip-path: circle(0 at var(--at));
+  }
+}
+@media (max-width: 767px) {
+  .wipe {
+    --at: calc(100% - 36px) calc(100% - 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .menu,
+  .hint,
+  .wipe,
+  .wipeGlyph,
+  .wipeName,
+  .eq i,
+  .sound[data-state="waiting"]::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wipe {
+    clip-path: none;
+  }
+  :global(html[data-arrive]) .arrive {
+    display: none;
+  }
+}

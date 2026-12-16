@@ -1,4 +1,24 @@
-# Design language: an anime, told in episodes
+# Design language
+
+## Three worlds, one story
+
+The portfolio can be read in three worlds. The words, the five scenes and the 3D objects are the same in all three; each world gives them its own type, colour, surfaces, transitions and music. A dock in the bottom-right corner of every page switches world and turns the sound on or off (`src/shared/WorldDock.tsx`).
+
+| World | Address | Look | Music (composed in code, `src/shared/audio/tracks/`) |
+|---|---|---|---|
+| **Sora 空** (default) | `/` | Soft sky gradients, frosted glass, Bricolage Grotesque with Instrument Serif italics | *Wide Sky Étude*: solo piano, 66 bpm, D major |
+| **Rakugaki 落書き** | `/rakugaki/` | A sketchbook: marker strokes, hand lettering (Shantell Sans), inked offset shadows | *Margin Doodles*: lo-fi electric piano, soft kit, tape wobble and record dust, 80 bpm |
+| **Hanabi 花火** | `/hanabi/` | Anime episodes: washi, sumi ink, blood red, festival orange and fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute and strings, 96 bpm, D minor |
+
+- **The dock takes each world's shape.** It is round glass in Sora, a hand-drawn box in Rakugaki and a hard-cut panel with a blood-red shadow in Hanabi. It uses only the tokens every world defines: `--paper`, `--card`, `--ink`, `--ink-soft` and `--line`.
+- **Switching** draws a circle out of the corner in the next world's colours with its seal (空, 描 or 火) stamped in the middle. The new page opens by drawing the circle back into the corner.
+- **The choice is remembered.** `/` sends a returning visitor to the world they chose. A first visit, or a shared link, starts in Sora.
+- **Sound is one switch** for music and effects. It is on by default, but browsers only allow audio after a tap, click or key press, so the music starts on the first one. Until then the button pulses, and on the first visit a hint says so. Music pauses while the tab is hidden and fades on every change.
+- **Each world is its own page with its own root layout** (`src/app/(sora)`, `(rakugaki)`, `(hanabi)`). Each world's CSS, fonts and 3D load only on its own page.
+
+The rest of this document describes **Hanabi**, the newest world. Sora and Rakugaki are kept as they were designed, under `src/worlds/sora` and `src/worlds/rakugaki`.
+
+## Hanabi: an anime, told in episodes
 
 The site is told like an anime. It opens on a title card, every section is an episode (第壱話 … 第肆話), the work is drawn in manga panels, and the last section is the "next episode" preview (次回予告). It has two worlds:
 
@@ -7,7 +27,7 @@ The site is told like an anime. It opens on a title card, every section is an ep
 
 Every motif is original: traditional patterns (seigaiha waves, ichimatsu checks), brush ensō, hanko seals, lanterns, a torii, a fox mask. None of it is taken from any particular series.
 
-## Principles
+### Principles
 
 1. **Layers.** Every interface is a stack of layers: grid, layout, components, type, interaction. The hero is an interface exploded into those five layers, and it comes together as you scroll. Skills are the same five layers, as five "forms" (壱ノ型 … 伍ノ型).
 2. **The pointer is a verb.** Each 3D object acts out the work it stands for:
@@ -22,7 +42,7 @@ Every motif is original: traditional patterns (seigaiha waves, ichimatsu checks)
    - Switching day and night is a full-screen scene wipe with the kanji stamped in the middle.
 5. **Motion rests.** Springs settle and stop. With reduced motion there is no intro, no fireworks, no wipes and no idle loops, and 3D objects appear already built.
 
-## Colour: two worlds, the same roles
+### Colour: two worlds, the same roles
 
 | Role | Hiru 昼 | Yoru 夜 | Used for |
 |---|---|---|---|
@@ -34,9 +54,9 @@ Every motif is original: traditional patterns (seigaiha waves, ichimatsu checks)
 | `--gold` | `#d9a441` | `#ffc857` | mist bands, episode labels |
 | `--ai` | `#2d4e8a` indigo | `#58c4f0` | waves, 3D underdrawing |
 
-The 3D palettes live in `src/lib/theme.ts` and must stay in sync. They add `orb` and `rays`: the disc behind the torii is an orange sun by day and a full moon by night.
+The 3D palettes live in `src/worlds/hanabi/lib/theme.ts` and must stay in sync. They add `orb` and `rays`: the disc behind the torii is an orange sun by day and a full moon by night.
 
-## Type
+### Type
 
 - **Anton**: poster headlines, buttons and numbers, always uppercase.
 - **Zen Kaku Gothic New**: body text.
@@ -46,7 +66,7 @@ The 3D palettes live in `src/lib/theme.ts` and must stay in sync. They add `orb`
 
 The Japanese fonts ship as unicode-range slices, so a visitor only downloads the glyphs on the page.
 
-## Pieces (`src/app/globals.css`, `src/components/art/`)
+### Pieces (`src/worlds/hanabi/styles.css`, `components/art/`)
 
 **Surfaces and type**
 - `.panel`: a manga panel, with a 3px ink frame and a hard offset shadow (`--panel-shadow`).
@@ -77,16 +97,16 @@ The Japanese fonts ship as unicode-range slices, so a visitor only downloads the
 - `Kitsune`: a fox mask.
 - `Seal`: a hanko seal.
 
-**3D** (`src/three/palette.ts`): every filled material is cel-shaded in three hard tones. Shadows lean violet and carry 45° screentone dots, and edges are real-width ink lines (`ink.tsx`).
+**3D** (`src/worlds/hanabi/three/palette.ts`): every filled material is cel-shaded in three hard tones. Shadows lean violet and carry 45° screentone dots, and edges are real-width ink lines (`ink.tsx`).
 
-## Effects, sound and secrets (`src/components/fx/`, `src/lib/`)
+### Effects, sound and secrets (`src/worlds/hanabi/components/fx/`, `lib/`)
 
 - **SkyFX**: one canvas behind the content.
   - Yoru: a fireworks festival (peony, chrysanthemum, ring and willow bursts). Click any empty spot of the night sky to launch your own.
   - Hiru: drifting sakura petals.
   - Both: draws katana slashes and treasure sparkles.
 - **Intro**: the opening title card, once per visit. CSS runs it, so it can't get stuck, and a click, key or scroll skips it.
-- **Sound** (`lib/sound.ts`): every sound is synthesised with Web Audio, with no files to download. It is **off by default**, and the 音 toggle turns it on.
+- **Sound effects** (`lib/sound.ts`): every sound is synthesised with Web Audio, with no files to download. They share the page's audio graph and the corner sound switch with the music.
   - a wood-block tick on hover;
   - a drawn blade on button press;
   - a wind chime for day;
@@ -99,7 +119,7 @@ The Japanese fonts ship as unicode-range slices, so a visitor only downloads the
   - double-click anywhere for a katana slash;
   - a message in the console.
 
-## Global size tokens (mobile first)
+### Global size tokens (mobile first)
 
 Every size is a CSS variable in `:root`, switched once at 768px:
 - layout: `--gutter`, `--nav-h`, `--dock-h`, `--section-y`;
@@ -111,7 +131,7 @@ Every size is a CSS variable in `:root`, switched once at 768px:
 
 Tailwind exposes the type sizes as `text-hero`, `text-h2` and so on. Custom classes sit in `@layer components`, so utilities can always override them.
 
-## Phone
+### Phone
 
 - The links move to a **bottom dock** at thumb height, with kanji for icons (作 技 歩 連). The current episode is cut in red.
 - The hero stacks the title above the stage, and the 3D stage takes whatever height is left, so the whole opening scene fits one screen.
