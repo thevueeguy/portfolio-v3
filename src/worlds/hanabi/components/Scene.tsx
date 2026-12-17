@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { View } from "@react-three/drei";
+import GLBoundary from "@/shared/GLBoundary";
+import { useWebGL } from "@/shared/webgl";
 import { installPointer } from "@/worlds/hanabi/lib/pointer";
 import { theme } from "@/worlds/hanabi/lib/theme";
 import { MK, setPalette } from "@/worlds/hanabi/three/palette";
@@ -26,6 +28,7 @@ function MarkerDpr() {
 
 export default function Scene() {
   const [touch] = useState(() => window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+  const gl = useWebGL();
   useEffect(() => installPointer(), []);
   useEffect(() => {
     setPalette(theme.get());
@@ -34,16 +37,29 @@ export default function Scene() {
       off();
     };
   }, []);
-  if (touch) return null;
+  if (touch || !gl) return null;
   return (
-    <Canvas
-      aria-hidden
-      dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", pointerEvents: "none", zIndex: 20 }}
-    >
-      <MarkerDpr />
-      <View.Port />
-    </Canvas>
+    <GLBoundary>
+      <Canvas
+        aria-hidden
+        dpr={[1, 1.75]}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+          zIndex: 20,
+        }}
+      >
+        <MarkerDpr />
+        <View.Port />
+      </Canvas>
+    </GLBoundary>
   );
 }

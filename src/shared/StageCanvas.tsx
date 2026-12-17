@@ -16,15 +16,6 @@ import { Canvas } from "@react-three/fiber";
  * Desktop keeps the single shared canvas: wheel scrolling there is driven by
  * Lenis in the same frame as WebGL, so it is already in sync.
  */
-export function useTouchStage() {
-  const [touch, setTouch] = useState<boolean | null>(null);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTouch(window.matchMedia("(hover: none) and (pointer: coarse)").matches);
-  }, []);
-  return touch;
-}
-
 export function StageCanvas({
   slot,
   onDpr,
@@ -65,7 +56,12 @@ export function StageCanvas({
       onCreated={(s) => {
         onDpr?.(s.viewport.dpr);
       }}
-      style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 20 }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        zIndex: 20,
+      }}
     >
       {children}
     </Canvas>

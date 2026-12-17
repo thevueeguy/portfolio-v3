@@ -1,30 +1,23 @@
 "use client";
 
 import { useRef, type RefObject } from "react";
-import { View } from "@react-three/drei";
-import { StageCanvas, useTouchStage } from "@/shared/StageCanvas";
-import HeroStack from "@/worlds/rakugaki/three/HeroStack";
-import SystemGrid from "@/worlds/rakugaki/three/SystemGrid";
-import FrameBudget from "@/worlds/rakugaki/three/FrameBudget";
-import SyncCursors from "@/worlds/rakugaki/three/SyncCursors";
-import Torii from "@/worlds/rakugaki/three/Torii";
-import { MK } from "@/worlds/rakugaki/three/palette";
+import dynamic from "next/dynamic";
+import StageStill from "@/shared/StageStill";
+import { useTouchStage, useWebGL } from "@/shared/webgl";
+import { theme } from "@/worlds/rakugaki/lib/theme";
+import { useSignal } from "@/worlds/rakugaki/lib/store";
 import MarkerSwatch from "./MarkerSwatch";
 import type { ComponentProps } from "react";
 
-const objects = {
-  hero: HeroStack,
-  system: SystemGrid,
-  frames: FrameBudget,
-  sync: SyncCursors,
-  portal: Torii,
-};
+/** three.js and the objects load on demand, after the page is up. */
+const Stage3DGL = dynamic(() => import("./Stage3DGL"), { ssr: false });
 
-export type StageKind = keyof typeof objects;
+export type StageKind = "hero" | "system" | "frames" | "sync" | "portal";
 
 /**
  * A DOM slot for a 3D object. The object reads scroll progress from `track`
  * (defaults to this slot) and the pointer relative to the slot itself.
+ * Without WebGL it shows a still picture of the object instead.
  */
 export default function Stage3D({
   kind,
@@ -41,22 +34,16 @@ export default function Stage3D({
   swatch?: ComponentProps<typeof MarkerSwatch>;
 }) {
   const slot = useRef<HTMLDivElement>(null);
-  // null until mounted (the 3D must not render during static export), then
-  // touch screens draw into a canvas of their own; see StageCanvas.
+  const gl = useWebGL();
   const touch = useTouchStage();
-  const Obj = objects[kind];
+  const th = useSignal(theme);
+  const still = <StageStill world="rakugaki" kind={kind} theme={th} />;
   return (
-    <div ref={slot} role="img" aria-label={label} className={`relative ${className ?? ""}`}>
+    <div ref={slot} role="img" aria-label={label} data-kind={kind} className={`relative ${className ?? ""}`}>
       {swatch && <MarkerSwatch {...swatch} />}
-      {touch === true && (
-        <StageCanvas slot={slot} onDpr={(d) => (MK.uDpr.value = d)}>
-          <Obj track={track ?? slot} pointerEl={slot} />
-        </StageCanvas>
-      )}
-      {touch === false && (
-        <View className="absolute inset-0">
-          <Obj track={track ?? slot} pointerEl={slot} />
-        </View>
+      {gl === false && still}
+      {gl && touch !== null && (
+        <Stage3DGL kind={kind} touch={touch} slot={slot} track={track ?? slot} fallback={still} />
       )}
     </div>
   );
