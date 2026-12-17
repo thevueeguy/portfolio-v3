@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Zen_Kaku_Gothic_New, Yuji_Syuku, Dela_Gothic_One, Shippori_Mincho_B1 } from "next/font/google";
-import { profile } from "@/content/profile";
+import { worldMetadata } from "@/shared/meta";
 import "@/worlds/hanabi/styles.css";
 import WorldDock from "@/shared/WorldDock";
 import { arrivalScript } from "@/shared/worlds";
@@ -16,12 +16,7 @@ const brush = Yuji_Syuku({ variable: "--font-yuji", subsets: ["latin"], weight: 
 const gothic = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
 const mincho = Shippori_Mincho_B1({ variable: "--font-shippori", subsets: ["latin"], weight: ["700", "800"], preload: false });
 
-export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
-  description: profile.tagline,
-  openGraph: { title: `${profile.name} · ${profile.role}`, description: profile.tagline, type: "website" },
-  icons: { icon: "/icon.svg" },
-};
+export const metadata: Metadata = worldMetadata("hanabi");
 
 export const viewport: Viewport = {
   themeColor: [

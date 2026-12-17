@@ -56,6 +56,9 @@ export default function Hero() {
               <a href="#contact" className="btn btn-ghost">
                 Say hello
               </a>
+              <a href={profile.resumeUrl} className="px-1.5 text-small font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">
+                Résumé <span className="text-ink-soft">(PDF)</span>
+              </a>
             </div>
           </div>
 

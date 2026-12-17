@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import { portfolios, CURRENT_PORTFOLIO } from "@/content/projects";
+import Haiku from "@/shared/Haiku";
 import { found, GEMS } from "@/worlds/hanabi/lib/fx";
 import { useSignal } from "@/worlds/hanabi/lib/store";
 import Stage3D from "../Stage3D";
@@ -11,6 +13,9 @@ import Kasumi from "../art/Kasumi";
 import Kitsune from "../art/Kitsune";
 import Seal from "../art/Seal";
 import Gem from "../fx/Gem";
+
+// Each portfolio is a volume of the same series
+const VOL = { v1: "第一巻", v2: "第二巻", v3: "第三巻" } as const;
 
 /** The last scene: "next episode" (次回予告). A gate to whatever we make next. */
 export default function Contact() {
@@ -92,7 +97,41 @@ export default function Contact() {
       </div>
 
       <footer className="relative mt-20 border-t-[3px] border-ink md:mt-28">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between md:pt-10 md:pb-28">
+        {/* The series so far: every version of this site, each a volume */}
+        <Reveal className="mx-auto grid max-w-[1440px] gap-6 pt-8 md:grid-cols-12 md:items-center md:gap-10 md:pt-10 md:pr-16">
+          <div className="md:col-span-7">
+            <p className="ep">
+              <b>既刊</b>
+              <span>The series so far · this site, three times over</span>
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+              {portfolios.map((v) =>
+                v.id === CURRENT_PORTFOLIO ? (
+                  <li key={v.id} className="panel vol-here relative px-4 py-3" style={{ ["--panel-shadow" as string]: "var(--blood)" }}>
+                    <span className="mincho block text-[13px] text-blood">{VOL[v.id]} · 本作</span>
+                    <span className="display mt-1 block text-[22px] !leading-none">{v.name}</span>
+                    <span className="mt-1.5 block text-[10px] font-bold tracking-[0.2em] text-ink-soft">NOW READING</span>
+                  </li>
+                ) : (
+                  <li key={v.id}>
+                    <a href={v.href} target="_blank" rel="noreferrer" className="panel group block px-4 py-3 transition-transform duration-200 hover:-translate-y-0.5">
+                      <span className="mincho block text-[13px] text-ink-soft">{VOL[v.id]}</span>
+                      <span className="display mt-1 block text-[22px] !leading-none">
+                        {v.name}{" "}
+                        <span aria-hidden className="inline-block text-blood transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          ↗
+                        </span>
+                      </span>
+                      <span className="mt-1.5 block text-[10px] font-bold tracking-[0.2em] text-ink-soft uppercase">{v.started}</span>
+                    </a>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+          <Haiku world="hanabi" className="md:col-span-5" lineClassName="mincho text-[19px] font-bold leading-[1.35] md:text-[21px]" lastLineClassName="text-blood" />
+        </Reveal>
+        <div className="mx-auto mt-10 flex max-w-[1440px] flex-col gap-6 border-t-2 border-ink/15 py-8 md:flex-row md:items-end md:justify-between md:pt-10 md:pb-28">
           <div className="flex items-end gap-4">
             <p className="font-[family-name:var(--font-brush)] text-[46px] leading-none whitespace-nowrap text-ink md:text-[72px]">つづく…</p>
             <p className="pb-2 font-[family-name:var(--font-display)] text-[14px] tracking-[0.2em] text-ink-soft uppercase">To be continued</p>

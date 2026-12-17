@@ -14,6 +14,11 @@ The portfolio can be read in three worlds. The words, the five scenes and the 3D
 - **Switching** draws a circle out of the corner in the next world's colours with its seal (空, 描 or 火) stamped in the middle. The new page opens by drawing the circle back into the corner.
 - **The choice is remembered.** `/` sends a returning visitor to the world they chose. A first visit, or a shared link, starts in Sora.
 - **Sound is one switch** for music and effects. It is off until the visitor turns it on: someone opening the site at work should never be surprised by music. Until they choose, the button pulses a few times as an invitation, then rests. The choice is remembered; with sound on, a later visit starts the music on the first tap, click or key press, because browsers only allow audio after one. Music pauses while the tab is hidden and fades on every change.
+- **Work is told as cases.** Every piece reads problem → what I did → what changed. A stat appears only when it is a result, never a topic, and each number comes from the résumé or Pahunch's published data. Open-source work shows a screenshot; private company work is acted out by a 3D scene.
+- **The text never depends on the 3D.** Without WebGL, each stage shows a still image of its object (`public/stills/`, rendered by `scripts/stills.cjs`), and an error boundary keeps a failed canvas from taking the page with it. three.js itself loads on demand.
+- **Readable on colour.** Text on Sora's gradient uses `--on-grad` (dark in both themes), and pink text uses `--signal-ink`, which passes 4.5:1 on paper.
+- **Day and night are labelled in words.** The toggles say Day and Night, with 昼 and 夜 as the mark.
+- **The dock gets out of the way.** On desktop it folds to two round buttons once you scroll, and opens again on hover or focus. On phones it sits beside the bottom navigation (`--world-dock-w`), and every page leaves room for it at the end.
 - **Each world is its own page with its own root layout** (`src/app/(sora)`, `(rakugaki)`, `(hanabi)`). Each world's CSS, fonts and 3D load only on its own page.
 
 The rest of this document describes **Hanabi**, the newest world. Sora and Rakugaki are kept as they were designed, under `src/worlds/sora` and `src/worlds/rakugaki`.
@@ -22,8 +27,8 @@ The rest of this document describes **Hanabi**, the newest world. Sora and Rakug
 
 The site is told like an anime. It opens on a title card, every section is an episode (第壱話 … 第肆話), the work is drawn in manga panels, and the last section is the "next episode" preview (次回予告). It has two worlds:
 
-- **Hiru 昼** (day): washi paper, sumi ink, blood red and festival orange.
-- **Yoru 夜** (night): a summer-festival night with lanterns lit and fireworks over the page.
+- **Day (昼)**: washi paper, sumi ink, blood red and festival orange.
+- **Night (夜)**: a summer-festival night with lanterns lit and fireworks over the page.
 
 Every motif is original: traditional patterns (seigaiha waves, ichimatsu checks), brush ensō, hanko seals, lanterns, a torii, a fox mask. None of it is taken from any particular series.
 
@@ -44,7 +49,7 @@ Every motif is original: traditional patterns (seigaiha waves, ichimatsu checks)
 
 ### Colour: two worlds, the same roles
 
-| Role | Hiru 昼 | Yoru 夜 | Used for |
+| Role | Day 昼 | Night 夜 | Used for |
 |---|---|---|---|
 | `--paper` | `#f1e6d0` washi | `#0a0a14` night sky | page |
 | `--card` | `#fbf6ea` | `#14142a` | panels |
@@ -102,8 +107,8 @@ The Japanese fonts ship as unicode-range slices, so a visitor only downloads the
 ### Effects, sound and secrets (`src/worlds/hanabi/components/fx/`, `lib/`)
 
 - **SkyFX**: one canvas behind the content.
-  - Yoru: a fireworks festival (peony, chrysanthemum, ring and willow bursts). Click any empty spot of the night sky to launch your own.
-  - Hiru: drifting sakura petals.
+  - Night: a fireworks festival (peony, chrysanthemum, ring and willow bursts). Click any empty spot of the night sky to launch your own.
+  - Day: drifting sakura petals.
   - Both: draws katana slashes and treasure sparkles.
 - **Intro**: the opening title card, once per visit. CSS runs it, so it can't get stuck, and a click, key or scroll skips it.
 - **Sound effects** (`lib/sound.ts`): every sound is synthesised with Web Audio, with no files to download. They share the page's audio graph and the corner sound switch with the music.
@@ -136,4 +141,6 @@ Tailwind exposes the type sizes as `text-hero`, `text-h2` and so on. Custom clas
 - The links move to a **bottom dock** at thumb height, with kanji for icons (作 技 歩 連). The current episode is cut in red.
 - The hero stacks the title above the stage, and the 3D stage takes whatever height is left, so the whole opening scene fits one screen.
 - With no mouse, each 3D object plays its interaction by itself until you touch it.
+- Case studies show the problem and the result; "How I did it" folds behind a tap (a native `<details>`).
+- Recognition and side projects become sideways rails (`.phone-rail`) instead of tall stacks.
 - `main` clips horizontal overflow, so content waiting to slide in can never widen the page.

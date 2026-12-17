@@ -43,7 +43,7 @@ export default function Experience() {
                     <p className="mt-1.5 font-[family-name:var(--font-display)] text-[18px] tracking-[0.06em] text-blood uppercase">{job.company}</p>
                   </div>
                   <p className="text-body leading-relaxed text-ink-soft md:col-span-4">{job.summary}</p>
-                  <ul className="flex flex-wrap content-start gap-1.5 md:col-span-3 md:justify-end">
+                  <ul className="hidden flex-wrap content-start gap-1.5 md:col-span-3 md:flex md:justify-end">
                     {job.tech.map((t) => (
                       <li key={t}>
                         <span className="chip">{t}</span>
@@ -62,7 +62,7 @@ export default function Experience() {
             <b>功績</b>
             <span>Honours &amp; training</span>
           </Reveal>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+          <ul tabIndex={0} aria-label="Recognition and education" className="phone-rail mt-8 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
             {recognition.map((r, i) => (
               <Reveal as="li" key={r.title} delay={i * 70} className="panel award">
                 <Reveal as="span" plain delay={i * 70 + 250} className="seal award-seal stamp-in">

@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import { portfolios, CURRENT_PORTFOLIO } from "@/content/projects";
+import Haiku from "@/shared/Haiku";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
 
@@ -48,8 +50,10 @@ export default function Contact() {
             <Reveal delay={180} className="mt-7 flex flex-wrap items-center gap-2.5 md:gap-3">
               <button type="button" onClick={copy} className="group btn btn-primary max-w-full">
                 <span className="roll min-w-0">
-                  <span className="truncate">{copied ? "Copied ✓" : profile.email}</span>
-                  <span aria-hidden>{copied ? "Copied ✓" : "Copy email"}</span>
+                  <span className="truncate">{copied ? "Copied ✓" : "Copy email"}</span>
+                  <span aria-hidden className="truncate">
+                    {copied ? "Copied ✓" : profile.email}
+                  </span>
                 </span>
               </button>
               <a href={profile.resumeUrl} className="btn btn-ghost">
@@ -60,6 +64,12 @@ export default function Contact() {
             <span role="status" aria-live="polite" className="sr-only">
               {copied ? "Email copied to clipboard" : ""}
             </span>
+            <p className="mt-4 text-small text-ink-soft">
+              or write to{" "}
+              <a href={`mailto:${profile.email}`} className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">
+                {profile.email}
+              </a>
+            </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {profile.socials.map((s) => (
                 <li key={s.label}>
@@ -72,14 +82,54 @@ export default function Contact() {
           </div>
         </div>
 
-        <footer className="mt-16 flex flex-col gap-2 border-t border-line pt-6 text-small text-ink-soft md:mt-24 md:flex-row md:items-center md:justify-between">
-          <p>
-            Designed &amp; built with care by <span className="font-semibold text-ink">{profile.name}</span>.
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="jp text-[13px]">ありがとう</span>
-            <span>Thanks for scrolling · © {new Date().getFullYear()}</span>
-          </p>
+        <footer className="mt-16 border-t border-line pt-8 md:mt-24 md:pt-10">
+          <Reveal className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
+            <div className="md:col-span-7">
+              <p className="eyebrow">
+                <span className="eyebrow-dot" />
+                This site, three times over
+              </p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+                {portfolios.map((v) =>
+                  v.id === CURRENT_PORTFOLIO ? (
+                    <li key={v.id} className="card here flex flex-col justify-between gap-2 !rounded-(--radius-sm) px-4 py-3">
+                      <span className="text-small font-semibold text-ink">
+                        {v.name} <span className="font-normal text-ink-soft">· {v.started}</span>
+                      </span>
+                      <span className="here-pin self-start !px-2.5 !py-1">
+                        <span className="here-dot" aria-hidden />
+                        You are here
+                      </span>
+                    </li>
+                  ) : (
+                    <li key={v.id}>
+                      <a href={v.href} target="_blank" rel="noreferrer" className="group flex h-full flex-col gap-1 rounded-(--radius-sm) border border-line bg-card/60 px-4 py-3 transition-colors duration-200 hover:border-signal">
+                        <span className="text-small font-semibold text-ink">
+                          {v.name}{" "}
+                          <span aria-hidden className="inline-block text-signal-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                            ↗
+                          </span>
+                        </span>
+                        <span className="text-tiny text-ink-soft">
+                          {v.started} · {v.stack.slice(0, 2).join(", ")}
+                        </span>
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+            <Haiku world="sora" className="md:col-span-5 md:text-right" lineClassName="font-serif text-[20px] italic leading-[1.3] md:text-[22px]" lastLineClassName="accent" />
+          </Reveal>
+          <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-small text-ink-soft md:flex-row md:items-center md:justify-between">
+            <p>
+              Designed &amp; built with care by <span className="font-semibold text-ink">{profile.name}</span>.
+            </p>
+            <p className="flex items-center gap-2">
+              <span className="jp text-[13px]">ありがとう</span>
+              <span>Thanks for scrolling · © {new Date().getFullYear()}</span>
+            </p>
+          </div>
         </footer>
       </div>
     </section>

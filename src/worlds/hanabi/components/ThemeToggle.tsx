@@ -68,7 +68,7 @@ function switchTheme(next: ThemeName) {
   };
   const blade = make("curtain-blade");
   const sheet = make("curtain-sheet");
-  sheet.innerHTML = `<span class="curtain-kanji">${night ? "夜" : "昼"}</span><span class="curtain-sub">${night ? "Yoru · Night" : "Hiru · Day"}</span>`;
+  sheet.innerHTML = `<span class="curtain-kanji">${night ? "夜" : "昼"}</span><span class="curtain-sub">${night ? "Night" : "Day"}</span>`;
   const ease = "cubic-bezier(0.7, 0, 0.2, 1)";
   sfx.slash();
   blade.animate([{ clipPath: cover(0) }, { clipPath: cover(140) }], { duration: 420, easing: ease, fill: "forwards" });
@@ -102,11 +102,15 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => switchTheme(next)}
       aria-label={`Switch to ${night ? "day (light)" : "night (dark)"} theme`}
-      title={night ? "Yoru 夜: festival night. Switch to day" : "Hiru 昼: day. Switch to festival night"}
+      title={night ? "Festival night (夜). Switch to day" : "Day (昼). Switch to festival night"}
       className="tog tog-theme"
     >
-      <span className={`tog-sun ${night ? "" : "is-on"}`}>昼</span>
-      <span className={`tog-moon ${night ? "is-on" : ""}`}>夜</span>
+      <span className={`tog-sun ${night ? "" : "is-on"}`}>
+        昼<span className="tog-en">Day</span>
+      </span>
+      <span className={`tog-moon ${night ? "is-on" : ""}`}>
+        夜<span className="tog-en">Night</span>
+      </span>
     </button>
   );
 }

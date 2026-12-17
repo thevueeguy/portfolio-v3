@@ -6,7 +6,7 @@ export const experience = [
     start: "Apr 2025",
     end: "Now",
     summary:
-      "Leading platform-wide UI work: shipping interfaces for conversational AI agents, mentoring engineers, and driving the Genesis design system.",
+      "Leading platform-wide UI initiatives: interfaces for conversational AI agents, shared tools, PR reviews and support for teammates, and upgrades to the Genesis design system.",
     tech: ["React", "TypeScript", "SSE", "Design systems"],
   },
   {
@@ -15,7 +15,7 @@ export const experience = [
     start: "Mar 2024",
     end: "Apr 2025",
     summary:
-      "Built ML-driven candidate-matching interfaces and analytics dashboards with reusable Pie and Sankey charts, then shipped two AI products solo in two weeks.",
+      "Built ML-driven candidate-matching interfaces and analytics dashboards with reusable Pie and Sankey charts, then, as sole frontend developer, took two hackathon AI products to production-ready in two weeks.",
     tech: ["React", "TypeScript", "Data viz"],
   },
   {

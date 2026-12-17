@@ -1,6 +1,6 @@
 # Interfaces that feel alive
 
-The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense. **Live at [sharad-kushwah-03.vercel.app](https://sharad-kushwah-03.vercel.app/)**. This is the third version of my portfolio; see [all three versions](#three-versions).
+The portfolio of **Sharad Kushwah**, Senior Frontend Engineer at Sense. **Live at [sharad.space](https://sharad.space/)** (also at [sharad-kushwah-03.vercel.app](https://sharad-kushwah-03.vercel.app/)). This is the third version of my portfolio; see [all three versions](#three-versions).
 
 Every interface is a stack of layers: grid, layout, components, type, interaction. The site tells that story in five scenes, each with a 3D object your pointer can play with. You can read it in **three worlds**. Switch between them from the corner of any page. Each world has its own type, colour and 3D treatment, a day and a night theme, and its own original music:
 
@@ -24,22 +24,32 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 
 <br clear="right" />
 
+## The work
+
+The Work section is written to be read by someone hiring. Each of the four pieces is told the same way: **the problem, what I did, what changed**.
+
+- **Pahunch comes first.** It is open source, so the case shows a screenshot of the tracker and links to its code and open data. Its numbers come from its own published scan.
+- **The other three are private company work** (the Genesis design system, the AI agent interfaces and the Kloudspot refactor), so a small 3D scene acts out each one instead. Hover over it, or just watch on a phone.
+- **A number only appears when it is a result:** 29 platforms tracked, 170+ files refactored, two products to production-ready in two weeks. Topics such as "WCAG" stay in the text.
+- **The side projects** say how long each really took, from its commits.
+- **The older versions of this portfolio** are listed in the footer, out of the way of the work.
+
 ## Sora, the sky world
 
 The default world, and the first of the three designs: a summer anime sky. Soft gradients sit behind frosted-glass cards. Headlines are set in Bricolage Grotesque with one Instrument Serif italic word (*alive.*, *crafted.*), and each section is named in large kanji: 作品 for the work, 技 for the skills, 歩み for the journey.
 
-- **Hiru 昼** (day): a bright summer-afternoon sky.
-- **Yoru 夜** (night): a neon city at night, in violet and magenta.
+- **Day (昼)**: a bright summer-afternoon sky.
+- **Night (夜)**: a neon city at night, in violet and magenta.
 - **The 3D objects** start as line drawings and fill in as they are built. In the opening, scrolling stacks the five layers into one screen.
 - **The last scene** is a torii gate rising before a glowing sun. Sakura petals scatter when your pointer moves through them.
 - **Music:** *Wide Sky Étude*, for solo piano.
 
-![Sora, Hiru (day): the five interface layers, exploded](docs/screenshots/sora-day.jpg)
+![Sora by day: the five interface layers, exploded](docs/screenshots/sora-day.jpg)
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/sora-night.jpg" alt="Sora, Yoru (night): the opening in neon violet" /></td>
-    <td><img src="docs/screenshots/sora-work.jpg" alt="Sora: selected work, with the Genesis design system grid" /></td>
+    <td><img src="docs/screenshots/sora-night.jpg" alt="Sora at night: the opening in neon violet" /></td>
+    <td><img src="docs/screenshots/sora-work.jpg" alt="Sora: the Pahunch case study, with a screenshot of the tracker" /></td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/sora-layers.jpg" alt="Sora: every layer, with care, the skills as five layers" /></td>
@@ -52,31 +62,31 @@ The default world, and the first of the three designs: a summer anime sky. Soft 
 The second design draws the whole site like a marker illustration: pencil underdrawing, marker passes, fineliner ink and gel-pen highlights. Rakugaki 落書き means doodle.
 
 - **The 3D objects** are shaded with marker strokes instead of smooth light: diagonal passes with darker seams, a deeper second pass in shadow, and cross-hatching in the darkest parts. Their edges are fineliner lines that overshoot each corner, and each object sits on a scribble of marker colour.
-- **Hiru 昼** (day): cream sketchbook paper and alcohol markers.
-- **Yoru 夜** (night): black paper, paint markers and a white gel pen.
+- **Day (昼)**: cream sketchbook paper and alcohol markers.
+- **Night (夜)**: black paper, paint markers and a white gel pen.
 - **The page is a sketchbook:** ink-outlined cards with hand-cut corners and flat marker shadows, sticker buttons, sticky-note stats, washi tape and a paper texture.
 - **Type:** Shantell Sans, drawn from marker handwriting, for the accent words, notes and labels.
 - **The last scene** puts the torii's sun in a watercolour halo.
 - **Music:** *Margin Doodles*: lo-fi keys, tape wobble and record dust.
 
-![Rakugaki, Hiru (day): the five layers over marker scribbles](docs/screenshots/rakugaki-day.jpg)
+![Rakugaki by day: the five layers over marker scribbles](docs/screenshots/rakugaki-day.jpg)
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/rakugaki-night.jpg" alt="Rakugaki, Yoru (night): black paper and paint markers" /></td>
-    <td><img src="docs/screenshots/rakugaki-work.jpg" alt="Rakugaki: work panels with sticky-note stats and washi tape" /></td>
+    <td><img src="docs/screenshots/rakugaki-night.jpg" alt="Rakugaki at night: black paper and paint markers" /></td>
+    <td><img src="docs/screenshots/rakugaki-work.jpg" alt="Rakugaki: the AI agent case, with sticky-note stats and washi tape" /></td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/rakugaki-layers.jpg" alt="Rakugaki: the skills as five layers, in marker colours" /></td>
-    <td><img src="docs/screenshots/rakugaki-contact-night.jpg" alt="Rakugaki, Yoru (night): the torii in marker strokes" /></td>
+    <td><img src="docs/screenshots/rakugaki-contact-night.jpg" alt="Rakugaki at night: the torii in marker strokes" /></td>
   </tr>
 </table>
 
 ## Hanabi, the anime world
 
-Hanabi tells the story like an anime. It opens on a title card, every section is an episode, the work is drawn in manga panels, and it ends on the "next episode" preview. It has its own day and night: **Hiru 昼**, washi paper and blood red, and **Yoru 夜**, a summer-festival night with lanterns and fireworks.
+Hanabi tells the story like an anime. It opens on a title card, every section is an episode, the work is drawn in manga panels, and it ends on the "next episode" preview. It has its own day and night: washi paper and blood red by **day (昼)**, and a summer-festival **night (夜)** with lanterns and fireworks.
 
-![Hanabi, Hiru (day) theme: the five interface layers in front of a red sun](docs/screenshots/hero-day.jpg)
+![Hanabi by day: the five interface layers in front of a red sun](docs/screenshots/hero-day.jpg)
 
 ### What's on the page
 
@@ -85,6 +95,7 @@ The same five scenes appear in every world. These are their Hanabi names.
 | Episode | Object | What your pointer does |
 |---|---|---|
 | **第壱話 · Opening** | An interface exploded into five layers, in front of the sun (or moon) | Lifts the layer under the pointer and lights up its name. Scrolling assembles the layers into one screen. |
+| **第弐話 · Work: Pahunch** | A screenshot of the live tracker | Nothing to play with here: it is open source, so the real thing is shown, with links to its code and data. |
 | **第弐話 · Work: Genesis design system** | A grid of component tiles | Knocks tiles off the grid; springs snap them back into line. |
 | **第弐話 · Work: Kloudspot refactor** | A timeline of frames | The pointer is the refactor: heavy before it, light after it. |
 | **第弐話 · Work: AI agent interfaces** | A shared board with cursors | Streams follow you, each at its own latency, like live execution state over SSE. |
@@ -105,8 +116,8 @@ The same five scenes appear in every world. These are their Hanabi names.
 
 ### Day and night
 
-- **Hiru 昼** (day): washi paper, sumi ink, blood red and festival orange. Red sun, gold mist, unlit lanterns and drifting sakura petals.
-- **Yoru 夜** (night): a fireworks festival. Lanterns glow and fireworks burst behind the page (click any empty spot of the sky to launch one), and a full moon replaces the sun.
+- **Day (昼)**: washi paper, sumi ink, blood red and festival orange. Red sun, gold mist, unlit lanterns and drifting sakura petals.
+- **Night (夜)**: a fireworks festival. Lanterns glow and fireworks burst behind the page (click any empty spot of the sky to launch one), and a full moon replaces the sun.
 - **The 3D objects** are cel-shaded in three hard tones, with violet shadows, screentone dots and real-width ink outlines.
 - **Everything is a cut:**
   - headline words are sliced by a blade;
@@ -114,16 +125,16 @@ The same five scenes appear in every world. These are their Hanabi names.
   - switching day and night is a full-screen scene wipe with 昼 or 夜 stamped in the middle.
 - **Type:** Anton for poster headlines, Zen Kaku Gothic New for body text, Yuji Syuku brush calligraphy for seals and kanji, Dela Gothic One for katakana sound effects.
 
-The site follows your system setting until you pick day or night with the 昼/夜 toggle, and then remembers your choice. Sora and Rakugaki have their own day and night (Hiru and Yoru) too.
+The site follows your system setting until you pick day or night with the Day/Night toggle, and then remembers your choice. Sora and Rakugaki have their own day and night too.
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/hero-night.jpg" alt="Hero, Yoru (night) theme, with lanterns, moon and fireworks" /></td>
+    <td><img src="docs/screenshots/hero-night.jpg" alt="The opening at night, with lanterns, moon and fireworks" /></td>
     <td><img src="docs/screenshots/contact-night.jpg" alt="Next episode: the torii under the moon" /></td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/intro.jpg" alt="The opening title card" /></td>
-    <td><img src="docs/screenshots/work-agents-night.jpg" alt="AI agent interfaces, Yoru (night) theme" /></td>
+    <td><img src="docs/screenshots/work-agents-night.jpg" alt="AI agent interfaces, at night" /></td>
   </tr>
 </table>
 
@@ -139,7 +150,14 @@ The site follows your system setting until you pick day or night with the 昼/�
 
 ## Designed for phones too
 
-On phones the links move to a dock at thumb height (in Hanabi, with kanji for icons), and the world dock sits just above it. The opening scene is laid out to fit one screen, and with no mouse each 3D object plays its interaction by itself until you touch it. All sizes come from one set of mobile-first CSS variables.
+Phones get their own layout, not a shrunk one:
+- **Navigation** moves to a dock at thumb height (in Hanabi, with kanji for icons), with the world dock beside it, clear of the 3D.
+- **The opening** fits one screen and still says who I am and what I do.
+- **Each case study** shows the problem and the result; "How I did it" is one tap away.
+- **Awards and side projects** scroll sideways instead of stacking.
+- **3D objects** play their interaction by themselves until you touch them.
+
+All sizes come from one set of mobile-first CSS variables.
 
 <p align="center">
   <img src="docs/screenshots/mobile-sora.jpg" alt="Sora on a phone" width="250" />
@@ -167,11 +185,11 @@ There's no CMS or database. Every word lives in typed files in `src/content/`:
 | File | What it holds |
 |---|---|
 | `profile.ts` | Name, role, tagline, email, socials, about text |
-| `projects.ts` | The three main projects (each picks its 3D object), the side projects and how long each took, every version of this portfolio, and each world's haiku |
+| `projects.ts` | The four case studies (problem, what I did, what changed; results, a screenshot or a 3D object, links), the side projects and how long each took, every version of this portfolio, and each world's haiku |
 | `experience.ts` | Roles, plus recognition and education |
 | `skills.ts` | Skills, grouped by the five interface layers |
 
-Every number on the site is quoted from the résumé (`public/Sharad_Resume.pdf`). None is estimated.
+Every number on the site comes from the résumé (`public/Sharad_Resume.pdf`) or, for Pahunch, from its published scan data. None is estimated.
 
 ## How it's built
 
@@ -184,7 +202,9 @@ src/
     (hanabi)/     ← "/hanabi/"
   shared/
     worlds        ← the three worlds: names, seals, paths, how "/" returns you to yours
-    WorldDock     ← the corner dock: sound switch, world menu, the wipe between worlds
+    WorldDock     ← the corner dock: sound switch, world menu, the wipe between worlds; it folds up while you scroll
+    webgl         ← detects WebGL; GLBoundary and StageStill show a still image if 3D can't run
+    meta          ← each world's title, share image and canonical sharad.space address
     audio/
       core        ← one audio graph (music + effects + reverb), the sound switch, first-tap start
       music       ← the step sequencer, note banks, seeded variation
@@ -204,8 +224,9 @@ hanabi/
     SyncCursors   ← real time: cursors follow you at different latencies
     Torii         ← next episode: a gate before the sun (or moon); the pointer is a gust
   components/
-    Scene         ← ONE fixed WebGL canvas; every object is a drei <View> in its DOM slot
+    Scene         ← desktop: ONE fixed WebGL canvas; every object is a drei <View> in its DOM slot
     Stage3D       ← a DOM slot for a 3D object, with artwork drawn behind it
+    Stage3DGL     ← the 3D itself, loaded on demand (phones: a small canvas per slot)
     art/          ← Wave, Enso, Lanterns, Celestial, Kasumi, SakuraBranch, Kitsune, Seal
     fx/           ← SkyFX (fireworks/petals), Intro, Gem + TreasureHUD, EasterEggs
     Cut           ← a headline word sliced by a blade
@@ -216,11 +237,15 @@ hanabi/
   styles.css      ← Hanabi's tokens and components
 ```
 
+`scripts/stills.cjs` renders the still images (`public/stills/`) and `scripts/og.cjs` the link-preview images (`public/og/`), both from the built site.
+
 The design rules (colours, type, size tokens, mobile, motion) are in [`DESIGN.md`](DESIGN.md).
 
 **Performance**
 - Each world is its own page, so a visitor downloads one world's CSS, fonts, 3D and music, not all three.
-- One WebGL context for the whole page, however many objects it shows.
+- three.js is not in the first download. It loads once the page is up, only where a 3D object will show.
+- On desktop, one WebGL context draws every object. On phones each object draws in its own small canvas, and only while it is on screen.
+- Without WebGL (some work laptops, remote desktops, crawlers), every object is replaced by a still image and all the text stays.
 - Pointer and scroll values are read inside the render loop, so React doesn't re-render every frame.
 - All smoothing is frame-rate independent.
 - The fireworks canvas and the music pause when the tab is hidden. Phones get fewer rockets.
@@ -252,9 +277,9 @@ This is the third version of my portfolio. All three are live.
 
 v3 keeps v2's idea of typed content files and drops v1's CMS.
 
-Each version links to the other two from its Projects section. Where its own link would be, it leaves a haiku instead, marked "you are here". In v3 every world writes its own, with one for day and one for night: a pinned card in Sora, a sticky note with a doodled arrow in Rakugaki, and the volume stamped 現在地 in Hanabi.
+v1 and v2 link to the other two from their Projects sections. v3 lists all three in its footer, so the side projects keep the spotlight. Where its own link would be, each version leaves a haiku instead, marked "you are here". In v3 every world writes its own, with one for day and one for night: a card pinned "You are here" in Sora, a sticky note in Rakugaki, and the third volume marked "now reading" in Hanabi.
 
-![This site's own card in Sora, Rakugaki and Hanabi, each with its haiku](docs/screenshots/you-are-here.jpg)
+![The footer in Sora, Rakugaki and Hanabi: all three versions, with this world's haiku](docs/screenshots/you-are-here.jpg)
 
 The side projects beside them say how long each really took, from its commits: 43 minutes on a Sunday, a Saturday night into Sunday lunch, and two sittings on a Sunday and a Tuesday.
 

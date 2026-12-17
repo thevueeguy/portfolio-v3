@@ -47,7 +47,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       type="button"
       onClick={() => apply(next)}
       aria-label={`Switch to ${night ? "day (light)" : "night (dark)"} theme`}
-      title={night ? "Yoru 夜: night. Switch to day" : "Hiru 昼: day. Switch to night"}
+      title={night ? "Night (夜). Switch to day" : "Day (昼). Switch to night"}
       className={`group relative flex h-10 items-center gap-2 overflow-hidden rounded-(--r-btn) border-[1.5px] border-ink bg-card pr-3.5 pl-1.5 transition-[background-color,scale] duration-150 hover:bg-t-sun active:scale-[0.96] ${
         compact ? "pr-1.5" : ""
       }`}
@@ -69,7 +69,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       {!compact && (
         <span className="flex items-baseline gap-1.5 text-small font-semibold">
           <span className="text-[15px] leading-none font-bold">{night ? "夜" : "昼"}</span>
-          <span className="hidden text-ink-soft sm:inline">{night ? "Yoru" : "Hiru"}</span>
+          <span className="hidden text-ink-soft sm:inline">{night ? "Night" : "Day"}</span>
         </span>
       )}
     </button>

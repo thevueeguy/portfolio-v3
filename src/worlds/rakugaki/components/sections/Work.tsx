@@ -1,5 +1,4 @@
-import { projects, sideProjects, portfolios, CURRENT_PORTFOLIO } from "@/content/projects";
-import Haiku from "@/shared/Haiku";
+import { projects, sideProjects, storySteps } from "@/content/projects";
 import SectionHead from "./SectionHead";
 import Stage3D from "../Stage3D";
 import Reveal from "../Reveal";
@@ -26,27 +25,41 @@ export default function Work() {
               Things I&apos;ve <span className="accent">crafted.</span>
             </>
           }
-          intro="Three pieces of work, each told through a tiny interactive scene. Hover over one (or just watch it on your phone) to see what the work actually did."
+          intro="Four pieces of work. Pahunch is open source, code and data. The other three are private company work, so a small interactive scene acts out each one instead: hover over it, or just watch on your phone."
         />
 
-        <div className="flex flex-col gap-20 md:gap-36">
+        <div className="flex flex-col gap-20 md:gap-32">
           {projects.map((p, i) => (
             <article key={p.slug} className="grid items-center gap-6 md:grid-cols-12 md:gap-14">
               <div className={`md:col-span-7 ${i % 2 ? "md:order-1" : "md:order-2"}`}>
                 <figure className={`card ${TINTS[i % 3]} relative`}>
                   <span aria-hidden className={`tape -top-3.5 ${i % 2 ? "right-10 rotate-[4deg]" : "left-10 -rotate-[5deg]"}`} style={{ "--tape": i % 2 ? "var(--sky)" : "var(--signal)" } as React.CSSProperties} />
-                  <span aria-hidden className="hand absolute top-4 left-5 z-10 text-[22px] font-bold tabular-nums text-ink md:top-5 md:left-6 md:text-[26px]">
-                    {p.index.replace("01.", "0")}
-                  </span>
-                  <div className="overflow-hidden rounded-t-[inherit]">
-                    <Stage3D
-                      kind={p.object}
-                      label={`${p.kicker} demo: ${p.hint}`}
-                      className="h-(--stage-work) w-full"
-                      swatch={{ colors: SWATCH[p.object] ?? ["var(--sun)", "var(--signal)"], seed: 11 + i * 5, angle: i % 2 ? 18 : -20, size: [0.8, 0.78] }}
-                    />
-                  </div>
-                  <figcaption className="hand flex items-start gap-2.5 border-t-2 border-dashed border-ink/25 px-5 py-3.5 text-[15px] font-semibold text-ink-soft md:items-center md:px-6 md:text-[16px]">
+                  {p.shot ? (
+                    <div className="px-3 pt-8 md:px-4 md:pt-9">
+                      <span aria-hidden className="hand absolute top-2 left-5 z-10 text-[22px] font-bold tabular-nums text-ink md:left-6 md:text-[26px]">
+                        {p.index.replace("01.", "0")}
+                      </span>
+                      <div className="-rotate-[0.6deg] overflow-hidden rounded-(--r-sketch-sm) border-2 border-ink bg-card shadow-[3px_4px_0_0_var(--pop)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.shot.src} alt={p.shot.alt} width={p.shot.width} height={p.shot.height} loading="lazy" decoding="async" className="block h-auto w-full" />
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <span aria-hidden className="hand absolute top-4 left-5 z-10 text-[22px] font-bold tabular-nums text-ink md:top-5 md:left-6 md:text-[26px]">
+                        {p.index.replace("01.", "0")}
+                      </span>
+                      <div className="overflow-hidden rounded-t-[inherit]">
+                        <Stage3D
+                          kind={p.object!}
+                          label={`${p.kicker} demo: ${p.hint}`}
+                          className="h-(--stage-work) w-full"
+                          swatch={{ colors: SWATCH[p.object!] ?? ["var(--sun)", "var(--signal)"], seed: 11 + i * 5, angle: i % 2 ? 18 : -20, size: [0.8, 0.78] }}
+                        />
+                      </div>
+                    </>
+                  )}
+                  <figcaption className={`hand flex items-start gap-2.5 px-5 py-3.5 text-[15px] font-semibold text-ink-soft md:items-center md:px-6 md:text-[16px] ${p.shot ? "" : "border-t-2 border-dashed border-ink/25"}`}>
                     <span className="mt-[2px] grid h-6 w-6 flex-none place-items-center rounded-full border-[1.5px] border-ink bg-sun text-[11px] text-on-sun md:mt-0" aria-hidden>
                       ✦
                     </span>
@@ -64,18 +77,37 @@ export default function Work() {
                     <span className="tabular-nums">{p.year}</span>
                   </p>
                   <h3 className="display mt-3 text-h3 !leading-[1.02] md:mt-4">{p.title}</h3>
-                  <p className="mt-4 max-w-[52ch] text-body leading-relaxed text-ink-soft">{p.summary}</p>
-                </Reveal>
-                <Reveal delay={80}>
-                  <dl className="mt-6 grid grid-cols-3 gap-2 md:mt-8 md:gap-3">
-                    {p.outcome.map((o, k) => (
-                      <div key={o.label} className={`note ${STATS[k % 3]} ${k % 2 ? "rotate-[1.2deg]" : "-rotate-[1deg]"} px-3 py-3 md:px-4 md:py-4`}>
-                        <dt className="sr-only">{o.label}</dt>
-                        <dd className="display text-stat !leading-none tabular-nums">{o.value}</dd>
-                        <dd className="hand mt-1.5 text-[13px] leading-snug font-semibold text-ink/75">{o.label}</dd>
+                  <dl className="mt-5 grid gap-3 md:mt-6">
+                    {storySteps.map(([k, label]) => (
+                      <div key={k} className={`grid gap-0.5 lg:grid-cols-[112px_1fr] lg:gap-4 ${k === "did" ? "max-md:hidden" : ""}`}>
+                        <dt className="hand text-[16px] leading-snug font-bold text-ink">
+                          <span className="bg-[linear-gradient(transparent_58%,var(--color-t-pink)_58%)] px-0.5">{label}</span>
+                        </dt>
+                        <dd className="max-w-[56ch] text-body leading-relaxed text-ink-soft">{p.story[k]}</dd>
                       </div>
                     ))}
                   </dl>
+                  {/* Phones: the how folds away, so the case reads problem → result first */}
+                  <details className="group mt-3 md:hidden">
+                    <summary className="hand flex cursor-pointer list-none items-center gap-2 text-[16px] font-bold text-ink [&::-webkit-details-marker]:hidden">
+                      <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full border-[1.5px] border-ink bg-t-sun text-[14px] leading-none transition-transform group-open:rotate-45">+</span>
+                      How I did it
+                    </summary>
+                    <p className="mt-2 text-body leading-relaxed text-ink-soft">{p.story.did}</p>
+                  </details>
+                </Reveal>
+                <Reveal delay={80}>
+                  {p.outcome.length > 0 && (
+                    <dl className="mt-6 grid gap-2 md:mt-7 md:gap-3" style={{ gridTemplateColumns: `repeat(${p.outcome.length}, minmax(0, 1fr))` }}>
+                      {p.outcome.map((o, k) => (
+                        <div key={o.label} className={`note ${STATS[k % 3]} ${k % 2 ? "rotate-[1.2deg]" : "-rotate-[1deg]"} px-3 py-3 md:px-4 md:py-4`}>
+                          <dt className="sr-only">{o.label}</dt>
+                          <dd className="display text-stat !leading-none tabular-nums">{o.value}</dd>
+                          <dd className="hand mt-1.5 text-[13px] leading-snug font-semibold text-ink/75">{o.label}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                   <ul className="mt-5 flex flex-wrap gap-1.5">
                     {p.stack.map((s) => (
                       <li key={s} className="chip">
@@ -83,6 +115,15 @@ export default function Work() {
                       </li>
                     ))}
                   </ul>
+                  {p.links && (
+                    <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                      {p.links.map((l) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="hand text-[16px] font-bold text-ink underline decoration-signal decoration-wavy decoration-2 underline-offset-4">
+                          {l.label} ↗
+                        </a>
+                      ))}
+                    </p>
+                  )}
                 </Reveal>
               </div>
             </article>
@@ -94,7 +135,7 @@ export default function Work() {
             <span className="eyebrow-dot" />
             Also built, for the joy of it
           </p>
-          <ul className="mt-6 grid gap-5 md:grid-cols-3 md:gap-5">
+          <ul className="phone-rail mt-3 grid gap-5 md:mt-6 md:grid-cols-3 md:gap-5">
             {sideProjects.map((s, i) => (
               <Reveal as="li" key={s.name} delay={i * 70} className={`card ${TINTS[(i + 1) % 3]} group relative flex flex-col p-5 pt-7 md:p-7 md:pt-8`}>
                 <span className={`made-note note hand ${STATS[i % 3]} ${i % 2 ? "rotate-[2.5deg]" : "-rotate-[3deg]"}`}>{s.made}</span>
@@ -108,7 +149,7 @@ export default function Work() {
                   <p className="mt-3 text-small leading-relaxed text-ink-soft">{s.note}</p>
                 </a>
                 {"demo" in s && (
-                  <a href={s.demo} target="_blank" rel="noreferrer" className="hand relative z-10 mt-4 inline-block self-start text-[15px] font-bold text-signal underline decoration-2 decoration-wavy underline-offset-4">
+                  <a href={s.demo} target="_blank" rel="noreferrer" className="hand relative z-10 mt-4 inline-block self-start text-[15px] font-bold text-signal-ink underline decoration-2 decoration-wavy underline-offset-4">
                     Live demo ↗
                   </a>
                 )}
@@ -117,64 +158,6 @@ export default function Work() {
           </ul>
         </div>
 
-        <div className="mt-20 md:mt-32">
-          <p className="eyebrow">
-            <span className="eyebrow-dot" />
-            And this site, three times over
-          </p>
-          <p className="mt-3 max-w-[60ch] text-small leading-relaxed text-ink-soft">
-            Every portfolio I&apos;ve built is still online. Each one links to the other two, and leaves a haiku where its own link would be.
-          </p>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-5">
-            {portfolios.map((v, i) =>
-              v.id === CURRENT_PORTFOLIO ? (
-                <Reveal as="li" key={v.id} delay={i * 70} className="relative">
-                  <div className="note here-note relative flex h-full flex-col bg-t-sun p-5 pt-7 md:p-7 md:pt-8">
-                    <span aria-hidden className="tape -top-4 left-1/2 -ml-14 -rotate-[4deg]" style={{ "--tape": "var(--sky)" } as React.CSSProperties} />
-                    <p className="hand text-[15px] font-semibold text-ink/70">{v.started}</p>
-                    <h3 className="display mt-1.5 text-[26px] !leading-none md:text-[30px]">{v.name}</h3>
-                    <Haiku
-                      world="rakugaki"
-                      className="mt-4 flex-1"
-                      lineClassName="hand text-[22px] font-semibold leading-[1.3] text-ink md:text-[24px]"
-                      lastLineClassName="here-last"
-                    />
-                    <ul className="mt-5 flex flex-wrap gap-1.5">
-                      {v.stack.map((t) => (
-                        <li key={t} className="chip !bg-card">{t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <p className="here-doodle hand" aria-hidden>
-                    <svg viewBox="0 0 80 60" className="here-arrow">
-                      <path d="M70 6 C 54 10, 30 14, 22 40" />
-                      <path d="M12 30 L 21 43 L 32 33" />
-                    </svg>
-                    you are here!
-                  </p>
-                </Reveal>
-              ) : (
-                <Reveal as="li" key={v.id} delay={i * 70} className={`card ${TINTS[(i + 2) % 3]} group relative flex flex-col p-5 md:p-7`}>
-                  <p className="hand text-[15px] font-semibold text-ink-soft">{v.started}</p>
-                  <a href={v.href} target="_blank" rel="noreferrer" className="mt-1.5 block flex-1 after:absolute after:inset-0 after:content-['']">
-                    <h3 className="display text-[26px] !leading-none md:text-[30px]">
-                      {v.name}
-                      <span aria-hidden className="ml-1.5 inline-block text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12">
-                        ↗
-                      </span>
-                    </h3>
-                    <p className="mt-3 text-small leading-relaxed text-ink-soft">{v.note}</p>
-                  </a>
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {v.stack.map((t) => (
-                      <li key={t} className="chip">{t}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ),
-            )}
-          </ul>
-        </div>
       </div>
     </section>
   );

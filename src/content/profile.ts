@@ -10,7 +10,7 @@ export const profile = {
   kana: "シャラド・クシュワハ",
   company: "Sense",
   tagline:
-    "I design and build interfaces that feel alive: design systems teams love, AI agent experiences that stream in real time, and data stories that survive real data.",
+    "At Sense I build design-system components and real-time AI agent interfaces, and won its Star Senior Engineer Award. I also made Pahunch, an open accessibility tracker for 29 Indian investing platforms.",
   location: "India",
   timezone: "Asia/Kolkata",
   availability: "Open to interesting problems",
@@ -23,7 +23,7 @@ export const profile = {
     { label: "X", href: "https://x.com/sharadrkushwah" },
   ],
   about: [
-    "I've been building production web apps in React, TypeScript and Next.js since 2022. Today I'm a Senior Frontend Engineer at Sense, where I lead platform-wide UI initiatives and drive Genesis, the in-house design system.",
+    "I've been building production web apps in React, TypeScript and Next.js since 2022. Today I'm a Senior Frontend Engineer at Sense, where I lead platform-wide UI initiatives and contribute to Genesis, the in-house design system.",
     "I care about the boring parts: render cost, state that doesn't lie, and UI that survives real data. My bio says \"I like bugs :p\" and it wasn't a joke. The interesting ones are never in the code you suspect.",
   ],
 } as const;

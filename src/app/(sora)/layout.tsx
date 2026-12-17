@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, Instrument_Serif, Dela_Gothic_One } from "next/font/google";
-import { profile } from "@/content/profile";
+import { worldMetadata } from "@/shared/meta";
 import "@/worlds/sora/styles.css";
 import WorldDock from "@/shared/WorldDock";
 import { arrivalScript, returnToWorldScript } from "@/shared/worlds";
@@ -14,12 +14,7 @@ const sans = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] 
 const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["italic"] });
 const jp = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
 
-export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
-  description: profile.tagline,
-  openGraph: { title: `${profile.name} · ${profile.role}`, description: profile.tagline, type: "website" },
-  icons: { icon: "/icon.svg" },
-};
+export const metadata: Metadata = worldMetadata("sora");
 
 export const viewport: Viewport = {
   themeColor: [

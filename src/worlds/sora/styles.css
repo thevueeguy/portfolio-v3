@@ -49,7 +49,7 @@
   --nav-h: 60px;
   --dock-h: 64px; /* bottom dock, phones only */
   --world-dock-w: 102px; /* the corner dock sits beside it on phones */
-  --section-y: 88px;
+  --section-y: 64px;
   --radius: 22px;
   --radius-sm: 14px;
 
@@ -63,7 +63,7 @@
   --fs-tiny: 12px;
 
   --stage-hero: 38svh;
-  --stage-work: 300px;
+  --stage-work: 260px;
   --stage-contact: min(88vw, 360px);
   --hero-scroll: 170vh;
 }
@@ -74,7 +74,7 @@
     --gutter: clamp(28px, 4vw, 64px);
     --nav-h: 72px;
     --dock-h: 0px;
-    --section-y: 150px;
+    --section-y: 112px;
     --radius: 28px;
     --radius-sm: 16px;
 
@@ -341,7 +341,7 @@ html.lenis body {
   padding: 6px 12px 6px 10px;
   font-size: var(--fs-tiny);
   font-weight: 700;
-  color: #fff;
+  color: var(--on-grad);
   background: var(--grad);
   box-shadow: 0 10px 24px -12px rgb(var(--shadow) / 0.5);
 }
@@ -456,5 +456,28 @@ html.lenis body {
   }
   .roll > span {
     transition: none;
+  }
+}
+
+/* Phones: a row you swipe through instead of a tall stack (side projects,
+   recognition). The next card peeks in, so it reads as more to see. */
+@media (max-width: 767px) {
+  .phone-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 16px var(--gutter) 20px;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .phone-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .phone-rail > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
   }
 }

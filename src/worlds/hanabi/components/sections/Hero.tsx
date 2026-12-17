@@ -60,7 +60,10 @@ export default function Hero() {
                 <span className="text-ink-soft">
                   {" "}
                   · {profile.role} at {profile.company}.<span className="hidden sm:inline"> I build design systems, real-time AI interfaces and data stories.</span>
-                </span>
+                </span>{" "}
+                <a href={profile.resumeUrl} className="font-bold whitespace-nowrap text-ink underline decoration-blood decoration-2 underline-offset-4">
+                  Résumé (PDF)
+                </a>
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">

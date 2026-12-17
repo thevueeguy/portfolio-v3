@@ -35,10 +35,10 @@ export default function Experience() {
                 </p>
                 <div className="md:col-span-4">
                   <h3 className="display text-[26px] !leading-[1.02] md:text-[30px]">{job.role}</h3>
-                  <p className="mt-1 text-body font-semibold text-signal">{job.company}</p>
+                  <p className="mt-1 text-body font-semibold text-signal-ink">{job.company}</p>
                 </div>
                 <p className="text-body leading-relaxed text-ink-soft md:col-span-4">{job.summary}</p>
-                <ul className="flex flex-wrap content-start gap-1.5 md:col-span-2 md:justify-end">
+                <ul className="hidden flex-wrap content-start gap-1.5 md:col-span-2 md:flex md:justify-end">
                   {job.tech.map((t) => (
                     <li key={t} className="chip">
                       {t}
@@ -55,7 +55,7 @@ export default function Experience() {
             <span className="eyebrow-dot" />
             Recognition & education
           </p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+          <ul tabIndex={0} aria-label="Recognition and education" className="phone-rail mt-5 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             {recognition.map((r, i) => (
               <Reveal as="li" key={r.title} delay={i * 60} className={`note relative ${NOTES[i % 4].bg} ${NOTES[i % 4].tilt} p-5 pt-6`}>
                 <span aria-hidden className="tape -top-3 left-1/2 !w-20 -translate-x-1/2 rotate-[-3deg]" style={{ "--tape": "var(--card)" } as React.CSSProperties} />

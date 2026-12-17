@@ -1,4 +1,5 @@
 import { experience, recognition } from "@/content/experience";
+import AwardIcon from "@/shared/AwardIcon";
 import SectionHead from "./SectionHead";
 import Reveal from "../Reveal";
 
@@ -30,7 +31,7 @@ export default function Experience() {
                   <p className="mt-1 text-body font-semibold text-signal-ink">{job.company}</p>
                 </div>
                 <p className="text-body leading-relaxed text-ink-soft md:col-span-4">{job.summary}</p>
-                <ul className="flex flex-wrap content-start gap-1.5 md:col-span-2 md:justify-end">
+                <ul className="hidden flex-wrap content-start gap-1.5 md:col-span-2 md:flex md:justify-end">
                   {job.tech.map((t) => (
                     <li key={t} className="chip">
                       {t}
@@ -47,10 +48,12 @@ export default function Experience() {
             <span className="eyebrow-dot" />
             Recognition & education
           </p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+          <ul tabIndex={0} aria-label="Recognition and education" className="phone-rail mt-5 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             {recognition.map((r, i) => (
               <Reveal as="li" key={r.title} delay={i * 60} className="rounded-(--radius-sm) border border-line bg-card/50 p-5">
-                <p aria-hidden className="text-[22px] leading-none">{["🏆", "🥇", "💡", "🎓"][i] ?? "✦"}</p>
+                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full text-(--on-grad)" style={{ background: "var(--grad)" }}>
+                  <AwardIcon i={i} className="h-[22px] w-[22px]" />
+                </span>
                 <p className="mt-3 text-body font-bold text-ink">{r.title}</p>
                 <p className="mt-1.5 text-small leading-relaxed text-ink-soft">{r.detail}</p>
               </Reveal>

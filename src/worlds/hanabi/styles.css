@@ -59,7 +59,7 @@
   --nav-h: 60px;
   --dock-h: 66px; /* bottom dock, phones only */
   --world-dock-w: 102px; /* the corner dock sits beside it on phones */
-  --section-y: 96px;
+  --section-y: 72px;
   --shadow-x: 5px;
   --shadow-y: 5px;
   --cut: 10px; /* the slant on buttons and tags */
@@ -76,7 +76,7 @@
   --fs-tiny: 12px;
 
   --stage-hero: 40svh;
-  --stage-work: 300px;
+  --stage-work: 260px;
   --stage-contact: min(90vw, 380px);
   --hero-scroll: 170vh;
 }
@@ -86,7 +86,7 @@
     --gutter: clamp(28px, 4vw, 64px);
     --nav-h: 72px;
     --dock-h: 0px;
-    --section-y: 160px;
+    --section-y: 120px;
     --shadow-x: 8px;
     --shadow-y: 8px;
     --cut: 14px;
@@ -790,14 +790,30 @@ li:nth-child(3n + 3) > .chip {
   font-size: 15px;
 }
 .tog-theme > span {
-  display: grid;
-  place-items: center;
-  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  padding: 0 10px;
   height: 100%;
   color: var(--ink-soft);
   transition:
     background-color 0.2s,
     color 0.2s;
+}
+/* The English word beside each kanji, once there is room for it */
+.tog-en {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .tog-en {
+    display: inline;
+  }
 }
 .tog-theme > span.is-on {
   background: var(--blood);
@@ -874,8 +890,10 @@ li:nth-child(3n + 3) > .chip {
   font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  border: 2px solid transparent;
+  /* a paper backing so the labels read over the sun and its red ring */
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  border: 2px solid color-mix(in srgb, var(--ink) 22%, transparent);
   transition:
     translate 0.2s var(--ease-out-strong),
     color 0.2s,
@@ -1726,4 +1744,27 @@ html[data-intro] {
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 0 var(--ink);
 }
+}
+
+/* Phones: a row you swipe through instead of a tall stack (side projects,
+   recognition). The next card peeks in, so it reads as more to see. */
+@media (max-width: 767px) {
+  .phone-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 16px var(--gutter) 20px;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .phone-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .phone-rail > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
 }

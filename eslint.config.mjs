@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     files: ["src/worlds/*/three/**"],
     rules: { "react-hooks/immutability": "off", "react-hooks/refs": "off" },
   },
+  {
+    // Build-time Node scripts (stills, share images) are plain CommonJS.
+    files: ["scripts/**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
