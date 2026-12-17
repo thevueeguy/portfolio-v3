@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans, Instrument_Serif, Dela_Gothic_O
 import { worldMetadata } from "@/shared/meta";
 import "@/worlds/sora/styles.css";
 import WorldDock from "@/shared/WorldDock";
-import { arrivalScript, returnToWorldScript } from "@/shared/worlds";
+import { arrivalScript } from "@/shared/worlds";
 
 
 // Display: expressive grotesque for headlines. Body: friendly geometric sans.
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${serif.variable} ${jp.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: returnToWorldScript + arrivalScript + noFlash }} />
+        <script dangerouslySetInnerHTML={{ __html: arrivalScript + noFlash }} />
       </head>
       <body>
         {children}

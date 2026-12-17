@@ -8,7 +8,7 @@ const [, , base, out] = process.argv;
   for (const w of ['sora', 'rakugaki', 'hanabi']) {
     const p = await b.newPage({ viewport: { width: 1520, height: 798 }, deviceScaleFactor: 1200 / 1520 });
     await p.addInitScript(() => { localStorage.setItem('theme', 'light'); sessionStorage.setItem('intro', '1'); });
-    await p.goto(base + (w === 'sora' ? '/' : `/${w}/`), { waitUntil: 'networkidle' });
+    await p.goto(base + (w === 'rakugaki' ? '/' : `/${w}/`), { waitUntil: 'networkidle' });
     await p.addStyleTag({ content: '[class$="_dock"]{display:none!important}' });
     await p.waitForTimeout(4000);
     await p.screenshot({ path: `${out}/${w}.jpg`, type: 'jpeg', quality: 86 });

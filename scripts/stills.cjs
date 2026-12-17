@@ -22,7 +22,7 @@ const worlds = (process.argv[4] || 'sora,rakugaki,hanabi').split(',');
     }, th);
     const p = await ctx.newPage();
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(base + (w === 'sora' ? '/' : `/${w}/`), { waitUntil: 'networkidle' });
+    await p.goto(base + (w === 'rakugaki' ? '/' : `/${w}/`), { waitUntil: 'networkidle' });
     await p.waitForTimeout(2500);
     const kinds = await p.$$eval('[data-kind]', (els) => els.map((e) => e.dataset.kind));
     for (const k of kinds) {

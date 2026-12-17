@@ -1,8 +1,8 @@
 /**
  * The three worlds the portfolio can be read in. Same story and content in
  * each; each is its own page, with its own type, colour, 3D and music.
- *   Sora 空      the sky: soft gradients and serif italics (the default)
- *   Rakugaki 落書き  the sketchbook: marker strokes and hand lettering
+ *   Rakugaki 落書き  the sketchbook: marker strokes and hand lettering (the default, at /)
+ *   Sora 空      the sky: soft gradients and serif italics
  *   Hanabi 花火    the festival: anime episodes, ink, blood red and fireworks
  */
 
@@ -24,24 +24,24 @@ export type World = {
 
 export const WORLDS: World[] = [
   {
-    id: "sora",
-    name: "Sora",
-    jp: "空",
-    glyph: "空",
-    tagline: "Soft sky, glass and serif italics",
-    path: "",
-    track: { title: "Wide Sky Étude", mood: "solo piano" },
-    swatch: { from: "#bfe0ff", to: "#ffc2d4", ink: "#17123d" },
-  },
-  {
     id: "rakugaki",
     name: "Rakugaki",
     jp: "落書き",
     glyph: "描",
     tagline: "A sketchbook in marker and hand lettering",
-    path: "rakugaki/",
+    path: "",
     track: { title: "Margin Doodles", mood: "lo-fi keys and vinyl" },
     swatch: { from: "#ffc53d", to: "#ee3f66", ink: "#1e1a16" },
+  },
+  {
+    id: "sora",
+    name: "Sora",
+    jp: "空",
+    glyph: "空",
+    tagline: "Soft sky, glass and serif italics",
+    path: "sora/",
+    track: { title: "Wide Sky Étude", mood: "solo piano" },
+    swatch: { from: "#bfe0ff", to: "#ffc2d4", ink: "#17123d" },
   },
   {
     id: "hanabi",
@@ -55,7 +55,7 @@ export const WORLDS: World[] = [
   },
 ];
 
-export const DEFAULT_WORLD: WorldId = "sora";
+export const DEFAULT_WORLD: WorldId = "rakugaki";
 export const WORLD_KEY = "world";
 
 export const worldById = (id: WorldId) => WORLDS.find((w) => w.id === id)!;
@@ -81,9 +81,12 @@ export function worldHref(target: WorldId, current: WorldId) {
 
 /**
  * Runs before paint on the root page only: a visitor who picked another world
- * comes back to it. First-time visitors (and shared links) get Sora.
+ * comes back to it. First-time visitors (and shared links) get Rakugaki.
+ * "?world=rakugaki" (where the old /rakugaki/ address now redirects, see
+ * vercel.json) asks for Rakugaki itself, so it skips the return and is tidied
+ * out of the address bar.
  */
-export const returnToWorldScript = `try{var w=localStorage.getItem("${WORLD_KEY}");if(w==="rakugaki"||w==="hanabi"){var p=location.pathname,i=/index\\.html$/.test(p)||"__explicitIndex" in window;window.__leaving=1;location.replace(p.replace(/index\\.html$/,"")+w+"/"+(i?"index.html":"")+location.hash)}}catch(e){}`;
+export const returnToWorldScript = `try{if(/[?&]world=rakugaki\\b/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash)}else{var w=localStorage.getItem("${WORLD_KEY}");if(w==="sora"||w==="hanabi"){var p=location.pathname,i=/index\\.html$/.test(p)||"__explicitIndex" in window;window.__leaving=1;location.replace(p.replace(/index\\.html$/,"")+w+"/"+(i?"index.html":"")+location.hash)}}}catch(e){}`;
 
 /** Runs before paint on every world: play the arrival wipe after a switch. */
 export const arrivalScript = `try{if(!window.__leaving&&sessionStorage.getItem("arrive")){document.documentElement.dataset.arrive="";sessionStorage.removeItem("arrive")}}catch(e){}`;

@@ -6,13 +6,14 @@ The portfolio can be read in three worlds. The words, the five scenes and the 3D
 
 | World | Address | Look | Music (composed in code, `src/shared/audio/tracks/`) |
 |---|---|---|---|
-| **Sora 空** (default) | `/` | Soft sky gradients, frosted glass, Bricolage Grotesque with Instrument Serif italics | *Wide Sky Étude*: solo piano, 66 bpm, D major |
-| **Rakugaki 落書き** | `/rakugaki/` | A sketchbook: marker strokes, hand lettering (Shantell Sans), inked offset shadows | *Margin Doodles*: lo-fi electric piano, soft kit, tape wobble and record dust, 80 bpm |
+| **Rakugaki 落書き** (default) | `/` | A sketchbook: marker strokes, hand lettering (Shantell Sans), inked offset shadows | *Margin Doodles*: lo-fi electric piano, soft kit, tape wobble and record dust, 80 bpm |
+| **Sora 空** | `/sora/` | Soft sky gradients, frosted glass, Bricolage Grotesque with Instrument Serif italics | *Wide Sky Étude*: solo piano, 66 bpm, D major |
 | **Hanabi 花火** | `/hanabi/` | Anime episodes: washi, sumi ink, blood red, festival orange and fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute and strings, 96 bpm, D minor |
 
 - **The dock takes each world's shape.** It is round glass in Sora, a hand-drawn box in Rakugaki and a hard-cut panel with a blood-red shadow in Hanabi. It uses only the tokens every world defines: `--paper`, `--card`, `--ink`, `--ink-soft` and `--line`.
 - **Switching** draws a circle out of the corner in the next world's colours with its seal (空, 描 or 火) stamped in the middle. The new page opens by drawing the circle back into the corner.
-- **The choice is remembered.** `/` sends a returning visitor to the world they chose. A first visit, or a shared link, starts in Sora.
+- **Rakugaki is the front door.** It reads as clearly as Sora and is far more memorable; Sora's glass and gradients look like many developer sites at first glance. The old `/rakugaki/` address redirects to `/`.
+- **The choice is remembered.** `/` sends a returning visitor to the world they chose. A first visit, or a shared link, starts in Rakugaki.
 - **Sound is one switch** for music and effects. It is off until the visitor turns it on: someone opening the site at work should never be surprised by music. Until they choose, the button pulses a few times as an invitation, then rests. The choice is remembered; with sound on, a later visit starts the music on the first tap, click or key press, because browsers only allow audio after one. Music pauses while the tab is hidden and fades on every change.
 - **Work is told as cases.** Every piece reads problem → what I did → what changed. A stat appears only when it is a result, never a topic, and each number comes from the résumé or Pahunch's published data. Open-source work shows a screenshot; private company work is acted out by a 3D scene.
 - **The text never depends on the 3D.** Without WebGL, each stage shows a still image of its object (`public/stills/`, rendered by `scripts/stills.cjs`), and an error boundary keeps a failed canvas from taking the page with it. three.js itself loads on demand.

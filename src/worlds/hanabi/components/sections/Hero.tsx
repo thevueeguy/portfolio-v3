@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { profile } from "@/content/profile";
 import { layers } from "@/content/skills";
-import { activeLayer, useSignal } from "@/worlds/hanabi/lib/store";
+import { activeLayer, pinLayer, useSignal } from "@/worlds/hanabi/lib/store";
 import Stage3D from "../Stage3D";
 import AssembleCaption from "../AssembleCaption";
 import Cut from "../Cut";
@@ -42,7 +42,7 @@ export default function Hero() {
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 md:grid md:grid-cols-12 md:content-center md:items-center md:gap-8">
           {/* Words */}
           <div className="relative z-10 md:col-span-6 xl:pl-14">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 max-md:[@media(max-height:640px)]:hidden">
               <p className="ep">
                 <b>第壱話</b>
                 <span>Episode 01</span>
@@ -74,14 +74,14 @@ export default function Hero() {
                 </span>
                 <span aria-hidden>→</span>
               </a>
-              <a href="#contact" className="btn btn-ink">
+              <a href="#contact" className="btn btn-ink max-md:hidden">
                 Say hello
               </a>
             </div>
           </div>
 
           {/* The exploded interface, its sky, and its legend */}
-          <div className="relative min-h-[190px] flex-1 md:min-h-0 md:flex-none md:col-span-6">
+          <div className="relative min-h-[150px] flex-1 md:min-h-0 md:flex-none md:col-span-6">
             <Stage3D
               kind="hero"
               track={section}
@@ -120,10 +120,10 @@ function LayerLegend() {
           <li key={l.id}>
             <button
               type="button"
-              onMouseEnter={() => activeLayer.set(idx)}
-              onMouseLeave={() => activeLayer.set(-1)}
-              onFocus={() => activeLayer.set(idx)}
-              onBlur={() => activeLayer.set(-1)}
+              onMouseEnter={() => pinLayer(idx)}
+              onMouseLeave={() => pinLayer(-1)}
+              onFocus={() => pinLayer(idx)}
+              onBlur={() => pinLayer(-1)}
               className={`legend ${on ? "is-on" : ""}`}
             >
               <span className="legend-n jp">{NUM[4 - i]}</span>

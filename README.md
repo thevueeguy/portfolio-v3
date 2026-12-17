@@ -6,8 +6,8 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 
 | World | Address | Look | Music |
 |---|---|---|---|
-| **Sora 空** (default) | [`/`](https://sharad-kushwah-03.vercel.app/) | Soft sky gradients, frosted glass, serif italics | *Wide Sky Étude*: solo piano |
-| **Rakugaki 落書き** | [`/rakugaki/`](https://sharad-kushwah-03.vercel.app/rakugaki/) | A sketchbook in marker strokes and hand lettering | *Margin Doodles*: lo-fi keys, tape wobble, record dust |
+| **Rakugaki 落書き** (default) | [`/`](https://sharad-kushwah-03.vercel.app/) | A sketchbook in marker strokes and hand lettering | *Margin Doodles*: lo-fi keys, tape wobble, record dust |
+| **Sora 空** | [`/sora/`](https://sharad-kushwah-03.vercel.app/sora/) | Soft sky gradients, frosted glass, serif italics | *Wide Sky Étude*: solo piano |
 | **Hanabi 花火** | [`/hanabi/`](https://sharad-kushwah-03.vercel.app/hanabi/) | Anime episodes: ink, blood red, festival orange, fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute, strings |
 
 ![The three worlds side by side: Sora, Rakugaki and Hanabi](docs/screenshots/worlds.jpg)
@@ -18,7 +18,7 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 
 - **The corner dock** on every page has the sound switch and the world menu. It takes the shape of the world it is in.
 - **Switching** draws the next world out of the corner in its colours, with its seal stamped in the middle.
-- **Your choice is remembered:** `/` takes you back to the world you picked. A first visit, or a shared link, starts in Sora.
+- **Your choice is remembered:** `/` takes you back to the world you picked. A first visit, or a shared link, starts in Rakugaki.
 - **The music is composed in code.** It is played live by a small Web Audio sequencer, with synthesised piano, electric piano, plucked strings, flute and drums. Nothing is a recording, and there are no audio files to download. Small seeded variations keep each loop from repeating exactly.
 - **Sound is off until you turn it on.** The sound button pulses a few times as an invitation. One button turns the music and the effects on or off, and the site remembers your choice; on a later visit with sound on, the music starts on your first tap, click or key press, because browsers only allow audio after one. Music pauses while the tab is hidden.
 
@@ -34,32 +34,9 @@ The Work section is written to be read by someone hiring. Each of the four piece
 - **The side projects** say how long each really took, from its commits.
 - **The older versions of this portfolio** are listed in the footer, out of the way of the work.
 
-## Sora, the sky world
-
-The default world, and the first of the three designs: a summer anime sky. Soft gradients sit behind frosted-glass cards. Headlines are set in Bricolage Grotesque with one Instrument Serif italic word (*alive.*, *crafted.*), and each section is named in large kanji: 作品 for the work, 技 for the skills, 歩み for the journey.
-
-- **Day (昼)**: a bright summer-afternoon sky.
-- **Night (夜)**: a neon city at night, in violet and magenta.
-- **The 3D objects** start as line drawings and fill in as they are built. In the opening, scrolling stacks the five layers into one screen.
-- **The last scene** is a torii gate rising before a glowing sun. Sakura petals scatter when your pointer moves through them.
-- **Music:** *Wide Sky Étude*, for solo piano.
-
-![Sora by day: the five interface layers, exploded](docs/screenshots/sora-day.jpg)
-
-<table>
-  <tr>
-    <td><img src="docs/screenshots/sora-night.jpg" alt="Sora at night: the opening in neon violet" /></td>
-    <td><img src="docs/screenshots/sora-work.jpg" alt="Sora: the Pahunch case study, with a screenshot of the tracker" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/sora-layers.jpg" alt="Sora: every layer, with care, the skills as five layers" /></td>
-    <td><img src="docs/screenshots/sora-contact.jpg" alt="Sora: the torii before the sun, with sakura petals" /></td>
-  </tr>
-</table>
-
 ## Rakugaki, the sketchbook
 
-The second design draws the whole site like a marker illustration: pencil underdrawing, marker passes, fineliner ink and gel-pen highlights. Rakugaki 落書き means doodle.
+The front door. The second design draws the whole site like a marker illustration: pencil underdrawing, marker passes, fineliner ink and gel-pen highlights. Rakugaki 落書き means doodle. It is the default because it reads as clearly as Sora and is far more memorable.
 
 - **The 3D objects** are shaded with marker strokes instead of smooth light: diagonal passes with darker seams, a deeper second pass in shadow, and cross-hatching in the darkest parts. Their edges are fineliner lines that overshoot each corner, and each object sits on a scribble of marker colour.
 - **Day (昼)**: cream sketchbook paper and alcohol markers.
@@ -79,6 +56,29 @@ The second design draws the whole site like a marker illustration: pencil underd
   <tr>
     <td><img src="docs/screenshots/rakugaki-layers.jpg" alt="Rakugaki: the skills as five layers, in marker colours" /></td>
     <td><img src="docs/screenshots/rakugaki-contact-night.jpg" alt="Rakugaki at night: the torii in marker strokes" /></td>
+  </tr>
+</table>
+
+## Sora, the sky world
+
+The first of the three designs: a summer anime sky. Soft gradients sit behind frosted-glass cards. Headlines are set in Bricolage Grotesque with one Instrument Serif italic word (*alive.*, *crafted.*), and each section is named in large kanji: 作品 for the work, 技 for the skills, 歩み for the journey.
+
+- **Day (昼)**: a bright summer-afternoon sky.
+- **Night (夜)**: a neon city at night, in violet and magenta.
+- **The 3D objects** start as line drawings and fill in as they are built. In the opening, scrolling stacks the five layers into one screen.
+- **The last scene** is a torii gate rising before a glowing sun. Sakura petals scatter when your pointer moves through them.
+- **Music:** *Wide Sky Étude*, for solo piano.
+
+![Sora by day: the five interface layers, exploded](docs/screenshots/sora-day.jpg)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/sora-night.jpg" alt="Sora at night: the opening in neon violet" /></td>
+    <td><img src="docs/screenshots/sora-work.jpg" alt="Sora: the Pahunch case study, with a screenshot of the tracker" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/sora-layers.jpg" alt="Sora: every layer, with care, the skills as five layers" /></td>
+    <td><img src="docs/screenshots/sora-contact.jpg" alt="Sora: the torii before the sun, with sakura petals" /></td>
   </tr>
 </table>
 
@@ -160,8 +160,8 @@ Phones get their own layout, not a shrunk one:
 All sizes come from one set of mobile-first CSS variables.
 
 <p align="center">
-  <img src="docs/screenshots/mobile-sora.jpg" alt="Sora on a phone" width="250" />
   <img src="docs/screenshots/mobile-rakugaki.jpg" alt="Rakugaki on a phone" width="250" />
+  <img src="docs/screenshots/mobile-sora.jpg" alt="Sora on a phone" width="250" />
   <img src="docs/screenshots/mobile-hanabi.jpg" alt="Hanabi on a phone" width="250" />
 </p>
 
@@ -197,8 +197,8 @@ Every number on the site comes from the résumé (`public/Sharad_Resume.pdf`) or
 src/
   content/        ← the words (typed, no CMS), shared by all three worlds
   app/
-    (sora)/       ← "/"           root layout: Sora's fonts and pre-paint scripts
-    (rakugaki)/   ← "/rakugaki/"  its own root layout, so its CSS loads only there
+    (rakugaki)/   ← "/"         root layout: Rakugaki's fonts and pre-paint scripts
+    (sora)/       ← "/sora/"    its own root layout, so its CSS loads only there
     (hanabi)/     ← "/hanabi/"
   shared/
     worlds        ← the three worlds: names, seals, paths, how "/" returns you to yours
@@ -237,7 +237,7 @@ hanabi/
   styles.css      ← Hanabi's tokens and components
 ```
 
-`scripts/stills.cjs` renders the still images (`public/stills/`) and `scripts/og.cjs` the link-preview images (`public/og/`), both from the built site.
+`vercel.json` sends the old `/rakugaki/` address to `/`. `scripts/stills.cjs` renders the still images (`public/stills/`) and `scripts/og.cjs` the link-preview images (`public/og/`), both from the built site.
 
 The design rules (colours, type, size tokens, mobile, motion) are in [`DESIGN.md`](DESIGN.md).
 

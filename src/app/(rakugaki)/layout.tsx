@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans, Shantell_Sans, Dela_Gothic_One 
 import { worldMetadata } from "@/shared/meta";
 import "@/worlds/rakugaki/styles.css";
 import WorldDock from "@/shared/WorldDock";
-import { arrivalScript } from "@/shared/worlds";
+import { arrivalScript, returnToWorldScript } from "@/shared/worlds";
 
 
 // Display: a chunky grotesque, like comic-cover lettering. Body: a friendly sans.
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${hand.variable} ${jp.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: arrivalScript + noFlash }} />
+        <script dangerouslySetInnerHTML={{ __html: returnToWorldScript + arrivalScript + noFlash }} />
       </head>
       <body>
         {children}

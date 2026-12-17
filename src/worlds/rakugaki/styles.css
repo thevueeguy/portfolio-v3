@@ -68,7 +68,7 @@
   --pop-x: 4px;
   --pop-y: 5px;
 
-  --fs-hero: clamp(46px, 13.5vw, 64px);
+  --fs-hero: clamp(40px, 13.5vw, 64px);
   --fs-h2: clamp(38px, 10.5vw, 52px);
   --fs-h3: 28px;
   --fs-stat: 30px;

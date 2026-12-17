@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { profile } from "@/content/profile";
 import { layers } from "@/content/skills";
-import { activeLayer, useSignal } from "@/worlds/rakugaki/lib/store";
+import { activeLayer, pinLayer, useSignal } from "@/worlds/rakugaki/lib/store";
 import Stage3D from "../Stage3D";
 import AssembleCaption from "../AssembleCaption";
 
@@ -23,10 +23,11 @@ export default function Hero() {
         >
           {profile.kana}
         </span>
-        <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-center items-center gap-3 md:grid-cols-12 md:gap-8">
+        {/* Phones: words on top, and the stage takes whatever height is left above the dock */}
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 md:grid md:grid-cols-12 md:content-center md:items-center md:gap-8">
           {/* Words */}
           <div className="relative z-10 md:col-span-6">
-            <p className="eyebrow -rotate-1 rounded-(--r-sketch-sm) border-[1.5px] border-ink bg-card py-1 pr-3.5 pl-2.5 text-ink-soft shadow-[2px_3px_0_0_var(--color-t-pink)]">
+            <p className="eyebrow -rotate-1 max-[360px]:text-[13px] rounded-(--r-sketch-sm) border-[1.5px] border-ink bg-card py-1 pr-3.5 pl-2.5 text-ink-soft shadow-[2px_3px_0_0_var(--color-t-pink)]">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-signal/50 motion-reduce:animate-none" />
                 <span className="relative h-2.5 w-2.5 rounded-full border border-ink bg-signal" />
@@ -43,7 +44,10 @@ export default function Hero() {
               <br />
               that feel <span className="accent accent-draw" data-in="true">alive.</span>
             </h1>
-            <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead">{profile.tagline}</p>
+            <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead max-md:[@media(max-height:640px)]:hidden">
+              {profile.taglineParts[0]}
+              <span className="max-md:hidden"> {profile.taglineParts[1]}</span>
+            </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-8 md:gap-3">
               <a href="#work" className="group btn btn-primary">
                 <span className="roll">
@@ -52,7 +56,7 @@ export default function Hero() {
                 </span>
                 <span aria-hidden>→</span>
               </a>
-              <a href="#contact" className="btn btn-ghost">
+              <a href="#contact" className="btn btn-ghost max-md:hidden">
                 Say hello
               </a>
               <a href={profile.resumeUrl} className="hand px-1.5 text-[17px] font-bold text-ink underline decoration-signal decoration-wavy decoration-2 underline-offset-4">
@@ -62,12 +66,12 @@ export default function Hero() {
           </div>
 
           {/* Exploded interface + its legend */}
-          <div className="relative md:col-span-6">
+          <div className="relative min-h-[150px] flex-1 md:min-h-0 md:flex-none md:col-span-6">
             <Stage3D
               kind="hero"
               track={section}
               label="An interface shown as five exploded layers: grid, layout, components, type and interaction. It comes together as you scroll."
-              className="h-(--stage-hero) w-full"
+              className="h-full w-full md:h-(--stage-hero)"
               swatch={{ colors: ["var(--sun)", "var(--signal)"], seed: 3, angle: -22, size: [0.84, 0.74], offset: [-30, 10] }}
             />
             <LayerLegend />
@@ -99,10 +103,10 @@ function LayerLegend() {
           <li key={l.id}>
             <button
               type="button"
-              onMouseEnter={() => activeLayer.set(idx)}
-              onMouseLeave={() => activeLayer.set(-1)}
-              onFocus={() => activeLayer.set(idx)}
-              onBlur={() => activeLayer.set(-1)}
+              onMouseEnter={() => pinLayer(idx)}
+              onMouseLeave={() => pinLayer(-1)}
+              onFocus={() => pinLayer(idx)}
+              onBlur={() => pinLayer(-1)}
               className={`flex w-full items-center gap-2.5 rounded-(--r-sketch-sm) border-[1.5px] py-1 pr-3.5 pl-1.5 text-left text-small font-semibold transition-[background-color,color,translate,box-shadow] duration-200 ${
                 on ? "-translate-x-1.5 border-ink bg-card text-ink shadow-[3px_4px_0_0_var(--pop)]" : "border-transparent text-ink-soft"
               }`}

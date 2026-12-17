@@ -24,3 +24,14 @@ export function useSignal<T>(s: ReturnType<typeof createSignal<T>>) {
 
 /** Which hero layer the pointer is inspecting (-1 = none). Shared by the 3D stack and its labels. */
 export const activeLayer = createSignal(-1);
+
+/**
+ * Pick a hero layer from its label. While a label is hovered or focused it
+ * holds the choice, so the 3D stack (which sits under the labels) doesn't
+ * pick a different layer from the pointer's position.
+ */
+export const layerPin = { on: false };
+export function pinLayer(i: number) {
+  layerPin.on = i >= 0;
+  activeLayer.set(i);
+}

@@ -9,8 +9,8 @@ import { worldById, type WorldId } from "./worlds";
  */
 export function worldMetadata(id: WorldId): Metadata {
   const w = worldById(id);
-  const path = id === "sora" ? "/" : `/${id}/`;
-  const title = id === "sora" ? `${profile.name} · ${profile.role}` : `${profile.name} · ${profile.role} · ${w.name}`;
+  const path = `/${w.path}`;
+  const title = w.path === "" ? `${profile.name} · ${profile.role}` : `${profile.name} · ${profile.role} · ${w.name}`;
   const image = { url: `/og/${id}.jpg`, width: 1200, height: 630, alt: `${profile.name}'s portfolio, in the ${w.name} style: ${w.tagline.toLowerCase()}.` };
   return {
     metadataBase: new URL(profile.siteUrl),

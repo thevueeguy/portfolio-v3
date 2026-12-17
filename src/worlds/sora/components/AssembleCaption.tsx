@@ -21,7 +21,7 @@ export default function AssembleCaption({ track }: { track: RefObject<HTMLElemen
     return () => cancelAnimationFrame(raf);
   }, [track]);
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] items-center justify-center gap-3 md:max-lg:justify-start text-small font-semibold text-ink-soft">
+    <div className="max-md:[@media(max-height:640px)]:hidden mx-auto flex w-full max-w-[1440px] items-center justify-center gap-3 md:max-lg:justify-start text-small font-semibold text-ink-soft">
       <span className="relative h-[3px] w-14 overflow-hidden rounded-full bg-ink/10">
         <span ref={bar} className="absolute inset-0 origin-left scale-x-0 rounded-full" style={{ background: "var(--grad)" }} />
       </span>

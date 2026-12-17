@@ -6,7 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { Cam, Lights, Slab, applyBuild, damp, lerp, useBuildMaterials, type BuildMaterials } from "./primitives";
 import { localPointer } from "@/worlds/sora/lib/pointer";
 import { stickyProgress, smoothstep } from "@/worlds/sora/lib/scroll";
-import { activeLayer } from "@/worlds/sora/lib/store";
+import { activeLayer, layerPin } from "@/worlds/sora/lib/store";
 import { prefersReducedMotion } from "@/worlds/sora/lib/motion";
 import { paint } from "./palette";
 
@@ -46,10 +46,11 @@ export default function HeroStack({ track, pointerEl }: { track: RefObject<HTMLE
     applyBuild(panel, s.build);
     applyBuild(content, Math.max(0.35, s.build), 0.9);
 
-    // Pointer: which layer are we inspecting?
-    if (lp.inside && assemble < 0.6) {
-      const idx = Math.round(THREE.MathUtils.clamp(THREE.MathUtils.mapLinear(lp.y, -0.55, 0.55, 0, 4), 0, 4));
-      activeLayer.set(idx);
+    // Pointer: which layer is under it? A label being hovered decides instead.
+    if (layerPin.on) {
+      s.wasInside = false;
+    } else if (lp.inside && assemble < 0.6 && group.current) {
+      activeLayer.set(layerUnder(lp, state.camera, group.current, s.gap));
       s.wasInside = true;
     } else if (s.wasInside) {
       activeLayer.set(-1);
@@ -129,6 +130,31 @@ export default function HeroStack({ track, pointerEl }: { track: RefObject<HTMLE
       </group>
     </>
   );
+}
+
+const _ndc = new THREE.Vector2();
+const _cast = new THREE.Raycaster();
+const _inv = new THREE.Matrix4();
+const _ray = new THREE.Ray();
+
+/**
+ * The layer whose face is under the pointer, or -1. The pointer's ray is taken
+ * into the stack's own space and met with each layer's top face; the highest
+ * face it lands on is the one you can see there. Faces are tested where the
+ * layers rest, not where they float or lift to, so a lifted layer can't slide
+ * out from under the pointer and flicker.
+ */
+function layerUnder(lp: { x: number; y: number }, camera: THREE.Camera, stack: THREE.Object3D, gap: number) {
+  _ndc.set(lp.x, lp.y);
+  _cast.setFromCamera(_ndc, camera);
+  _ray.copy(_cast.ray).applyMatrix4(_inv.copy(stack.matrixWorld).invert());
+  const { origin: o, direction: d } = _ray;
+  if (Math.abs(d.y) < 1e-6) return -1;
+  for (let i = 4; i >= 0; i--) {
+    const t = ((i - 2) * gap + TOP - o.y) / d.y;
+    if (t > 0 && Math.abs(o.x + d.x * t) <= W / 2 && Math.abs(o.z + d.z * t) <= D / 2) return i;
+  }
+  return -1;
 }
 
 function GridLines({ m }: { m: BuildMaterials }) {

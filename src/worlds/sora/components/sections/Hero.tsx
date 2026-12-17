@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { profile } from "@/content/profile";
 import { layers } from "@/content/skills";
-import { activeLayer, useSignal } from "@/worlds/sora/lib/store";
+import { activeLayer, pinLayer, useSignal } from "@/worlds/sora/lib/store";
 import Stage3D from "../Stage3D";
 import AssembleCaption from "../AssembleCaption";
 
@@ -24,7 +24,8 @@ export default function Hero() {
         >
           {profile.kana}
         </span>
-        <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-center items-center gap-3 md:grid-cols-12 md:gap-8">
+        {/* Phones: words on top, and the stage takes whatever height is left above the dock */}
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 md:grid md:grid-cols-12 md:content-center md:items-center md:gap-8">
           {/* Words */}
           <div className="relative z-10 md:col-span-6">
             <p className="eyebrow rounded-2xl border border-line lg:rounded-full bg-card/60 py-1.5 pr-3.5 pl-2 backdrop-blur">
@@ -44,7 +45,10 @@ export default function Hero() {
               <br />
               that feel <span className="accent">alive.</span>
             </h1>
-            <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead">{profile.tagline}</p>
+            <p className="mt-4 max-w-[46ch] text-body leading-relaxed text-ink-soft md:mt-7 md:text-lead max-md:[@media(max-height:640px)]:hidden">
+              {profile.taglineParts[0]}
+              <span className="max-md:hidden"> {profile.taglineParts[1]}</span>
+            </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-8 md:gap-3">
               <a href="#work" className="group btn btn-primary">
                 <span className="roll">
@@ -53,7 +57,7 @@ export default function Hero() {
                 </span>
                 <span aria-hidden>→</span>
               </a>
-              <a href="#contact" className="btn btn-ghost">
+              <a href="#contact" className="btn btn-ghost max-md:hidden">
                 Say hello
               </a>
               <a href={profile.resumeUrl} className="px-1.5 text-small font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">
@@ -63,12 +67,12 @@ export default function Hero() {
           </div>
 
           {/* Exploded interface + its legend */}
-          <div className="relative md:col-span-6">
+          <div className="relative min-h-[150px] flex-1 md:min-h-0 md:flex-none md:col-span-6">
             <Stage3D
               kind="hero"
               track={section}
               label="An interface shown as five exploded layers: grid, layout, components, type and interaction. It comes together as you scroll."
-              className="h-(--stage-hero) w-full"
+              className="h-full w-full md:h-(--stage-hero)"
             />
             <LayerLegend />
           </div>
@@ -92,10 +96,10 @@ function LayerLegend() {
           <li key={l.id}>
             <button
               type="button"
-              onMouseEnter={() => activeLayer.set(idx)}
-              onMouseLeave={() => activeLayer.set(-1)}
-              onFocus={() => activeLayer.set(idx)}
-              onBlur={() => activeLayer.set(-1)}
+              onMouseEnter={() => pinLayer(idx)}
+              onMouseLeave={() => pinLayer(-1)}
+              onFocus={() => pinLayer(idx)}
+              onBlur={() => pinLayer(-1)}
               className={`flex w-full items-center gap-2.5 rounded-full py-1.5 pr-3.5 pl-2 text-left text-small font-semibold transition-[background-color,color,translate] duration-200 ${
                 on ? "-translate-x-1.5 bg-card text-ink shadow-[0_8px_24px_-12px_rgb(var(--shadow)/0.4)]" : "text-ink-soft"
               }`}

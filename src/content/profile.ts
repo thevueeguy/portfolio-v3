@@ -2,6 +2,11 @@
  * Everything about you lives here: no CMS, no database.
  * Source: portfolio-v2/src/content/profile.ts and the GitHub profile README.
  */
+const taglineParts = [
+  "At Sense I build design-system components and real-time AI agent interfaces, and won its Star Senior Engineer Award.",
+  "I also made Pahunch, an open accessibility tracker for 29 Indian investing platforms.",
+] as const;
+
 export const profile = {
   name: "Sharad Kushwah",
   shortName: "Sharad",
@@ -9,8 +14,9 @@ export const profile = {
   /** Kana for the decorative vertical name in the hero. */
   kana: "シャラド・クシュワハ",
   company: "Sense",
-  tagline:
-    "At Sense I build design-system components and real-time AI agent interfaces, and won its Star Senior Engineer Award. I also made Pahunch, an open accessibility tracker for 29 Indian investing platforms.",
+  /** The hero line, in two sentences: phones show only the first. */
+  taglineParts,
+  tagline: taglineParts.join(" "),
   location: "India",
   timezone: "Asia/Kolkata",
   availability: "Open to interesting problems",
