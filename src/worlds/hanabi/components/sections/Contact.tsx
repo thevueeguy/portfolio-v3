@@ -92,7 +92,7 @@ export default function Contact() {
       </div>
 
       <footer className="relative mt-20 border-t-[3px] border-ink md:mt-28">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between md:py-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between md:pt-10 md:pb-28">
           <div className="flex items-end gap-4">
             <p className="font-[family-name:var(--font-brush)] text-[46px] leading-none whitespace-nowrap text-ink md:text-[72px]">つづく…</p>
             <p className="pb-2 font-[family-name:var(--font-display)] text-[14px] tracking-[0.2em] text-ink-soft uppercase">To be continued</p>

@@ -23,11 +23,12 @@
   color: var(--ink);
   font-size: 14px;
 }
+/* Phones: beside the bottom section bar, centred on it, never over the page. */
 @media (max-width: 767px) {
   .dock {
     right: 12px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 76px);
-    gap: 8px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + (var(--dock-h, 64px) - 48px) / 2);
+    gap: 6px;
   }
 }
 
@@ -134,7 +135,8 @@
 .sound[data-state="waiting"] .eq i {
   transform: scaleY(0.45);
 }
-.sound[data-state="waiting"]::after {
+.sound[data-state="waiting"]::after,
+.sound[data-state="invite"]::after {
   content: "";
   position: absolute;
   inset: -5px;
@@ -142,6 +144,12 @@
   border: 2px solid var(--accent);
   animation: ping 1.8s var(--ease) infinite;
   pointer-events: none;
+}
+/* The invitation pulses for a while, then rests: it is an offer, not a nag. */
+.sound[data-state="invite"]::after {
+  animation-iteration-count: 6;
+  animation-delay: 1.2s;
+  opacity: 0;
 }
 @keyframes ping {
   from {
@@ -160,25 +168,6 @@
   background: currentColor;
   rotate: -45deg;
   box-shadow: 0 0 0 2px var(--card);
-}
-
-.hint {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 12px);
-  margin: 0;
-  padding: 9px 13px;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: var(--radius);
-  box-shadow: var(--lift);
-  animation: rise 0.4s var(--ease) both;
-}
-.dock[data-world="sora"] .hint {
-  border-radius: 16px;
 }
 
 /* ─── World switch ─── */
@@ -248,6 +237,19 @@
   }
   .triggerText,
   .chev {
+    display: none;
+  }
+}
+/* Larger screens: once the page is scrolled, the world switch folds down to
+   its seal so it covers less; hover or focus opens it out again. */
+@media (min-width: 768px) {
+  .dock[data-compact] .switch:not(:hover):not(:focus-within) .trigger {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .dock[data-compact] .switch:not(:hover):not(:focus-within) .triggerText,
+  .dock[data-compact] .switch:not(:hover):not(:focus-within) .chev {
     display: none;
   }
 }
@@ -470,14 +472,17 @@
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .menu,
-  .hint,
   .wipe,
   .wipeGlyph,
   .wipeName,
   .eq i,
-  .sound[data-state="waiting"]::after {
+  .sound[data-state="waiting"]::after,
+  .sound[data-state="invite"]::after {
     animation: none !important;
     transition: none !important;
+  }
+  .sound[data-state="invite"]::after {
+    opacity: 0.6;
   }
   .wipe {
     clip-path: none;

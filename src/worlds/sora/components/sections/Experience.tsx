@@ -27,7 +27,7 @@ export default function Experience() {
                 </p>
                 <div className="md:col-span-4">
                   <h3 className="display text-[26px] !leading-[1.02] md:text-[30px]">{job.role}</h3>
-                  <p className="mt-1 text-body font-semibold text-signal">{job.company}</p>
+                  <p className="mt-1 text-body font-semibold text-signal-ink">{job.company}</p>
                 </div>
                 <p className="text-body leading-relaxed text-ink-soft md:col-span-4">{job.summary}</p>
                 <ul className="flex flex-wrap content-start gap-1.5 md:col-span-2 md:justify-end">

@@ -56,6 +56,7 @@
   --gutter: 20px;
   --nav-h: 60px;
   --dock-h: 64px; /* bottom dock, phones only */
+  --world-dock-w: 102px; /* the corner dock sits beside it on phones */
   --section-y: 88px;
   --radius: 22px;
   --radius-sm: 14px;

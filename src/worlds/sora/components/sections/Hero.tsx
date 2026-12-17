@@ -27,14 +27,16 @@ export default function Hero() {
         <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-center items-center gap-3 md:grid-cols-12 md:gap-8">
           {/* Words */}
           <div className="relative z-10 md:col-span-6">
-            <p className="eyebrow rounded-full border border-line bg-card/60 py-1.5 pr-3.5 pl-2 backdrop-blur">
+            <p className="eyebrow rounded-2xl border border-line lg:rounded-full bg-card/60 py-1.5 pr-3.5 pl-2 backdrop-blur">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-signal/50 motion-reduce:animate-none" />
                 <span className="eyebrow-dot relative !h-2.5 !w-2.5" />
               </span>
               <span>
                 Hi, I&apos;m <span className="text-ink">{profile.shortName}</span>
-                <span className="hidden sm:inline"> · {profile.role} at {profile.company}</span>
+                <span className="hidden lg:inline"> · </span>
+                <br className="lg:hidden" />
+                {profile.role} at {profile.company}
               </span>
             </p>
             <h1 className="display mt-4 text-hero tracking-[-0.03em] md:mt-6">

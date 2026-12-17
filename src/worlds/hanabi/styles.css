@@ -58,6 +58,7 @@
   --gutter: 20px;
   --nav-h: 60px;
   --dock-h: 66px; /* bottom dock, phones only */
+  --world-dock-w: 102px; /* the corner dock sits beside it on phones */
   --section-y: 96px;
   --shadow-x: 5px;
   --shadow-y: 5px;
@@ -807,7 +808,7 @@ li:nth-child(3n + 3) > .chip {
 .dock {
   position: fixed;
   left: 12px;
-  right: 12px;
+  right: calc(var(--world-dock-w) + 20px);
   bottom: max(10px, env(safe-area-inset-bottom));
   z-index: 40;
   padding: 5px;

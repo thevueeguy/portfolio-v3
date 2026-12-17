@@ -18,6 +18,7 @@
   --color-ink-soft: var(--ink-soft);
   --color-sky: var(--sky);
   --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
   --color-sun: var(--sun);
   --color-line: var(--line);
 
@@ -47,6 +48,7 @@
   --gutter: 20px;
   --nav-h: 60px;
   --dock-h: 64px; /* bottom dock, phones only */
+  --world-dock-w: 102px; /* the corner dock sits beside it on phones */
   --section-y: 88px;
   --radius: 22px;
   --radius-sm: 14px;
@@ -104,6 +106,8 @@
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --shadow: 47 33 120;
   --on-signal: #ffffff;
+  --on-grad: #17123d;
+  --signal-ink: #d81b50;
   --grad: linear-gradient(100deg, #ff3b6b 0%, #ff7a45 55%, #ffb627 100%);
   --hero-bg:
     radial-gradient(42% 46% at 82% 18%, #ffd6e2 0%, transparent 70%),
@@ -126,6 +130,8 @@
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --shadow: 0 0 0;
   --on-signal: #ffffff;
+  --on-grad: #0d0a22;
+  --signal-ink: #ff4d9d;
   --grad: linear-gradient(100deg, #ff4d9d 0%, #b06bff 50%, #5ce1ff 100%);
   --hero-bg:
     radial-gradient(40% 42% at 84% 14%, rgb(255 77 157 / 0.38) 0%, transparent 70%),
@@ -154,6 +160,8 @@
     --line: color-mix(in srgb, var(--ink) 14%, transparent);
     --shadow: 0 0 0;
     --on-signal: #ffffff;
+    --on-grad: #0d0a22;
+    --signal-ink: #ff4d9d;
     --grad: linear-gradient(100deg, #ff4d9d 0%, #b06bff 50%, #5ce1ff 100%);
     --hero-bg:
       radial-gradient(40% 42% at 84% 14%, rgb(255 77 157 / 0.38) 0%, transparent 70%),
@@ -388,7 +396,7 @@ html.lenis body {
   scale: 0.97;
 }
 .btn-primary {
-  color: var(--on-signal);
+  color: var(--on-grad);
   background: var(--grad);
   box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--color-signal) 70%, transparent);
 }

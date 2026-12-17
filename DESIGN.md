@@ -13,7 +13,7 @@ The portfolio can be read in three worlds. The words, the five scenes and the 3D
 - **The dock takes each world's shape.** It is round glass in Sora, a hand-drawn box in Rakugaki and a hard-cut panel with a blood-red shadow in Hanabi. It uses only the tokens every world defines: `--paper`, `--card`, `--ink`, `--ink-soft` and `--line`.
 - **Switching** draws a circle out of the corner in the next world's colours with its seal (空, 描 or 火) stamped in the middle. The new page opens by drawing the circle back into the corner.
 - **The choice is remembered.** `/` sends a returning visitor to the world they chose. A first visit, or a shared link, starts in Sora.
-- **Sound is one switch** for music and effects. It is on by default, but browsers only allow audio after a tap, click or key press, so the music starts on the first one. Until then the button pulses, and on the first visit a hint says so. Music pauses while the tab is hidden and fades on every change.
+- **Sound is one switch** for music and effects. It is off until the visitor turns it on: someone opening the site at work should never be surprised by music. Until they choose, the button pulses a few times as an invitation, then rests. The choice is remembered; with sound on, a later visit starts the music on the first tap, click or key press, because browsers only allow audio after one. Music pauses while the tab is hidden and fades on every change.
 - **Each world is its own page with its own root layout** (`src/app/(sora)`, `(rakugaki)`, `(hanabi)`). Each world's CSS, fonts and 3D load only on its own page.
 
 The rest of this document describes **Hanabi**, the newest world. Sora and Rakugaki are kept as they were designed, under `src/worlds/sora` and `src/worlds/rakugaki`.

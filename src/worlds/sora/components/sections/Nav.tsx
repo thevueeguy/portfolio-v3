@@ -42,7 +42,7 @@ export default function Nav() {
           </ul>
           <div className="flex items-center gap-2 justify-self-end">
             <ThemeToggle />
-            <a href="#contact" className="group btn btn-primary hidden !px-5 !py-2.5 text-small md:inline-flex">
+            <a href="#contact" className="group btn btn-primary hidden !px-5 !py-2.5 text-small lg:inline-flex">
               <span className="roll">
                 <span>Say hello</span>
                 <span aria-hidden>Say hello</span>

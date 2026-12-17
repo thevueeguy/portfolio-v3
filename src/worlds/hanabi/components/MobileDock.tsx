@@ -34,7 +34,7 @@ export default function MobileDock() {
                 <span className="jp text-[19px] leading-none" aria-hidden>
                   {it.jp}
                 </span>
-                <span className="text-[11px] font-bold tracking-[0.08em] uppercase">{it.label}</span>
+                <span className="text-[10.5px] font-bold tracking-[0.03em] uppercase">{it.label}</span>
               </a>
             </li>
           );

@@ -27,7 +27,7 @@ export default function MobileDock() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 rounded-[22px] border border-line bg-card/80 p-1.5 shadow-[0_18px_40px_-18px_rgb(var(--shadow)/0.45)] backdrop-blur-xl md:hidden"
+      className="fixed right-[calc(var(--world-dock-w)+20px)] bottom-[max(10px,env(safe-area-inset-bottom))] left-3 z-40 rounded-[22px] border border-line bg-card/80 p-1.5 shadow-[0_18px_40px_-18px_rgb(var(--shadow)/0.45)] backdrop-blur-xl md:hidden"
     >
       <ul className="grid grid-cols-4">
         {items.map((it) => {

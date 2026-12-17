@@ -33,7 +33,9 @@ export default function Hero() {
               </span>
               <span>
                 Hi, I&apos;m <span className="text-ink">{profile.shortName}</span>
-                <span className="hidden sm:inline"> · {profile.role} at {profile.company}</span>
+                <span className="hidden lg:inline"> · </span>
+                <br className="lg:hidden" />
+                {profile.role} at {profile.company}
               </span>
             </p>
             <h1 className="display mt-4 text-hero md:mt-6">

@@ -11,7 +11,7 @@ import { arrivalScript } from "@/shared/worlds";
 // heavy gothic for katakana sound effects. Shippori Mincho B1: episode labels.
 // The Japanese faces ship as unicode-range slices, so only the glyphs on the page load.
 const display = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
-const sans = Zen_Kaku_Gothic_New({ variable: "--font-zen", subsets: ["latin"], weight: ["400", "500", "700"] });
+const sans = Zen_Kaku_Gothic_New({ variable: "--font-zen", subsets: ["latin"], weight: ["400", "500", "700"], preload: false });
 const brush = Yuji_Syuku({ variable: "--font-yuji", subsets: ["latin"], weight: "400", preload: false });
 const gothic = Dela_Gothic_One({ variable: "--font-dela", subsets: ["latin"], weight: "400", preload: false });
 const mincho = Shippori_Mincho_B1({ variable: "--font-shippori", subsets: ["latin"], weight: ["700", "800"], preload: false });

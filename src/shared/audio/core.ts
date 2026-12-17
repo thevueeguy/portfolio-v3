@@ -9,9 +9,11 @@ import { impulse, noiseBuffer } from "./instruments";
  *          └─ reverb ─ wet ─┤
  *   sfx ───────────────────┴─ master ─ compressor ─ speakers
  *
- * Browsers only let a page start audio after a click, tap or key press, so
- * with sound on the music waits for the first one (the corner button shows
- * it is waiting). It pauses while the tab is hidden.
+ * Sound is off until the visitor turns it on with the corner button, which
+ * pulses as an invitation until they choose. Once they choose "on", later
+ * visits remember it; browsers still only start audio after a click, tap or
+ * key press, so the music waits for one (the button shows it is waiting).
+ * It pauses while the tab is hidden.
  */
 
 function signal<T>(initial: T) {
@@ -38,8 +40,10 @@ export function useAudioSignal<T>(s: Signal<T>) {
 }
 
 const KEY = "sound";
-/** The visitor's choice. On unless they turned it off. */
-export const soundOn = signal(true);
+/** The visitor's choice. Off until they turn it on. */
+export const soundOn = signal(false);
+/** Whether they have chosen at all (until then the button invites them). */
+export const soundChosen = signal(false);
 /** What the music is actually doing. */
 export const phase = signal<"off" | "waiting" | "playing">("off");
 
@@ -151,7 +155,9 @@ function halt() {
 export function bootAudio(p: Player) {
   player = p;
   try {
-    soundOn.set(localStorage.getItem(KEY) !== "off");
+    const saved = localStorage.getItem(KEY);
+    soundChosen.set(saved !== null);
+    soundOn.set(saved === "on");
   } catch {}
   document.addEventListener("visibilitychange", () => {
     const g = graph;
@@ -170,6 +176,7 @@ export function bootAudio(p: Player) {
 
 export function setSoundOn(on: boolean) {
   soundOn.set(on);
+  soundChosen.set(true);
   try {
     localStorage.setItem(KEY, on ? "on" : "off");
   } catch {}

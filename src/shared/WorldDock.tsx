@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import styles from "./WorldDock.module.css";
 import { WORLDS, WORLD_KEY, worldById, worldHref, type WorldId } from "./worlds";
-import { bootAudio, fadeMusic, phase, setSoundOn, soundOn, useAudioSignal } from "./audio/core";
+import { bootAudio, fadeMusic, phase, setSoundOn, soundChosen, soundOn, useAudioSignal } from "./audio/core";
 import { makePlayer } from "./audio/music";
 
 const tracks: Record<WorldId, () => Promise<import("./audio/music").Track>> = {
@@ -24,9 +24,10 @@ const swatch = (id: WorldId) => {
 export default function WorldDock({ world }: { world: WorldId }) {
   const on = useAudioSignal(soundOn);
   const ph = useAudioSignal(phase);
+  const chosen = useAudioSignal(soundChosen);
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState<WorldId | null>(null);
-  const [hint, setHint] = useState(false);
+  const [compact, setCompact] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const here = worldById(world);
@@ -37,22 +38,23 @@ export default function WorldDock({ world }: { world: WorldId }) {
     return () => clearTimeout(t);
   }, [world]);
 
-  // A one-time nudge while the music waits for a first tap.
+  // Fold the world switch down to its seal once the visitor is reading.
   useEffect(() => {
-    if (ph !== "waiting") return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("music-hint") === "1";
-      sessionStorage.setItem("music-hint", "1");
-    } catch {}
-    if (seen) return;
-    const a = setTimeout(() => setHint(true), 1400);
-    const b = setTimeout(() => setHint(false), 7400);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      setCompact(window.scrollY > 160);
     };
-  }, [ph]);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -97,21 +99,20 @@ export default function WorldDock({ world }: { world: WorldId }) {
     } else if (e.key === "Tab") setOpen(false);
   };
 
-  const soundLabel = !on ? "Sound is off. Turn music and sound on" : ph === "waiting" ? "Music starts on your first tap or key press. Turn sound off" : "Music and sound are on. Turn them off";
+  const soundState = on ? ph : chosen ? "off" : "invite";
+  const soundLabel = !on
+    ? "Play music (sound is off)"
+    : ph === "waiting"
+      ? "Music starts on your next tap or key press. Turn sound off"
+      : "Music and sound are on. Turn them off";
 
   return (
     <>
-      <div className={styles.dock} data-world={world}>
-        {hint && ph === "waiting" && (
-          <p className={styles.hint} role="status">
-            ♪ The music starts on your first tap
-          </p>
-        )}
-
+      <div className={styles.dock} data-world={world} data-compact={compact || undefined}>
         <button
           type="button"
           className={`${styles.btn} ${styles.sound}`}
-          data-state={on ? ph : "off"}
+          data-state={soundState}
           aria-pressed={on}
           aria-label={soundLabel}
           title={soundLabel}

@@ -92,7 +92,7 @@ export default function Work() {
                   <p className="mt-3 text-small leading-relaxed text-ink-soft">{s.note}</p>
                 </a>
                 {"demo" in s && (
-                  <a href={s.demo} target="_blank" rel="noreferrer" className="relative z-10 mt-4 inline-block self-start text-small font-semibold text-signal underline-offset-4 hover:underline">
+                  <a href={s.demo} target="_blank" rel="noreferrer" className="relative z-10 mt-4 inline-block self-start text-small font-semibold text-signal-ink underline-offset-4 hover:underline">
                     Live demo ↗
                   </a>
                 )}

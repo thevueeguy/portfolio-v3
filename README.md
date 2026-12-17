@@ -20,7 +20,7 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 - **Switching** draws the next world out of the corner in its colours, with its seal stamped in the middle.
 - **Your choice is remembered:** `/` takes you back to the world you picked. A first visit, or a shared link, starts in Sora.
 - **The music is composed in code.** It is played live by a small Web Audio sequencer, with synthesised piano, electric piano, plucked strings, flute and drums. Nothing is a recording, and there are no audio files to download. Small seeded variations keep each loop from repeating exactly.
-- **Sound is on by default.** Browsers only allow sound after a tap, click or key press, so the music starts on your first one. Until then the sound button pulses. One button turns the music and the effects off, and the site remembers. Music pauses while the tab is hidden.
+- **Sound is off until you turn it on.** The sound button pulses a few times as an invitation. One button turns the music and the effects on or off, and the site remembers your choice; on a later visit with sound on, the music starts on your first tap, click or key press, because browsers only allow audio after one. Music pauses while the tab is hidden.
 
 <br clear="right" />
 

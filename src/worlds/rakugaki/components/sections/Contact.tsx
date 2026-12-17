@@ -20,7 +20,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] pb-10 md:pt-(--section-y) md:pb-14">
+    <section id="contact" ref={section} className="relative overflow-hidden px-(--gutter) pt-[calc(var(--section-y)*0.6)] pb-10 md:pt-(--section-y) md:pb-28">
       <div className="relative mx-auto max-w-[1440px]">
         <div className="grid items-center gap-4 md:grid-cols-12 md:gap-10">
           <div className="relative md:order-2 md:col-span-7">
