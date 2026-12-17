@@ -237,7 +237,7 @@ hanabi/
   styles.css      ← Hanabi's tokens and components
 ```
 
-`vercel.json` sends the old `/rakugaki/` address to `/`. `scripts/stills.cjs` renders the still images (`public/stills/`) and `scripts/og.cjs` the link-preview images (`public/og/`), both from the built site.
+The old `/rakugaki/` address forwards to `/` (`public/rakugaki/index.html`). `scripts/stills.cjs` renders the still images (`public/stills/`) and `scripts/og.cjs` the link-preview images (`public/og/`), both from the built site.
 
 The design rules (colours, type, size tokens, mobile, motion) are in [`DESIGN.md`](DESIGN.md).
 

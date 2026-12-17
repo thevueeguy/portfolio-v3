@@ -82,8 +82,8 @@ export function worldHref(target: WorldId, current: WorldId) {
 /**
  * Runs before paint on the root page only: a visitor who picked another world
  * comes back to it. First-time visitors (and shared links) get Rakugaki.
- * "?world=rakugaki" (where the old /rakugaki/ address now redirects, see
- * vercel.json) asks for Rakugaki itself, so it skips the return and is tidied
+ * "?world=rakugaki" (where the old /rakugaki/ address now forwards, see
+ * public/rakugaki/index.html) asks for Rakugaki itself, so it skips the return and is tidied
  * out of the address bar.
  */
 export const returnToWorldScript = `try{if(/[?&]world=rakugaki\\b/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash)}else{var w=localStorage.getItem("${WORLD_KEY}");if(w==="sora"||w==="hanabi"){var p=location.pathname,i=/index\\.html$/.test(p)||"__explicitIndex" in window;window.__leaving=1;location.replace(p.replace(/index\\.html$/,"")+w+"/"+(i?"index.html":"")+location.hash)}}}catch(e){}`;
