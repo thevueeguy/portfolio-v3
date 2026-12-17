@@ -17,19 +17,55 @@ let installed = false;
 export function installPointer() {
   if (installed || typeof window === "undefined") return;
   installed = true;
-  // Touch: follow the finger while it's down, without ever blocking scroll.
+  // Touch: a finger that rests or taps points at things. A finger that drags is
+  // scrolling the page, so the objects keep to their own idle motion rather
+  // than chasing it (chasing a swipe made them twitch mid-scroll). Never blocks
+  // scrolling: every listener is passive.
   let release = 0;
-  const touch = (e: TouchEvent) => {
-    const t = e.touches[0];
-    if (!t) return;
-    clearTimeout(release);
-    pointer.x = t.clientX;
-    pointer.y = t.clientY;
-    pointer.active = true;
+  let hold = 0;
+  let sx = 0;
+  let sy = 0;
+  let swiping = false;
+  const off = () => (pointer.active = false);
+  window.addEventListener(
+    "touchstart",
+    (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+      clearTimeout(release);
+      clearTimeout(hold);
+      sx = pointer.x = t.clientX;
+      sy = pointer.y = t.clientY;
+      swiping = false;
+      // Point only once the finger has rested a moment, so a swipe never starts with a jolt.
+      hold = window.setTimeout(() => !swiping && (pointer.active = true), 140);
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      const t = e.touches[0];
+      if (!t || swiping) return;
+      if (Math.hypot(t.clientX - sx, t.clientY - sy) > 12) {
+        swiping = true;
+        clearTimeout(hold);
+        off();
+        return;
+      }
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+    },
+    { passive: true },
+  );
+  const lift = () => {
+    clearTimeout(hold);
+    if (swiping) return;
+    pointer.active = true; // a tap pokes whatever is under it…
+    release = window.setTimeout(off, 900); // …for a moment
   };
-  window.addEventListener("touchstart", touch, { passive: true });
-  window.addEventListener("touchmove", touch, { passive: true });
-  window.addEventListener("touchend", () => (release = window.setTimeout(() => (pointer.active = false), 900)), { passive: true });
+  window.addEventListener("touchend", lift, { passive: true });
+  window.addEventListener("touchcancel", () => (clearTimeout(hold), off()), { passive: true });
 
   window.addEventListener(
     "pointermove",

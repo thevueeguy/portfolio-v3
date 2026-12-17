@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
 import { View } from "@react-three/drei";
+import { StageCanvas, useTouchStage } from "@/shared/StageCanvas";
 import HeroStack from "@/worlds/rakugaki/three/HeroStack";
 import SystemGrid from "@/worlds/rakugaki/three/SystemGrid";
 import FrameBudget from "@/worlds/rakugaki/three/FrameBudget";
 import SyncCursors from "@/worlds/rakugaki/three/SyncCursors";
 import Torii from "@/worlds/rakugaki/three/Torii";
+import { MK } from "@/worlds/rakugaki/three/palette";
 import MarkerSwatch from "./MarkerSwatch";
 import type { ComponentProps } from "react";
 
@@ -39,15 +41,19 @@ export default function Stage3D({
   swatch?: ComponentProps<typeof MarkerSwatch>;
 }) {
   const slot = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  // Client-only mount gate: the 3D view must not render during static export.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMounted(true), []);
+  // null until mounted (the 3D must not render during static export), then
+  // touch screens draw into a canvas of their own; see StageCanvas.
+  const touch = useTouchStage();
   const Obj = objects[kind];
   return (
     <div ref={slot} role="img" aria-label={label} className={`relative ${className ?? ""}`}>
       {swatch && <MarkerSwatch {...swatch} />}
-      {mounted && (
+      {touch === true && (
+        <StageCanvas slot={slot} onDpr={(d) => (MK.uDpr.value = d)}>
+          <Obj track={track ?? slot} pointerEl={slot} />
+        </StageCanvas>
+      )}
+      {touch === false && (
         <View className="absolute inset-0">
           <Obj track={track ?? slot} pointerEl={slot} />
         </View>
