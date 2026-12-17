@@ -9,7 +9,7 @@ import { createSignal } from "./store";
 export const PALETTES = {
   light: {
     paper: "#F4ECDD",
-    card: "#A9D2F3", // light blue marker: the first pass on every built layer
+    card: "#8CC8F5", // sky blue marker: the first pass on every built layer
     ink: "#1E1A16",
     inkSoft: "#6A6157",
     sky: "#3D8BDA", // col-erase blue pencil: the underdrawing
@@ -27,7 +27,7 @@ export const PALETTES = {
     signal: "#FF5E86",
     sun: "#FFD44D",
     petal: "#FF9EC4",
-    beam: "#46415A",
+    beam: "#3D3C8C", // indigo marker, not grey
   },
 } as const;
 

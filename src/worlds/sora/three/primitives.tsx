@@ -32,7 +32,7 @@ export function useBuildMaterials(color: ColorRole = "card"): BuildMaterials {
 export function applyBuild(m: BuildMaterials, b: number, maxFill = 0.97) {
   m.fill.opacity = 0.02 + b * (maxFill * look.fill - 0.02);
   m.fill.depthWrite = b > 0.55 && look.fill === 1;
-  m.edge.color.copy(P.sky).lerp(P.ink, b * 0.8);
+  m.edge.color.copy(P.sky).lerp(P.edge, b * 0.8);
   m.edge.opacity = 1 - b * look.edgeFade;
 }
 

@@ -44,7 +44,7 @@ export default function SystemGrid({ track, pointerEl }: { track: RefObject<HTML
           hz: -d / 2 + TILE / 2 + r * (TILE + GAP),
           ox: 0, oz: 0, vx: 0, vz: 0, rot: 0, lift: 0, push: 0, appear: 0,
           m: {
-            fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), ink ? "ink" : "card"),
+            fill: paint(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.85 }), ink ? "lift" : "card"),
             edge: paint(new THREE.LineBasicMaterial({ transparent: true }), "sky"),
           },
           g: null,

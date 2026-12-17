@@ -10,7 +10,7 @@ Every interface is a stack of layers: grid, layout, components, type, interactio
 | **Sora 空** | [`/sora/`](https://sharad-kushwah-03.vercel.app/sora/) | Soft sky gradients, frosted glass, serif italics | *Wide Sky Étude*: solo piano |
 | **Hanabi 花火** | [`/hanabi/`](https://sharad-kushwah-03.vercel.app/hanabi/) | Anime episodes: ink, blood red, festival orange, fireworks | *Ember Festival*: taiko, shamisen, koto, bamboo flute, strings |
 
-![The three worlds side by side: Sora, Rakugaki and Hanabi](docs/screenshots/worlds.jpg)
+![The three worlds side by side: Rakugaki, Sora and Hanabi](docs/screenshots/worlds.jpg)
 
 ## Switching worlds, and the music
 

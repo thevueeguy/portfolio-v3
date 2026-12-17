@@ -84,7 +84,7 @@ export default function FrameBudget({ track, pointerEl }: { track: RefObject<HTM
       const over = hh > BUDGET;
       const m = mats[i];
       applyBuild(m, grow);
-      m.fill.color.copy(over ? P.ink : P.card);
+      m.fill.color.copy(over ? P.lift : P.card);
     }
   });
 

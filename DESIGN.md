@@ -22,6 +22,18 @@ The portfolio can be read in three worlds. The words, the five scenes and the 3D
 - **The dock gets out of the way.** On desktop it folds to two round buttons once you scroll, and opens again on hover or focus. On phones it sits beside the bottom navigation (`--world-dock-w`), and every page leaves room for it at the end.
 - **Each world is its own page with its own root layout** (`src/app/(sora)`, `(rakugaki)`, `(hanabi)`). Each world's CSS, fonts and 3D load only on its own page.
 
+### 3D surfaces take the page's colours
+
+No 3D surface is neutral white or grey. Each world's built surfaces (`card`) take a tint from that world's paper: its complement, or a deeper shade of it. Raised and over-budget parts use the world's accents, never white.
+
+| World | Built surface, day / night | Raised parts, day / night | Why |
+|---|---|---|---|
+| **Rakugaki** | `#8CC8F5` sky-blue marker / `#2F6FB0` | `sun` and `signal`, the highlighter pens | Blue is the complement of the warm cream paper. The torii's top beam at night is an indigo marker (`#3D3C8C`), not grey. |
+| **Sora** | `#93ABFF` periwinkle / `#2D2474` indigo | `lift`: `#17123D` navy / `#FFD447` sun | Periwinkle is the sky against peach paper. At night the objects are solid indigo with lavender edges (`edge`, `#A898FF`) instead of glass, and what's raised lights up in sun yellow. |
+| **Hanabi** | `#F7D592` kinari / `#1D2147` | `signal` blood red and `sun` orange | Kinari, unbleached silk, is a shade warmer than the washi, so objects sit on the page like cut card and the sumi outlines do the drawing. |
+
+The values live in each world's `lib/theme.ts`; `edge` and `lift` are 3D-only roles. The scenes use ACES tone mapping, which greys out pale colours, so choose a base colour by how it renders, not by its hex: Sora's `#93ABFF` shows as about `#A7B6DF`. After changing one, re-render `public/stills/` and `public/og/`.
+
 The rest of this document describes **Hanabi**, the newest world. Sora and Rakugaki are kept as they were designed, under `src/worlds/sora` and `src/worlds/rakugaki`.
 
 ## Hanabi: an anime, told in episodes

@@ -9,7 +9,7 @@ import { createSignal } from "./store";
 export const PALETTES = {
   light: {
     paper: "#F1E6D0", // washi
-    card: "#FBF6EA", // the white of a manga page: every built layer
+    card: "#F7D592", // kinari: every built layer
     ink: "#15100E", // sumi
     inkSoft: "#5E5047",
     sky: "#2D4E8A", // ai-iro pencil: the underdrawing

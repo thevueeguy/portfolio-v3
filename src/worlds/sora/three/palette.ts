@@ -10,9 +10,9 @@ export const P = Object.fromEntries(
 ) as Record<ColorRole, THREE.Color>;
 
 /**
- * How a "built" object reads per theme. On paper, a solid fill carries the
- * shape, so edges fade back. On a blueprint, fills sit close to the page,
- * so the chalk edges have to stay and carry it instead.
+ * How a "built" object reads per theme. A solid fill carries the shape in
+ * both; at night the lavender edges stay stronger so the indigo bodies
+ * don't sink into the dark page.
  */
 export const look = { edgeFade: 0.55, fill: 1, dark: false };
 
@@ -28,8 +28,8 @@ export function paint<T extends Paintable>(m: T, role: ColorRole, opts: { emissi
 
 export function setPalette(name: ThemeName) {
   const pal = PALETTES[name];
-  look.edgeFade = name === "dark" ? 0 : 0.55;
-  look.fill = name === "dark" ? 0.6 : 1;
+  look.edgeFade = name === "dark" ? 0.3 : 0.55;
+  look.fill = 1;
   look.dark = name === "dark";
   (Object.keys(P) as ColorRole[]).forEach((k) => P[k].set(pal[k]));
   registry.forEach(({ role, emissive }, m) => {

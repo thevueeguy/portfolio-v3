@@ -9,7 +9,9 @@ import { createSignal } from "./store";
 export const PALETTES = {
   light: {
     paper: "#FFF7EE",
-    card: "#FFFFFF",
+    card: "#93ABFF", // periwinkle: every built layer (renders ~#A7B6DF under ACES)
+    edge: "#17123D", // 3D only: the line a built layer settles to
+    lift: "#17123D", // 3D only: raised tiles and over-budget frames
     ink: "#17123D",
     inkSoft: "#5E5880",
     sky: "#2F6BFF",
@@ -20,7 +22,9 @@ export const PALETTES = {
   },
   dark: {
     paper: "#0D0A22",
-    card: "#1A1442",
+    card: "#2D2474", // solid indigo, not glass
+    edge: "#A898FF", // lavender
+    lift: "#FFD447", // sun yellow
     ink: "#F5F2FF",
     inkSoft: "#ABA4D8",
     sky: "#5CE1FF",
